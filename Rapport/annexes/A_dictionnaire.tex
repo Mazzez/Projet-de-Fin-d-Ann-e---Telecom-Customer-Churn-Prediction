@@ -1,0 +1,149 @@
+\chapter{Dictionnaire des variables}
+\label{annexe:dico}
+
+Cette annexe regroupe la totalité des $100$ variables du dataset brut, classées par famille thématique. Les descriptions sont reprises et traduites du fichier \texttt{Description.json} fourni avec les données.
+
+\begin{longtable}{@{}>{\ttfamily\small}p{0.27\linewidth} >{\small}p{0.66\linewidth}@{}}
+\caption{Dictionnaire complet des variables du dataset.}
+\label{tab:dico}\\
+\toprule
+\textnormal{\textbf{Variable}} & \textnormal{\textbf{Description}} \\
+\midrule
+\endfirsthead
+
+\multicolumn{2}{c}{\textit{(suite du tableau~\ref{tab:dico})}} \\
+\toprule
+\textnormal{\textbf{Variable}} & \textnormal{\textbf{Description}} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{2}{r}{\textit{(suite à la page suivante)}} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+\multicolumn{2}{@{}l}{\textit{Cible et identifiant}}\\[2pt]
+churn        & Indicateur de churn dans les 31 à 60 jours suivant la date d'observation \\
+Customer\_ID & Identifiant unique du client \\
+\addlinespace[6pt]
+
+\multicolumn{2}{@{}l}{\textit{Usage téléphonique}}\\[2pt]
+mou\_Mean             & Minutes d'utilisation moyennes mensuelles \\
+totmou                & Total des minutes d'utilisation sur la vie du client \\
+peak\_vce\_Mean       & Nombre moyen d'appels vocaux entrants/sortants en heure de pointe \\
+peak\_dat\_Mean       & Nombre moyen d'appels data en heure de pointe \\
+mou\_peav\_Mean       & Minutes moyennes d'appels vocaux en heure de pointe \\
+mou\_pead\_Mean       & Minutes moyennes d'appels data en heure de pointe \\
+opk\_vce\_Mean        & Nombre moyen d'appels vocaux hors-pointe \\
+opk\_dat\_Mean        & Nombre moyen d'appels data hors-pointe \\
+mou\_opkv\_Mean       & Minutes moyennes d'appels vocaux hors-pointe \\
+mou\_opkd\_Mean       & Minutes moyennes d'appels data hors-pointe \\
+custcare\_Mean        & Nombre moyen d'appels au service client \\
+ccrndmou\_Mean        & Minutes arrondies moyennes d'appels au service client \\
+cc\_mou\_Mean         & Minutes non arrondies moyennes d'appels au service client \\
+inonemin\_Mean        & Nombre moyen d'appels entrants de moins d'une minute \\
+threeway\_Mean        & Nombre moyen d'appels à trois \\
+mou\_cvce\_Mean       & Minutes moyennes d'appels vocaux complétés \\
+mou\_cdat\_Mean       & Minutes moyennes d'appels data complétés \\
+mou\_rvce\_Mean       & Minutes moyennes d'appels vocaux reçus \\
+owylis\_vce\_Mean     & Nombre moyen d'appels vocaux sortants mobile vers mobile \\
+mouowylisv\_Mean      & Minutes moyennes d'appels vocaux sortants mobile vers mobile \\
+iwylis\_vce\_Mean     & Nombre moyen d'appels vocaux entrants mobile vers mobile \\
+mouiwylisv\_Mean      & Minutes moyennes d'appels vocaux entrants mobile vers mobile \\
+plcd\_vce\_Mean       & Nombre moyen d'appels vocaux tentés \\
+plcd\_dat\_Mean       & Nombre moyen d'appels data tentés \\
+recv\_vce\_Mean       & Nombre moyen d'appels vocaux reçus \\
+recv\_sms\_Mean       & Nombre moyen de SMS reçus \\
+comp\_vce\_Mean       & Nombre moyen d'appels vocaux complétés \\
+comp\_dat\_Mean       & Nombre moyen d'appels data complétés \\
+attempt\_Mean         & Nombre moyen d'appels tentés \\
+complete\_Mean        & Nombre moyen d'appels complétés \\
+callfwdv\_Mean        & Nombre moyen d'appels en transfert d'appel \\
+callwait\_Mean        & Nombre moyen d'appels en mise en attente \\
+avgmou                & Minutes mensuelles moyennes sur la vie du client \\
+avg3mou               & Minutes mensuelles moyennes sur les 3 derniers mois \\
+avg6mou               & Minutes mensuelles moyennes sur les 6 derniers mois \\
+totcalls              & Nombre total d'appels sur la vie du client \\
+adjmou                & Total des minutes ajustées comptablement sur la vie du client \\
+adjqty                & Total ajusté du nombre d'appels sur la vie du client \\
+avgqty                & Nombre moyen d'appels mensuels sur la vie du client \\
+avg3qty               & Nombre moyen d'appels mensuels sur les 3 derniers mois \\
+avg6qty               & Nombre moyen d'appels mensuels sur les 6 derniers mois \\
+da\_Mean              & Nombre moyen d'appels au service de renseignements \\
+\addlinespace[6pt]
+
+\multicolumn{2}{@{}l}{\textit{Revenu}}\\[2pt]
+rev\_Mean       & Revenu mensuel moyen (montant facturé) \\
+totrev          & Revenu total \\
+adjrev          & Revenu total ajusté comptablement sur la vie du client \\
+avgrev          & Revenu mensuel moyen sur la vie du client \\
+avg3rev         & Revenu mensuel moyen sur les 3 derniers mois \\
+avg6rev         & Revenu mensuel moyen sur les 6 derniers mois \\
+totmrc\_Mean    & Charge mensuelle récurrente totale moyenne \\
+change\_rev     & Variation en \% du revenu mensuel vs moyenne 3 mois précédents \\
+\addlinespace[6pt]
+
+\multicolumn{2}{@{}l}{\textit{Qualité de service}}\\[2pt]
+drop\_vce\_Mean & Nombre moyen d'appels vocaux coupés (échec) \\
+drop\_dat\_Mean & Nombre moyen d'appels data coupés (échec) \\
+blck\_vce\_Mean & Nombre moyen d'appels vocaux bloqués (échec) \\
+blck\_dat\_Mean & Nombre moyen d'appels data bloqués (échec) \\
+unan\_vce\_Mean & Nombre moyen d'appels vocaux sans réponse \\
+unan\_dat\_Mean & Nombre moyen d'appels data sans réponse \\
+drop\_blk\_Mean & Nombre moyen d'appels coupés ou bloqués \\
+\addlinespace[6pt]
+
+\multicolumn{2}{@{}l}{\textit{Dépassements (overage)}}\\[2pt]
+ovrmou\_Mean & Minutes moyennes en dépassement de forfait \\
+ovrrev\_Mean & Revenu moyen issu des dépassements \\
+vceovr\_Mean & Revenu moyen issu des dépassements voix \\
+datovr\_Mean & Revenu moyen issu des dépassements data \\
+roam\_Mean   & Nombre moyen d'appels en itinérance (\textit{roaming}) \\
+\addlinespace[6pt]
+
+\multicolumn{2}{@{}l}{\textit{Équipement et services}}\\[2pt]
+eqpdays    & Âge en jours de l'équipement actuel \\
+phones     & Nombre de combinés émis \\
+models     & Nombre de modèles d'appareil émis \\
+hnd\_price & Prix de l'appareil actuel \\
+hnd\_webcap & Capacité web de l'appareil \\
+refurb\_new & Appareil~: reconditionné ou neuf \\
+dualband   & Compatibilité \textit{dualband} \\
+new\_cell  & Nouvel utilisateur de téléphone mobile \\
+\addlinespace[6pt]
+
+\multicolumn{2}{@{}l}{\textit{Ancienneté et contrat}}\\[2pt]
+months     & Nombre total de mois en service \\
+uniqsubs   & Nombre d'abonnés uniques dans le foyer \\
+actvsubs   & Nombre d'abonnés actifs dans le foyer \\
+asl\_flag  & Indicateur de plafond de dépense (\textit{Account Spending Limit}) \\
+crclscod   & Code de classe de crédit \\
+creditcd   & Indicateur de carte de crédit \\
+change\_mou & Variation en \% des minutes mensuelles vs moyenne 3 mois précédents \\
+\addlinespace[6pt]
+
+\multicolumn{2}{@{}l}{\textit{Profil socio-démographique}}\\[2pt]
+marital            & Statut marital \\
+income             & Revenu estimé \\
+adults             & Nombre d'adultes dans le foyer \\
+area               & Zone géographique \\
+ethnic             & Code d'origine ethnique \\
+prizm\_social\_one & Lettre de groupe social PRIZM \\
+dwlltype           & Type d'unité d'habitation \\
+dwllsize           & Taille de l'habitation \\
+HHstatin           & Indicateur \textit{Premier Household} \\
+ownrent            & Statut propriétaire / locataire \\
+lor                & Durée de résidence (\textit{Length of Residence}) \\
+numbcars           & Nombre connu de véhicules \\
+infobase           & Correspondance \textit{InfoBase} \\
+truck              & Indicateur de camion \\
+rv                 & Indicateur de \textit{Recreational Vehicle} \\
+forgntvl           & Indicateur de voyage à l'étranger \\
+kid0\_2            & Présence d'un enfant de 0 à 2 ans dans le foyer \\
+kid3\_5            & Présence d'un enfant de 3 à 5 ans dans le foyer \\
+kid6\_10           & Présence d'un enfant de 6 à 10 ans dans le foyer \\
+kid11\_15          & Présence d'un enfant de 11 à 15 ans dans le foyer \\
+kid16\_17          & Présence d'un enfant de 16 à 17 ans dans le foyer \\
+\end{longtable}

@@ -1,0 +1,125 @@
+\chapter{Fondements théoriques}
+\label{chap:fondements}
+
+Ce chapitre pose brièvement le vocabulaire et les concepts statistiques mobilisés dans le reste du rapport, en se limitant aux notions effectivement utilisées.
+
+\section{Apprentissage supervisé et classification binaire}
+
+L'apprentissage supervisé infère une fonction $f$ qui associe à un vecteur $\mathbf{x} \in \mathbb{R}^p$ une cible $y$, à partir d'un échantillon $\{(\mathbf{x}_i, y_i)\}_{i=1}^n$. Quand $y \in \{0, 1\}$, on parle de \emph{classification binaire}~: dans notre cadre, $y = 1$ si le client a churné. Les modèles renvoient une probabilité $\hat p(\mathbf{x}) \in [0, 1]$ que la cible vaille $1$, transformée en étiquette par un seuil $\tau$~:
+\begin{equation}
+\hat y = \mathbf{1}[\hat p(\mathbf{x}) \geq \tau].
+\end{equation}
+Le seuil par défaut $\tau = 0{,}5$ est rarement optimal (\S\ref{sec:thr_chap2}).
+
+\section{Familles de modèles utilisées}
+
+\subsection{Régression logistique}
+
+La régression logistique \cite{cox1958regression} modélise $\hat p(\mathbf{x}) = \sigma(\boldsymbol{\beta}^\top \mathbf{x} + \beta_0)$ avec $\sigma(z) = 1/(1 + e^{-z})$. Les paramètres sont estimés par minimisation de la \emph{log-perte}
+\begin{equation}
+\mathcal{L}(\boldsymbol{\beta}) = -\frac{1}{n} \sum_{i=1}^{n} \big[y_i \ln \hat p(\mathbf{x}_i) + (1 - y_i) \ln(1 - \hat p(\mathbf{x}_i))\big].
+\end{equation}
+Trois pénalités ont été comparées~: L2 (Ridge), L1 (Lasso~\cite{tibshirani1996lasso}, qui force des coefficients à zéro et fait office de sélection de variables) et Elastic Net~\cite{zou2005regularization} qui combine les deux.
+
+\subsection{Arbres de décision}
+
+Un arbre partitionne récursivement l'espace en régions homogènes vis-à-vis de la cible. À chaque nœud, on choisit la variable et le seuil qui maximisent la pureté, mesurée par l'\emph{impureté de Gini} $G = 1 - \sum_k p_k^2$ ou l'entropie. L'arbre seul sur-apprend si sa profondeur n'est pas contrainte~; les hyperparamètres clés sont \texttt{max\_depth}, \texttt{min\_samples\_leaf} et \texttt{ccp\_alpha}.
+
+\subsection{Bagging et Random Forest}
+
+Le \emph{bagging} entraîne plusieurs arbres sur des échantillons \textit{bootstrap} et agrège leurs prédictions~:
+\begin{equation}
+\hat f_{\text{bag}}(\mathbf{x}) = \frac{1}{B} \sum_{b=1}^B \hat f_b(\mathbf{x}).
+\end{equation}
+Cette moyenne réduit la \emph{variance} sans toucher au biais, idéale pour les arbres profonds. Le \textit{Random Forest} \cite{breiman2001random} y ajoute un sous-échantillonnage aléatoire des variables à chaque \textit{split}, ce qui décorrèle davantage les arbres.
+
+\subsection{Boosting}
+
+Le \textit{boosting} \cite{friedman2001greedy} construit les modèles séquentiellement, chaque nouveau corrigeant les erreurs des précédents. Le \textit{gradient boosting} formalise cela par une descente de gradient dans l'espace des fonctions~:
+\begin{equation}
+\hat f_M(\mathbf{x}) = \sum_{m=1}^M \eta \, h_m(\mathbf{x}),
+\end{equation}
+où $\eta$ est le pas d'apprentissage. \textit{XGBoost} \cite{chen2016xgboost} et \textit{LightGBM} \cite{ke2017lightgbm} en sont des implémentations optimisées avec régularisation explicite. Le risque de sur-ajustement se contrôle par l'\textit{early stopping} et le réglage du couple $(\eta, M)$.
+
+\subsection{Stacking}
+
+Le \textit{stacking} \cite{wolpert1992stacked} combine $K$ modèles de base via un modèle \emph{méta}~:
+\begin{equation}
+\hat y(\mathbf{x}) = g\big(\hat f_1(\mathbf{x}), \ldots, \hat f_K(\mathbf{x})\big).
+\end{equation}
+La génération des sorties d'entraînement du méta par \textit{out-of-fold} est essentielle pour éviter une fuite massive. Le bénéfice dépend de la \emph{diversité} des bases — quand elle est faible (modèles corrélés), le gain est marginal.
+
+\section{Évaluation des modèles}
+
+\subsection{Matrice de confusion et métriques associées}
+
+L'évaluation d'un classifieur binaire au seuil $\tau = 0{,}5$ s'organise autour de la matrice de confusion (table~\ref{tab:confmat}).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l|cc}
+& Prédit positif & Prédit négatif \\
+\hline
+Réellement positif & TP (vrais positifs) & FN (faux négatifs) \\
+Réellement négatif & FP (faux positifs)  & TN (vrais négatifs) \\
+\end{tabular}
+\caption{Matrice de confusion d'un classifieur binaire.}
+\label{tab:confmat}
+\end{table}
+
+On en déduit les métriques usuelles~:
+\begin{align}
+\text{Precision} &= \frac{TP}{TP + FP}, &
+\text{Rappel} &= \frac{TP}{TP + FN}, \\
+\text{Spécificité} &= \frac{TN}{TN + FP}, &
+F_1 &= \frac{2 \cdot \text{Precision} \cdot \text{Rappel}}{\text{Precision} + \text{Rappel}}.
+\end{align}
+La \emph{courbe ROC} trace le rappel en fonction de $1 - \text{Spécificité}$ pour $\tau \in [0, 1]$~; son aire (\textbf{ROC--AUC}) mesure la capacité de \emph{ranking} indépendante du seuil — métrique principale dans nos expérimentations. Pour la calibration des probabilités, le \emph{Brier score} \cite{brier1950verification}~:
+\begin{equation}
+\mathrm{Brier} = \frac{1}{n} \sum_{i=1}^n \big(\hat p(\mathbf{x}_i) - y_i\big)^2.
+\end{equation}
+
+\subsection{Validation croisée stratifiée}
+
+La \emph{validation croisée à $K$ plis} découpe le \textit{train} en $K$ blocs et entraîne $K$ fois le modèle, chaque fois sur $K-1$ blocs et évalué sur le restant. La version \emph{stratifiée} préserve la proportion de chaque classe par pli (essentiel en classification). Nous utilisons $K = 5$.
+
+\subsection{Compromis biais–variance}
+
+L'erreur de généralisation se décompose en biais$^2$ + variance + bruit irréductible. Un modèle trop simple a un biais élevé (sous-ajustement)~; un modèle trop complexe a une variance élevée (sur-ajustement). En pratique, on surveille l'écart entre la performance \textit{train} et la performance \textit{val}~: au-delà de $0{,}10$ d'AUC d'écart, on parle de sur-apprentissage.
+
+\section{Recherche d'hyperparamètres}
+
+Les \emph{hyperparamètres} (nombre d'arbres, régularisation $C$, profondeur, etc.) sont fixés avant l'entraînement~; leur réglage est délicat car l'espace explose vite. Deux stratégies courantes~: la \emph{grille exhaustive} (\textit{Grid Search}) et la \emph{recherche aléatoire} (\textit{Random Search}), cette dernière généralement plus efficace à budget équivalent. Nous combinons les deux~: recherche aléatoire large pour identifier la zone d'intérêt, puis grille locale fine.
+
+\section{Calibration et choix du seuil}
+\label{sec:thr_chap2}
+
+Un classifieur peut être performant en \emph{ranking} (AUC élevé) tout en produisant des probabilités peu fiables. La \emph{calibration} corrige ce travers~: \emph{Platt} \cite{platt1999probabilistic} (sigmoïde) ou \emph{isotonique} (non paramétrique).
+
+Le \emph{choix du seuil} $\tau$ est distinct~: $\tau = 0{,}5$ suppose des coûts FP et FN identiques, ce qui est rarement vrai. Pour le \textit{churn}, manquer un résiliant coûte plus cher que cibler à tort un fidèle (surtout si l'action est un SMS) — un seuil plus bas s'impose, déterminé par maximisation du F1 ou par optimisation d'une fonction de coût business.
+
+\section{Tests statistiques pour l'analyse bivariée}
+
+L'analyse exploratoire mobilise plusieurs tests d'indépendance, choisis selon le type des variables (table~\ref{tab:tests}).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X@{}}
+\toprule
+Test & Quand l'utiliser \\
+\midrule
+$\chi^2$ d'indépendance & Deux variables catégorielles. Teste si la distribution conjointe diffère du produit des marginales. \\
+Test de Student & Une variable numérique vs deux groupes (catégorielle binaire). Compare deux moyennes. \\
+ANOVA & Une variable numérique vs plus de deux groupes. Compare plusieurs moyennes. \\
+Pearson ($\rho$) & Deux variables numériques. Mesure la corrélation \emph{linéaire}. \\
+Spearman & Deux variables numériques. Mesure la corrélation \emph{monotone} (rangs)~; utile si la relation n'est pas linéaire. \\
+Information mutuelle & Tout couple. Mesure la dépendance générale, y compris non linéaire. \\
+\bottomrule
+\end{tabularx}
+\caption{Tests statistiques utilisés dans l'analyse bivariée et leurs cas d'usage.}
+\label{tab:tests}
+\end{table}
+
+Ces tests permettent de hiérarchiser les variables candidates et de détecter les redondances — deux ingrédients qui guideront le \textit{feature engineering} (chapitre~\ref{chap:fe}).

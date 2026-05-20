@@ -1,0 +1,149 @@
+\chapter{Présentation des données et analyse exploratoire}
+\label{chap:eda}
+
+Ce chapitre décrit la structure du dataset et expose le diagnostic de qualité issu de notre analyse exploratoire (\textit{EDA}).
+
+\section{Source et structure du dataset}
+
+Le fichier \texttt{Telecom\_customer\_churn.csv} regroupe \textbf{100~000 clients} décrits par \textbf{100 variables} (table~\ref{tab:dataset_resume}). La cible \texttt{churn} indique si le client a résilié dans les 31 à 60 jours suivants. Les types se répartissent en 79~numériques (69~flottants, 10~entiers) et 21~catégorielles.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l r}
+\toprule
+Caractéristique & Valeur \\
+\midrule
+Nombre de lignes (clients) & $100\,000$ \\
+Nombre de colonnes & $100$ \\
+Variables numériques & $79$ (dont $10$ entiers) \\
+Variables catégorielles & $21$ \\
+Variable cible & \texttt{churn} (binaire) \\
+Taux de churn & $49{,}56~\%$ \\
+Doublons détectés & $0$ \\
+Cellules manquantes (total) & $342\,969$ \\
+\bottomrule
+\end{tabular}
+\caption{Caractéristiques principales du jeu de données brut.}
+\label{tab:dataset_resume}
+\end{table}
+
+La cible est \emph{quasi parfaitement équilibrée} ($49{,}56~\%$ de \churn{}) — situation favorable qui évite les techniques de rééquilibrage type \textit{SMOTE} \cite{chawla2002smote} et permet d'utiliser la \textit{ROC--AUC} sans biais. Cette particularité, peu commune dans le secteur télécom (où le \churn{} mensuel se situe plutôt autour de 1-5~\%), s'explique probablement par un échantillonnage stratifié en amont.
+
+\section{Description des variables}
+
+Les 100 colonnes se regroupent en sept familles thématiques (table~\ref{tab:familles}~; dictionnaire complet en annexe~\ref{annexe:dico}).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{>{\bfseries}l L{0.62\linewidth}}
+\toprule
+Famille & Exemples \\
+\midrule
+Usage & \texttt{mou\_Mean}, \texttt{totmou}, \texttt{peak\_vce\_Mean}, \texttt{custcare\_Mean} \\
+Revenu & \texttt{rev\_Mean}, \texttt{totrev}, \texttt{avgrev}, \texttt{change\_rev} \\
+Qualité de service & \texttt{drop\_vce\_Mean}, \texttt{blck\_vce\_Mean}, \texttt{unan\_vce\_Mean} \\
+Dépassements & \texttt{ovrmou\_Mean}, \texttt{ovrrev\_Mean}, \texttt{vceovr\_Mean} \\
+Équipement & \texttt{eqpdays}, \texttt{phones}, \texttt{models}, \texttt{hnd\_price} \\
+Ancienneté / contrat & \texttt{months}, \texttt{uniqsubs}, \texttt{actvsubs} \\
+Profil socio-démographique & \texttt{marital}, \texttt{income}, \texttt{adults}, \texttt{area}, \texttt{ethnic} \\
+\bottomrule
+\end{tabular}
+\caption{Familles de variables présentes dans le dataset.}
+\label{tab:familles}
+\end{table}
+
+\section{Analyse univariée}
+
+\subsection{Variables numériques}
+
+Les distributions des variables d'usage et de revenu sont fortement asymétriques (queue droite très allongée, coefficient d'asymétrie dépassant fréquemment $5$). Quelques exemples~: \texttt{mou\_Mean} atteint un maximum de $12\,206$ minutes pour une médiane proche de $360$~; \texttt{totmou} culmine à $233\,419$ minutes~; \texttt{rev\_Mean} dépasse $3\,800$~euros sur certaines lignes. Ces extrêmes traduisent des comportements particuliers (gros usagers, lignes mutualisées) plutôt que des erreurs, mais faussent la lecture statistique tant qu'on ne les traite pas.
+
+\subsection{Variables catégorielles}
+
+Les 21 catégorielles présentent des cardinalités très inégales~: binaires (\texttt{asl\_flag}, \texttt{creditcd}, indicateurs d'enfants), petites (\texttt{HHstatin}~: 6 modalités) ou très grandes — \texttt{crclscod} (\textbf{53 modalités}, dont une dizaine apparaissant une ou deux fois), \texttt{area} (\textbf{19 zones}), \texttt{ethnic} (\textbf{17}), \texttt{dwllsize} (15). Cette hétérogénéité écarte un \textit{one-hot} systématique (qui créerait sur \texttt{crclscod} plus de cinquante colonnes clairsemées) — nous y reviendrons au chapitre~\ref{chap:fe}.
+
+\section{Analyse bivariée}
+
+\subsection{Corrélations entre variables numériques}
+
+La matrice de corrélation de Pearson sur les 79 variables numériques (figure~\ref{fig:corr}) révèle \textbf{215 paires avec $|r| > 0{,}7$}, en majorité des redondances mécaniques~: triplets de facturation où la version \emph{ajustée} épouse la version brute (\texttt{totcalls}/\texttt{adjqty}, \texttt{totmou}/\texttt{adjmou}, \texttt{totrev}/\texttt{adjrev} avec $r = 1{,}00$)~; cluster d'appels (\texttt{plcd\_vce\_Mean}, \texttt{attempt\_Mean}, \texttt{comp\_vce\_Mean}, \texttt{complete\_Mean}, $r \geq 0{,}98$)~; doublon \texttt{ovrrev\_Mean}/\texttt{vceovr\_Mean} ($r = 1{,}00$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\linewidth]{figures/eda/matrice_correlation.png}
+\caption{Matrice de corrélation de Pearson sur les variables numériques. Les blocs colorés autour de la diagonale révèlent des grappes de variables fortement liées.}
+\label{fig:corr}
+\end{figure}
+
+Ces multicolinéarités feront l'objet d'un filtrage systématique au chapitre~\ref{chap:fe}.
+
+\subsection{Lien des variables avec la cible}
+
+L'analyse bivariée a mobilisé trois tests selon le type de variable~: \textbf{Khi-deux} pour les couples (catégorielle, \churn{}), \textbf{Student} pour les couples (numérique, \churn{}), et coefficient de \textbf{Pearson} pour la corrélation linéaire numérique/cible. Les variables liées à l'\emph{ancienneté} (\texttt{months}, \texttt{eqpdays}), à la \emph{variation d'usage} (\texttt{change\_mou}) et à l'\emph{intensité d'usage} (\texttt{mou\_Mean}, \texttt{totmou}) ressortent comme les plus discriminantes. Aucune variable ne dépasse cependant un Pearson de $0{,}10$ avec la cible — la prédiction reposera sur une combinaison de signaux faibles, pas sur un signal isolé.
+
+\section{Diagnostic de qualité}
+
+\subsection{Valeurs manquantes}
+
+Le total est de $342\,969$ \texttt{NaN}, mais la répartition est très inégale~: 43 colonnes en contiennent au moins un, et 11 dépassent $5~\%$. La table~\ref{tab:nan} résume les cas critiques, et la figure~\ref{fig:heatmap_nan} rend visible la concentration du problème sur les variables socio-démographiques.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l r l}
+\toprule
+Variable & \% NaN & Type \\
+\midrule
+\texttt{numbcars} & $49{,}4$ & numérique \\
+\texttt{dwllsize} & $38{,}3$ & catégorielle (15 modalités) \\
+\texttt{HHstatin} & $37{,}9$ & catégorielle (6) \\
+\texttt{ownrent} & $33{,}7$ & catégorielle (2) \\
+\texttt{dwlltype} & $31{,}9$ & catégorielle (2) \\
+\texttt{lor} & $30{,}2$ & numérique \\
+\texttt{income} & $25{,}4$ & numérique \\
+\texttt{adults} & $23{,}0$ & numérique \\
+\texttt{infobase} & $22{,}1$ & catégorielle (2) \\
+\texttt{hnd\_webcap} & $10{,}2$ & catégorielle (3) \\
+\texttt{prizm\_social\_one} & $7{,}4$ & catégorielle (5) \\
+\bottomrule
+\end{tabular}
+\caption{Variables présentant plus de 5~\% de valeurs manquantes.}
+\label{tab:nan}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/eda/heatmap_nan.png}
+\caption{Cartographie des valeurs manquantes (\textit{heatmap}) et taux de \texttt{NaN} par colonne. Les bandes verticales rouges révèlent une mécanique d'absence \emph{groupée}, ce qui suggère que ces \texttt{NaN} ne sont pas le fruit du hasard.}
+\label{fig:heatmap_nan}
+\end{figure}
+
+Un point mérite l'attention~: la \emph{co-absence} visible sur la heatmap. Les colonnes du foyer (\texttt{numbcars}, \texttt{dwllsize}, \texttt{HHstatin}, \texttt{ownrent}, \texttt{dwlltype}) manquent souvent simultanément. L'absence n'est donc pas aléatoire — elle reflète probablement des clients n'ayant pas fourni ces informations. Cette observation justifiera la création d'indicateurs \texttt{\_was\_nan} au chapitre~\ref{chap:pretraitement}~: le fait qu'une donnée manque peut être informatif en soi.
+
+\subsection{Doublons et outliers univariés}
+
+Aucun doublon strict détecté. Pour les outliers, une première détection est menée par la méthode interquartile (IQR)~: une valeur $x$ est atypique pour $X$ si
+
+\begin{equation}
+x < Q_1(X) - 1{,}5 \cdot \mathrm{IQR}(X) \quad \text{ou} \quad x > Q_3(X) + 1{,}5 \cdot \mathrm{IQR}(X),
+\label{eq:iqr}
+\end{equation}
+
+où $\mathrm{IQR} = Q_3 - Q_1$. Une part importante des observations se situe au-delà de $z = \pm 3$ après centrage-réduction, confirmant l'ampleur du phénomène.
+
+\section{Score IQR multivarié}
+
+La détection univariée a une limite~: prise isolément, elle compte comme outlier un client dont l'usage est légitimement élevé. Pour repérer les lignes \emph{globalement} atypiques, nous attribuons à chaque client un score égal au nombre de variables pour lesquelles il dépasse les bornes~\eqref{eq:iqr}. Sa distribution (figure~\ref{fig:score}) est très asymétrique~: la majorité des clients se situent sous $5$, mais une longue queue traîne au-delà de $50$. Ce score servira de pivot au chapitre~\ref{chap:pretraitement}~: un seuil sur ce score isole les clients globalement atypiques sans toucher à ceux dont une ou deux variables seulement s'écartent.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/eda/score_outlier.png}
+\caption{Distribution du score IQR multivarié (à gauche) et même score trié par individu (à droite). La concentration à gauche montre que la plupart des observations sont saines~; la queue droite révèle un petit nombre de cas multi-atypiques.}
+\label{fig:score}
+\end{figure}
+
+\sep
+
+L'EDA livre un diagnostic clair~: cible équilibrée, mais redondances, NaN structurés et outliers à traiter. Le chapitre suivant détaille la chaîne de pré-traitement.

@@ -1,0 +1,77 @@
+\chapter{Dashboard interactif}
+\label{chap:dashboard}
+
+Un modèle ne devient utile qu'en arrivant entre les mains des équipes opérationnelles. Le \textit{dashboard} interactif que nous avons développé matérialise les sorties du modèle de production en cinq écrans organisés autour d'un cas d'usage clair~: identifier les clients à risque et déclencher des actions de rétention ciblées.
+
+\section{Choix technologique}
+
+L'application est développée en \textbf{TypeScript} avec \textbf{React}~18 et compilée par \textbf{Vite}. Le typage statique garantit la cohérence du contrat de données entre \textit{back} et \textit{front}~: un changement de \textit{schema} fait remonter une erreur de compilation plutôt qu'un \textit{bug} d'exécution. Les visualisations standards (lignes, courbes ROC, \textit{sparklines}) utilisent \textbf{Recharts}~; les composants spécifiques (\textit{gauge}, \textit{heatmap}, \textit{funnel}) sont des SVG sur mesure. La charte est celle d'ESSAI utilisée dans le rapport.
+
+\section{Architecture}
+
+Trois couches~: \texttt{src/data/} (types TypeScript et données mockées), \texttt{src/components/} (\textit{primitives}, \textit{layout}, \textit{charts}), \texttt{src/pages/} (les cinq écrans). Le \textit{routing} est minimaliste — un état React commande l'écran affiché. La navigation s'opère via la \textit{sidebar} de gauche.
+
+\section{Les cinq écrans}
+
+\subsection{Vue d'ensemble}
+
+L'écran d'accueil (figure~\ref{fig:dash_overview}) présente quatre KPI (clients actifs, churners prédits 30~j, taux prédit, revenu à risque), une courbe d'évolution sur douze mois et un histogramme des scores. Le \textit{marker} rouge matérialise le seuil opérationnel ($0{,}329$). Une carte d'alertes ferme l'écran avec les actions urgentes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/dashboard/dashboard_overview.png}
+\caption{Écran \textit{Vue d'ensemble} : KPI agrégés, évolution mensuelle, distribution des risques avec marqueur de seuil et alertes prioritaires.}
+\label{fig:dash_overview}
+\end{figure}
+
+\subsection{Clients à risque}
+
+C'est l'outil de travail principal des équipes de rétention (figure~\ref{fig:dash_atrisk})~: liste filtrable (seuil de score ajustable, recherche par identifiant, filtres ancienneté/zone/statut crédit), sélection multiple, top facteur de risque par ligne (\textit{Équipement vieux}, \textit{Usage en baisse}…), et deux actions par ligne (profil détaillé, ajout à une campagne). Le bouton \textit{Ajouter à la campagne} agrège l'action en lot pour les clients sélectionnés.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/dashboard/dashboard_atrisk.png}
+\caption{Écran \textit{Clients à risque} : tableau filtrable avec score coloré, top facteur, actions par ligne et sélection multiple.}
+\label{fig:dash_atrisk}
+\end{figure}
+
+\subsection{Profil client}
+
+L'écran de \textit{drill-down} (figure~\ref{fig:dash_profile}) affiche pour un client~: \textit{gauge} circulaire du score, top 5 des facteurs locaux (lecture inspirée de SHAP, barres rouges si \textit{push churn} vertes sinon), trois \textit{sparklines} (minutes, revenu, taux d'échec sur six mois) et un panneau d'actions recommandées avec coût et impact estimés. C'est le support principal pour un appel de rétention.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/dashboard/dashboard_profile.png}
+\caption{Écran \textit{Profil client}~: \textit{gauge} du score, contributions SHAP locales, historique d'usage et actions recommandées.}
+\label{fig:dash_profile}
+\end{figure}
+
+\subsection{Cohortes}
+
+Vue analytique transverse (figure~\ref{fig:dash_cohorts})~: \textit{heatmap} ancienneté × région pour repérer les cellules à risque, \textit{barplot} des taux par tranche d'ancienneté, \textit{funnel} de rétention (clients à risque $9\,620$ → ciblés $4\,810$ → contactés $3\,540$ → retenus $1\,680$), et tableau de comparaison de segments \textit{High}/\textit{Mid}/\textit{Low value}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/dashboard/dashboard_cohorts.png}
+\caption{Écran \textit{Cohortes} : heatmap ancienneté × région, bar chart par tranche, funnel de rétention.}
+\label{fig:dash_cohorts}
+\end{figure}
+
+\subsection{Insights modèle}
+
+Écran de pilotage destiné aux équipes \textit{data science} et MLOps (figure~\ref{fig:dash_insights})~: six métriques de performance, top features par importance, matrice de confusion sur le test, courbes ROC et précision-rappel avec marqueurs au seuil opérationnel, et un encart documentant le dernier réentraînement. Le sous-titre rappelle l'architecture exacte du modèle déployé pour traçabilité.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/dashboard/dashboard_insights.png}
+\caption{Écran \textit{Insights modèle} : métriques agrégées, importances de features, matrice de confusion et courbes ROC/PR.}
+\label{fig:dash_insights}
+\end{figure}
+
+\section{Connexion au modèle de production}
+
+L'interface est aujourd'hui alimentée par des données mockées qui imitent le contrat du modèle. La transition vers la production consiste à remplacer le module \texttt{src/data/mock.ts} par un \textit{client} qui appelle une API à trois \textit{endpoints} (liste filtrable des clients, détail d'un client, métriques agrégées). Les types TypeScript du \textit{front} forment le contrat à respecter. La latence d'inférence étant $< 5$~ms par client, un appel synchrone est envisageable même en temps réel.
+
+\sep
+
+Avec ce \textit{dashboard}, le projet sort du périmètre de la \textit{data science} pure pour entrer dans celui de la décision opérationnelle. Le modèle devient un outil que des équipes métier peuvent utiliser au quotidien.

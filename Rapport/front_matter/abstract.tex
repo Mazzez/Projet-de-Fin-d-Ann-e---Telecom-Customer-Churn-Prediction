@@ -1,0 +1,24 @@
+\cleardoublepage
+\thispagestyle{empty}
+\vspace*{1.5cm}
+\begin{center}
+{\Huge\bfseries\color{essaiBlue} Abstract}
+\end{center}
+\vspace{1.2cm}
+
+\begin{otherlanguage}{english}
+
+\noindent
+In a mature telecommunications industry, customer retention has become a strategic priority. This project builds a predictive system for customer \emph{churn} from a dataset of one hundred thousand customers described by one hundred heterogeneous variables.
+
+\medskip
+
+The pipeline involves five stages~: an exploratory analysis revealing a balanced target, $215$ pairs of strongly correlated variables and around $343{,}000$ missing values concentrated in the socio-demographic columns~; a preprocessing combining stratified three-group imputation, missingness indicators and multivariate IQR outlier removal~; a feature engineering layer creating eleven business-driven variables, applying hybrid categorical encoding (frequency and one-hot) and a \texttt{log1p} transformation on forty skewed variables~; a modeling phase using a complexity ladder over six levels~; and a comparative study of five iterations that validates the design choices.
+
+\medskip
+
+The production model is a stacking ensemble of five base learners (LightGBM, XGBoost, Gradient Boosting, Random Forest, CatBoost) combined by a logistic regression meta-learner. With the top forty features selected by SHAP values, it reaches a test ROC--AUC of $0{,}703$, a Brier score of $0{,}219$ and a recall of $91~\%$ at the operating threshold of $0{,}329$. Multi-seed robustness analysis confirms the stability of the result ($\mathrm{AUC} = 0{,}699 \pm 0{,}004$). A TypeScript dashboard surfaces the model outputs to operational teams in five screens organised around the retention use case.
+
+\vfill
+\noindent\textbf{Keywords:} churn prediction, telecommunications, binary classification, stacking, LightGBM, CatBoost, SHAP, feature engineering, cross-validation, dashboard.
+\end{otherlanguage}

@@ -1,0 +1,107 @@
+La méthode dont parle ton prof s'appelle l'incremental complexity approach (ou complexity ladder) — c'est la bonne pratique standard en ML. Voici un plan structuré adapté à ton dataset.
+
+🎯 Pourquoi cette approche ?
+Établir un plancher : si un modèle complexe ne bat pas un baseline simple, c'est un problème (bug, fuite, ou problème mal posé)
+Justifier la complexité : un XGBoost qui fait +1% vs une régression logistique ne vaut peut-être pas la perte d'interprétabilité
+Construire l'intuition : voir où chaque famille de modèles bloque révèle la nature du problème (linéaire ? non-linéaire ? interactions ?)
+Sécurité MLOps : un baseline simple est facile à mettre en production et à monitorer
+
+⚙️ Setup commun (à faire UNE fois avant tous les modèles)
+🔪 Split des données
+Train (80%)  →  pour CV + tuning  →  ~71k lignes
+Test  (20%)  →  hold-out final, jamais touché  →  ~18k lignes
+Stratified split sur churn (déjà ~50/50 mais sécurité)
+📏 Métriques à suivre (toutes, pas une seule)
+
+💡 Pour le churn, ROC-AUC + F1 sont les deux à prioriser. La régression logistique calibrée est souvent meilleure que XGBoost pour des probabilités fiables, même si XGBoost gagne en discrimination.
+🔄 Cross-validation
+python
+StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+À chaque fold : scaler.fit() sur train uniquement, puis transform sur val. → toujours dans un Pipeline sklearn.
+📊 Tableau de tracking
+Crée un DataFrame de résultats que tu remplis à chaque modèle :
+| Modèle | Niveau | ROC-AUC (CV) | F1 (CV) | Accuracy | Train time | Inference time |Top features|
+🪜 Les 5 niveaux de complexité
+Niveau 0 — Baseline trivial (~30 min)
+Objectif : valider le pipeline + définir le plancher
+DummyClassifier(strategy='stratified') → ~0.50 ROC-AUC
+DummyClassifier(strategy='most_frequent') → 0.50 accuracy
+
+Critère pour passer au niveau 1 : tout modèle doit battre ces scores. Sinon → bug.
+
+Niveau 1 — Modèles linéaires & probabilistes (~1-2h)
+Objectif : baseline réel + interprétabilité maximale
+
+⚠️ Critique : ces modèles ont besoin de scaling (StandardScaler) — d'où l'importance du Pipeline.
+Ce qu'on regarde : quels coefficients de LR sont les plus forts ? → interprétation business directe (ex: "+1 sur eqpdays = +X% de proba de churn"). C'est précieux à présenter.
+
+Niveau 2 — Arbres simples & distance (~2h)
+Objectif : capturer les non-linéarités basiques
+
+💡 Pour KNN sur ton dataset : utilise un échantillon (10k lignes) et/ou réduis avec PCA à ~30 dimensions, sinon la malédiction de la dimensionnalité tue les performances.
+Ce qu'on regarde : si Decision Tree (max_depth=5-10) bat largement la LR, c'est que des interactions existent → les ensembles vont aider.
+
+Niveau 3 — Bagging d'arbres (~3h)
+Objectif : variance reduction
+Random Forest (n_estimators=200-500, max_depth à tuner)
+Extra Trees (variante plus rapide, plus de randomness)
+Pas besoin de scaling ici (modèles à arbres).
+Ce qu'on regarde :
+Feature importance (gini ou permutation) → comparer avec les coefficients de LR : cohérent ? Si oui = signal solide.
+Out-of-bag score (gratuit, alternative à la CV)
+
+Niveau 4 — Boosting (le plus probablement champion) (~4-6h)
+Objectif : performance maximale sur tabular data
+
+Approche recommandée :
+XGBoost ou LightGBM avec hyperparams par défaut → souvent déjà très bon
+Tuning avec RandomizedSearchCV (10-30 essais) puis GridSearchCV autour du meilleur
+Hyperparams clés à tuner : n_estimators, learning_rate, max_depth, subsample, colsample_bytree, reg_alpha, reg_lambda
+Early stopping sur un fold de validation pour éviter le sur-apprentissage
+
+Ce qu'on regarde :
+Gain de ROC-AUC vs Random Forest → si <2%, le gain ne vaut peut-être pas la complexité
+Feature importance (gain-based) + SHAP values pour l'interprétabilité
+
+
+Niveau 5 — Stacking / Blending (optionnel, ~2h)
+Objectif : combiner les meilleurs modèles
+StackingClassifier(
+    estimators=[LogisticRegression, RandomForest, XGBoost],
+    final_estimator=LogisticRegression(),
+    cv=5
+)
+
+🧪 À chaque niveau, vérifie systématiquement :
+✅ Score CV ≥ score baseline du niveau précédent
+✅ Pas d'overfitting majeur : train_score - val_score < 5%
+✅ Feature importance cohérente avec ton intuition métier (si eqpdays, months, change_mou ne sortent pas dans le top 10, c'est suspect)
+✅ Stabilité entre folds : variance des scores < 2% sur les 5 folds
+
+🗂️ Architecture proposée
+03_modeling_level0_baseline.ipynb       → DummyClassifier (plancher)
+04_modeling_level1_linear.ipynb         → Logistic Regression, Naive Bayes, LDA
+05_modeling_level2_trees_knn.ipynb      → Decision Tree, KNN
+06_modeling_level3_bagging.ipynb        → Random Forest, Extra Trees
+07_modeling_level4_boosting.ipynb       → XGBoost, LightGBM, GradientBoosting
+08_modeling_level5_stacking.ipynb       → Stacking + comparaison finale + threshold tuning + SHAP
+
+🔧 Module commun partagé
+Pour éviter la duplication massive entre 6 notebooks, je vais créer un fichier Python utilitaire modeling_utils.py qui contient :
+La fonction de split train/test (avec random_state=42)
+La fonction d'évaluation CV (5-fold stratifié, toutes les métriques)
+La fonction qui ajoute une ligne au results.csv partagé
+Les helpers de visualisation (ROC, confusion matrix)
+
+Chaque notebook fait from modeling_utils import * → 3 lignes au lieu de 50.
+📋 Structure type d'un notebook (identique pour tous)
+Imports & chargement du dataset + split
+Présentation du(des) modèle(s) du niveau (théorie courte)
+Entraînement avec hyperparams par défaut (baseline du modèle)
+Tuning (RandomizedSearchCV ou GridSearchCV)
+Évaluation finale sur le test set
+Interprétation (coefficients / feature importance / SHAP selon le niveau)
+Sauvegarde dans results.csv + modèle pickle
+
+Chaque notebook commence par : charger feature_engineered_data.csv, faire le split (avec random_state=42 pour reproductibilité), définir la fonction de CV/évaluation commune.
+Chaque notebook finit par : sauvegarder les résultats dans un results.csv partagé pour la comparaison finale.

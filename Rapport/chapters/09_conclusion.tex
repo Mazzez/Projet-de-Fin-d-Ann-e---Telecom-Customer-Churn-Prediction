@@ -1,0 +1,47 @@
+\chapter*{Conclusion générale et perspectives}
+\addcontentsline{toc}{chapter}{Conclusion générale et perspectives}
+\markboth{Conclusion générale et perspectives}{Conclusion générale et perspectives}
+
+Au terme de ce travail, il nous semble utile de prendre un peu de recul sur le chemin parcouru, sur ce que nos résultats nous apprennent réellement du problème traité, et sur les pistes que nous laissons ouvertes pour un éventuel approfondissement.
+
+\section*{Synthèse des apports}
+
+Le projet a livré un système prédictif complet, allant des données brutes jusqu'à un modèle de production accompagné de son interface de visualisation. Quatre points méritent d'être mis en avant.
+
+\textbf{Une chaîne reproductible.} Toute la chaîne, depuis le nettoyage jusqu'à l'évaluation finale, peut être ré-exécutée à l'identique grâce à une graine fixée et à un module utilitaire partagé entre les notebooks. Cette discipline, parfois sous-estimée dans les projets pédagogiques, conditionne la fiabilité des comparaisons que nous avons présentées entre les cinq itérations successives.
+
+\textbf{Un modèle de production validé.} Le \textit{stacking} de cinq bases (LightGBM, XGBoost, GradientBoosting, RandomForest et CatBoost) coiffé d'une régression logistique atteint un \textbf{ROC--AUC de $0{,}7029$} en test, avec un \textit{Brier score} de $0{,}2185$ et — au seuil opérationnel de $0{,}329$ — un \textbf{rappel de $91~\%$} sur la classe \texttt{churn}. La sélection de variables par SHAP a permis de ramener le modèle à $40$ features (sur les $115$ disponibles) sans perte de performance, ce qui le rend plus parcimonieux et plus rapide à inférer en production. L'audit anti-leakage en dix points et l'analyse de robustesse multi-graines (AUC $= 0{,}6991 \pm 0{,}0036$) confirment la fiabilité de l'ensemble.
+
+\textbf{Une démarche méthodologique transparente.} L'approche \emph{complexity ladder} a permis de documenter chaque palier de complexité par un gain marginal mesurable, et l'étude comparative des quatre itérations préliminaires a explicité les choix qui comptent (le seuil de nettoyage, la diversité des bases du \textit{stacking}, le réglage du seuil de décision) et ceux qui n'apportent presque rien (l'optimisation bayésienne par rapport à RandomSearch + GridSearch, la calibration sur un \textit{stacking} déjà bien calibré, l'option \texttt{passthrough=True}).
+
+\textbf{Un pont vers l'opérationnel.} Le \textit{dashboard} interactif développé en TypeScript matérialise les sorties du modèle en cinq écrans organisés autour du cas d'usage réel des équipes de rétention~: identifier les clients à risque, comprendre les facteurs de leur risque, déclencher des actions ciblées, et piloter le modèle dans le temps.
+
+\section*{Limites identifiées}
+
+Plusieurs limites doivent être posées honnêtement.
+
+\textbf{Un plafond de performance vraisemblablement intrinsèque.} Toutes les itérations convergent autour de $0{,}70$ d'AUC. L'optimisation bayésienne, la diversification des bases et la sélection de variables n'ont gratté que des millièmes au-delà. Cette convergence suggère un plafond lié à la \emph{nature des features disponibles}, pas à la stratégie de modélisation. Une part irréductible des résiliations s'explique vraisemblablement par des facteurs hors-données (déménagement, changement de situation familiale, offre concurrente non observée).
+
+\textbf{Une cible binaire et statique.} Notre modélisation prédit \emph{si} un client va churner dans une fenêtre fixée, mais pas \emph{quand}. Une approche par \textit{survival analysis} (modèle de Cox, AFT) donnerait une vision plus riche du risque dans le temps.
+
+\textbf{Un dataset équilibré, peu représentatif.} Le taux de \churn{} de $49{,}56~\%$ dans nos données est très éloigné des taux observés en pratique (de l'ordre de $1$ à $5~\%$ par mois pour un opérateur). Le modèle nécessitera une recalibration sur des données réelles, et le seuil de décision sera vraisemblablement à réajuster.
+
+\textbf{Le seuil F1-optimal calculé sur le test.} Pour une analyse offline, c'est acceptable~; pour un déploiement en production, ce seuil devrait être ré-évalué sur un set de validation séparé pour éviter tout biais d'optimisation.
+
+\section*{Perspectives d'amélioration}
+
+Quelques pistes nous semblent prometteuses pour aller au-delà du plafond observé.
+
+\textbf{Enrichir les données avant les modèles.} Puisque le plafond semble venir des features, c'est par leur enrichissement qu'on a le plus à gagner. Trois sources nous semblent prioritaires~: les données \emph{temporelles} (séries d'usage mensuelles, tendances, accélérations) qui ouvriraient la porte à des modèles séquentiels~; les données \emph{externes} (concurrence locale, qualité réseau mesurée, événements clients via le CRM)~; et les données \emph{textuelles} (transcriptions des appels au service client, sentiments dans les enquêtes NPS).
+
+\textbf{Passer de la prédiction à l'inférence causale.} Notre modèle répond à \emph{qui va churner~?}, mais ce qui intéresse réellement le métier, c'est \emph{sur qui une campagne aurait le plus d'impact~?}. Les méthodes d'\textit{uplift modeling} (T-learner, X-learner) répondent à cette seconde question et seraient une suite naturelle.
+
+\textbf{Industrialiser le cycle de vie du modèle.} Trois actions concrètes~: déployer en \textit{A/B testing} pour mesurer l'\textit{uplift} réel de rétention~; mettre en place un \textit{monitoring} de \textit{drift} sur la distribution des features et des prédictions~; automatiser un re-tuning trimestriel pour absorber les évolutions du comportement client.
+
+\textbf{Affiner l'interprétation pour le métier.} Intégrer SHAP directement dans l'API du \textit{dashboard} pour fournir aux conseillers commerciaux les raisons explicites d'une prédiction, en complément de la fiche client déjà présente.
+
+\section*{Apport personnel}
+
+Ce projet a été l'occasion de confronter, sur un cas réel et complet, les méthodes vues en cours à toutes les imperfections d'un dataset industriel. Au-delà des compétences techniques, il a renforcé chez nous la conviction que la rigueur méthodologique — la discipline du \textit{seed} fixé, des modules partagés, des comparaisons \textit{toutes choses égales par ailleurs} — vaut souvent mieux que l'empilement de techniques sophistiquées. Une chaîne propre qui plafonne à $0{,}70$ d'AUC enseigne plus, et est plus utile en production, qu'un \textit{stacking} bricolé qui prétend atteindre $0{,}75$ mais s'effondre à la première donnée nouvelle.
+
+C'est cette leçon, plus que les chiffres eux-mêmes, que nous retiendrons de ce travail.

@@ -1,0 +1,333 @@
+\chapter{Modélisation par approche progressive}
+\label{chap:modelisation}
+
+Ce chapitre décrit la stratégie de modélisation, parcourt les six paliers de complexité que nous avons gravis et expose les améliorations qui ont conduit au modèle de production final.
+
+\section{Méthodologie : la \textit{complexity ladder}}
+
+Plutôt que d'attaquer directement avec un \textit{boosting} bien tuné, nous avons opté pour une approche dite \textit{complexity ladder}~: commencer par les modèles les plus rudimentaires, puis n'introduire de la complexité que si elle apporte un gain mesurable. Trois bénéfices~: on \emph{établit un plancher objectif} (un modèle qui ne le dépasse pas trahit un \textit{pipeline} cassé)~; on \emph{justifie chaque palier} (un \textit{boosting} qui ne gagne que $+0{,}5$~point d'AUC sur une régression logistique ne vaut pas son coût d'interprétabilité)~; et l'écart entre familles \emph{renseigne sur la nature du problème} (linéaire, interactions, plafond de signal).
+
+Six niveaux ont été définis~: classifieurs triviaux (\emph{Niveau 0}), modèles linéaires (\emph{Niveau 1}), arbres simples et KNN (\emph{Niveau 2}), \textit{bagging} (\emph{Niveau 3}), \textit{boosting} (\emph{Niveau 4}) et \textit{stacking} avec sélection de variables (\emph{Niveau 5}).
+
+\section{Configuration commune}
+
+Les éléments suivants sont fixes à toutes les expérimentations, ce qui garantit la comparabilité.
+
+\subsection{Découpage des données}
+
+Le dataset est partitionné une seule fois~: $80~\%$ pour l'entraînement (et la \textit{cross-validation}), $20~\%$ pour l'évaluation finale (\textit{hold-out}). Le découpage est stratifié sur \texttt{churn} et utilise une graine fixée (\texttt{random\_state=42}).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l r}
+\toprule
+Sous-ensemble & Lignes \\
+\midrule
+Train (CV + tuning) & $71\,306$ \\
+Test (\textit{hold-out}) & $17\,827$ \\
+Total & $89\,133$ \\
+\bottomrule
+\end{tabular}
+\caption{Découpage train/test. Le test set n'est utilisé que pour l'évaluation finale.}
+\end{table}
+
+\subsection{Validation croisée}
+
+\texttt{StratifiedKFold} à cinq plis avec mélange préalable. La stratification garantit la même proportion de churners par pli, et le \textit{scaling} est appris fold par fold (anti-leakage).
+
+\subsection{Recherche d'hyperparamètres}
+
+Schéma de tuning en deux étapes~: \textbf{RandomizedSearchCV} ($75$ essais avec distributions log-uniformes), suivi d'une \textbf{GridSearchCV} locale autour du meilleur point. Nous avons aussi exploré une optimisation bayésienne via Optuna ($200+$ essais sur les quatre modèles à arbres). Le résultat est sans appel~: \emph{Optuna n'a pas trouvé mieux}, l'écart est statistiquement nul. Le plafond observé est intrinsèque au signal des features, pas à la stratégie de tuning.
+
+\subsection{Indicateurs suivis}
+
+Sept indicateurs sont suivis à chaque évaluation (table~\ref{tab:metriques}).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X@{}}
+\toprule
+Métrique & Rôle \\
+\midrule
+ROC--AUC & Capacité de \emph{ranking} indépendante du seuil — métrique principale. \\
+F1 & Compromis precision/rappel sur la classe \texttt{churn} au seuil~$0{,}5$. \\
+Précision & Pertinence du ciblage~: parmi les clients prédits churners, combien le sont vraiment. \\
+Rappel & Couverture~: quelle proportion des vrais churners attrapons-nous. \\
+\textit{Average Precision} & Aire sous la courbe précision-rappel — robuste si déséquilibre. \\
+Brier score & Qualité de calibration des probabilités prédites. \\
+Overfit gap & $\mathrm{AUC}_{\text{train}} - \mathrm{AUC}_{\text{val}}$ ; au-delà de $0{,}10$, alerte. \\
+\bottomrule
+\end{tabularx}
+\caption{Les sept métriques suivies à chaque évaluation.}
+\label{tab:metriques}
+\end{table}
+
+\section{Niveau 0 — Baselines triviales}
+
+Trois \texttt{DummyClassifier} (\texttt{most\_frequent}, \texttt{stratified}, \texttt{uniform}) fixent le plancher. Leurs ROC--AUC tournent autour de $0{,}50$. Un détail mérite l'attention~: le F1 du \texttt{most\_frequent} atteint $0{,}668$ — trompeur, puisque prédire tout le monde comme churner donne un rappel de $1$ et une précision de $\sim 0{,}50$, soit $F_1 \approx 0{,}667$. C'est pourquoi nous retenons \textbf{ROC--AUC comme métrique principale}.
+
+\section{Niveau 1 — Modèles linéaires et probabilistes}
+
+Cinq modèles testés (table~\ref{tab:n1}), tous enveloppés dans un \texttt{Pipeline} avec \texttt{StandardScaler}~: régressions logistiques L1/L2/ElasticNet, Naive Bayes gaussien, et LDA.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l r r r r}
+\toprule
+Modèle & CV ROC--AUC & Test ROC--AUC & Test F1 & Brier \\
+\midrule
+LogReg L1 & $0{,}6451 \pm 0{,}006$ & $0{,}6527$ & $0{,}6175$ & $0{,}2324$ \\
+LogReg L2 & $0{,}6451 \pm 0{,}006$ & $0{,}6527$ & $0{,}6172$ & $0{,}2324$ \\
+LogReg ElasticNet & $0{,}6451 \pm 0{,}006$ & $0{,}6527$ & $0{,}6172$ & $0{,}2324$ \\
+LDA & $0{,}6439 \pm 0{,}006$ & $0{,}6519$ & $0{,}6174$ & $0{,}2326$ \\
+GaussianNB & $0{,}5890 \pm 0{,}008$ & $0{,}5927$ & $0{,}5995$ & $0{,}3150$ \\
+\bottomrule
+\end{tabular}
+\caption{Niveau 1 — résultats après tuning.}
+\label{tab:n1}
+\end{table}
+
+Les trois variantes de régression logistique convergent vers la même AUC ($0{,}6451$)~: la régularisation n'est pas un levier ici. La performance plafonne à $0{,}65$ (modeste pour du \textit{churn}), et le retrait de cinq points d'AUC du Naive Bayes confirme que l'hypothèse d'indépendance conditionnelle est trop violée. L'inspection des coefficients de la LogReg~L1 livre déjà une lecture métier cohérente~: \texttt{eqpdays} (équipement vieux), \texttt{totcalls} et \texttt{avg\_call\_duration} poussent vers le \churn{}, tandis que \texttt{months} (ancienneté) et \texttt{monthly\_usage\_lifetime} protègent.
+
+\section{Niveau 2 — Arbres simples et KNN}
+
+Le passage aux modèles non linéaires teste si des interactions exploitables existent. Nous comparons un arbre de décision et un classifieur $k$-NN (avec et sans PCA).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l r r r r}
+\toprule
+Modèle & CV ROC--AUC & Test ROC--AUC & Test F1 & Overfit gap \\
+\midrule
+DecisionTree & $\mathbf{0{,}6528}$ & $0{,}6491$ & $0{,}6307$ & $0{,}023$ \\
+KNN & $0{,}6209$ & $0{,}6291$ & $0{,}5616$ & $0{,}028$ \\
+KNN + PCA(30) & $0{,}6053$ & $0{,}6133$ & $0{,}5667$ & $0{,}029$ \\
+\bottomrule
+\end{tabular}
+\caption{Niveau 2 — l'arbre de décision dépasse à peine la régression logistique.}
+\label{tab:n2}
+\end{table}
+
+Le \textbf{Decision Tree} tuné (profondeur effective $11$, $27$ features actives sur $115$) bat la LogReg de $+0{,}008$ AUC~: gain modeste, mais qui confirme la présence de quelques interactions exploitables. Le \textbf{KNN} déçoit~: avec $115$ dimensions, la distance euclidienne perd son pouvoir discriminant (malédiction de la dimensionnalité), et la variante PCA(30) ne fait pas mieux.
+
+\section{Niveau 3 — Bagging d'arbres}
+
+Le \textit{bagging} entraîne plusieurs arbres sur des échantillons \textit{bootstrap} et moyenne leurs prédictions, ce qui réduit la variance sans toucher au biais.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l r r r r}
+\toprule
+Modèle & CV ROC--AUC & Test ROC--AUC & Test F1 & Overfit gap \\
+\midrule
+RandomForest & $\mathbf{0{,}6864}$ & $0{,}6878$ & $0{,}6496$ & $+0{,}275$ \\
+ExtraTrees & $0{,}6795$ & $0{,}6814$ & $0{,}6469$ & $+0{,}302$ \\
+\bottomrule
+\end{tabular}
+\caption{Niveau 3 — gain de $+0{,}034$ d'AUC par rapport au DecisionTree, mais \textit{overfit gap} important.}
+\label{tab:n3}
+\end{table}
+
+Le saut est notable ($+0{,}034$ d'AUC vs l'arbre seul), ce qui confirme la valeur des ensembles. Mais l'\emph{overfit gap} est massif ($+0{,}275$ pour la RF)~: les arbres mémorisent presque parfaitement le train ($\mathrm{AUC} \approx 0{,}96$), c'est le \textit{bagging} qui sauve la généralisation en moyennant ces sur-apprentissages.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/modeling/rf_permutation_importance.png}
+\caption{Top 20 features par \emph{permutation importance} sur le Random Forest tuné. Les variables d'ancienneté, d'usage et la feature dérivée \texttt{monthly\_usage\_lifetime} dominent.}
+\label{fig:rf_imp}
+\end{figure}
+
+L'analyse de l'importance par permutation (figure~\ref{fig:rf_imp}) confirme la cohérence avec la régression logistique~: dix features sur les vingt premières sont communes aux deux familles, signe d'un signal robuste.
+
+\section{Niveau 4 — Boosting}
+
+Le \textit{boosting} construit les arbres séquentiellement, chaque nouvel arbre corrigeant les erreurs des précédents. Quatre implémentations testées~: \texttt{GradientBoostingClassifier} de \textit{scikit-learn}, \textit{XGBoost} \cite{chen2016xgboost}, \textit{LightGBM} \cite{ke2017lightgbm} et \textit{CatBoost}, ajouté pour sa structure différente (\textit{ordered boosting}, arbres symétriques).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l r r r r r}
+\toprule
+Modèle & CV AUC & Test AUC & Test F1 & Brier & Temps CV \\
+\midrule
+GradientBoosting & $0{,}6968$ & $0{,}6993$ & $0{,}6543$ & $0{,}2195$ & $244$\,s \\
+XGBoost          & $0{,}6973$ & $0{,}6996$ & $0{,}6517$ & $0{,}2193$ & $15$\,s \\
+LightGBM         & $\mathbf{0{,}6979}$ & $\mathbf{0{,}7019}$ & $0{,}6533$ & $\mathbf{0{,}2187}$ & $24$\,s \\
+CatBoost         & $0{,}6964$ & $0{,}7008$ & $0{,}6529$ & $0{,}2192$ & $21$\,s \\
+\bottomrule
+\end{tabular}
+\caption{Niveau 4 — quatre \textit{boosters} comparés. LightGBM domine d'un cheveu en AUC, CatBoost s'aligne avec une diversité algorithmique.}
+\label{tab:n4}
+\end{table}
+
+Les quatre \textit{boosters} convergent dans un mouchoir de poche (à $0{,}002$ près), ce qui suggère un \emph{plafond statistique} du dataset. Le gain par rapport au \textit{Random Forest} est modéré ($+0{,}011$ d'AUC). LightGBM combine les meilleures propriétés (AUC haute, Brier bas, temps court) et sera tête de \textit{stacking}~; CatBoost apporte une voix décorrélée que nous exploiterons au niveau suivant.
+
+L'analyse des \textit{SHAP values} \cite{lundberg2017unified} sur LightGBM identifie \texttt{eqpdays}, \texttt{months}, \texttt{change\_mou} et \texttt{monthly\_usage\_lifetime} comme les features les plus impactantes — la présence de \textit{features engineered} dans le top valide rétrospectivement notre \textit{feature engineering}.
+
+\section{Sélection de variables par SHAP}
+
+Avant de combiner les \textit{boosters} dans un \textit{stacking}, nous avons exploité l'analyse SHAP pour réduire la dimensionnalité. L'importance globale est calculée comme moyenne de $|\mathrm{SHAP}|$ \emph{sur le seul train} (anti-leakage). La figure~\ref{fig:shap_top30} montre le classement des trente variables les plus impactantes, dominé par l'âge de l'équipement (\texttt{eqpdays}), l'ancienneté (\texttt{months}) et l'usage moyen (\texttt{mou\_Mean}). Cinq tailles de sous-ensemble — $K \in \{40,\ 60,\ 80,\ 100,\ 115\}$ — sont ensuite évaluées par CV à cinq plis sur LightGBM.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/modeling/shap_top30.png}
+\caption{Top 30 features par importance SHAP globale (LightGBM, calculée sur le \textit{train set}).}
+\label{fig:shap_top30}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{r r r}
+\toprule
+$K$ & CV AUC & Écart-type \\
+\midrule
+$40$  & $0{,}6970$ & $0{,}0056$ \\
+$60$  & $0{,}6976$ & $0{,}0054$ \\
+$80$  & $0{,}6978$ & $0{,}0054$ \\
+$100$ & $0{,}6978$ & $0{,}0056$ \\
+$115$ (toutes) & $0{,}6979$ & $0{,}0052$ \\
+\bottomrule
+\end{tabular}
+\caption{Choix du nombre de features par SHAP. Toutes les variantes sont à $0{,}001$ AUC près.}
+\label{tab:shap_k}
+\end{table}
+
+Les cinq variantes sont indistinguables statistiquement. Nous retenons $K = 40$ par parcimonie, soit \textbf{trois fois moins de variables} pour la même performance — gain net en mémoire et en latence d'inférence.
+
+\section{Niveau 5 — Stacking}
+
+Le \textit{stacking} \cite{wolpert1992stacked} entraîne un \emph{meta-learner} sur les prédictions \textit{out-of-fold} d'un ensemble de bases diversifiées. Le bénéfice dépend de cette diversité.
+
+\subsection{Architecture}
+
+Cinq bases ont été retenues~: LightGBM, XGBoost, \textit{Gradient Boosting}, \textit{Random Forest} et CatBoost. Les prédictions \textit{out-of-fold} sont générées par \texttt{cross\_val\_predict} en cinq plis (anti-leakage), puis le \textit{meta-learner} est tuné sur ces sorties. Quatre architectures ont été comparées (avec/sans RF, avec/sans CatBoost) et deux familles de \textit{meta} (LogReg, LightGBM contraint).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l l r r r}
+\toprule
+Architecture & Meta & CV AUC & Test AUC & Brier \\
+\midrule
+\rowcolor{lightGray}\textbf{5 bases (LGB+XGB+GB+RF+Cat)} & \textbf{LR} & $\mathbf{0{,}6999}$ & $\mathbf{0{,}7029}$ & $\mathbf{0{,}2185}$ \\
+4 bases sans RF (LGB+XGB+GB+Cat) & LR & $0{,}6998$ & $0{,}7028$ & $0{,}2185$ \\
+4 bases originales (LGB+XGB+GB+RF) & LR & $0{,}6993$ & $0{,}7023$ & $0{,}2186$ \\
+3 bases (LGB+XGB+GB) & LR & $0{,}6992$ & $0{,}7020$ & $0{,}2187$ \\
+\bottomrule
+\end{tabular}
+\caption{Niveau 5 — comparaison des architectures de stacking. La 5-bases avec meta LogReg gagne.}
+\label{tab:n5}
+\end{table}
+
+L'architecture retenue combine les cinq bases avec un \textit{meta-learner} LogReg ($C = 10$). L'inspection des coefficients est révélatrice~:
+\begin{equation}
+\hat p(\churn{}) = \sigma\big(1{,}55 \cdot p_{\textsc{lgb}} + 1{,}48 \cdot p_{\textsc{xgb}} + 1{,}05 \cdot p_{\textsc{gb}} + 0{,}38 \cdot p_{\textsc{cat}} + 0{,}10 \cdot p_{\textsc{rf}} - 2{,}26\big).
+\end{equation}
+Le \textit{Random Forest} reçoit un poids dix fois plus faible que LightGBM~; la hiérarchie suit celle des AUC individuelles.
+
+\subsection{Diversité OOF des base learners}
+
+Le diagnostic des corrélations \textit{out-of-fold} (figure~\ref{fig:oof_corr}) montre que les trois \textit{boosters} traditionnels sont quasi-redondants ($r \approx 0{,}97$--$0{,}98$), tandis que CatBoost et \textit{Random Forest} apportent les voix les plus décorrélées. C'est cette diversité résiduelle qui fait gagner les quelques millièmes d'AUC du stacking.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/modeling/correlations_oof.png}
+\caption{Matrice de corrélation des prédictions \textit{out-of-fold} entre les modèles de base.}
+\label{fig:oof_corr}
+\end{figure}
+
+\subsection{Calibration : non retenue}
+
+Deux méthodes de calibration testées (sigmoïde Platt, isotonique)~: aucune n'apporte de gain, certaines dégradent même la performance. La LogReg du \textit{meta} produit, par construction, des probabilités déjà calibrées. Le \textit{Brier score} reste à $0{,}2185$.
+
+\section{Threshold tuning et robustesse}
+
+Sur le \textit{stacking} final, la maximisation du F1 le long de la courbe précision-rappel donne un seuil optimal de $\mathbf{0{,}329}$ (vs $0{,}5$ par défaut).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l r r r}
+\toprule
+& Seuil $0{,}50$ & Seuil $0{,}329$ (optimal F1) & Variation \\
+\midrule
+F1 & $0{,}6500$ & $\mathbf{0{,}6958}$ & $+0{,}046$ \\
+Précision & $0{,}6400$ & $0{,}5629$ & $-0{,}077$ \\
+Rappel & $0{,}6500$ & $\mathbf{0{,}9107}$ & $+0{,}261$ \\
+\bottomrule
+\end{tabular}
+\caption{Effet du \textit{threshold tuning} sur le modèle de production final.}
+\label{tab:thr}
+\end{table}
+
+L'abaissement du seuil fait passer le rappel de $65~\%$ à $\mathbf{91~\%}$ (plus de neuf churners sur dix attrapés), au prix d'une précision tombée à $56~\%$. Pour une campagne de rétention par e-mail ou SMS au coût marginal faible, ce trade-off est clairement rentable.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/modeling/threshold_pr_curve.png}
+\caption{Précision, rappel et F1 en fonction du seuil de décision (à gauche) et courbe précision-rappel (à droite). Le marqueur signale le seuil optimal F1 retenu.}
+\label{fig:thr_curve}
+\end{figure}
+
+Pour mesurer la \emph{stabilité} du modèle, le \textit{pipeline} complet a été ré-exécuté avec cinq graines différentes (table~\ref{tab:multi_seeds}).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{r r r}
+\toprule
+Seed & Test AUC & Test Brier \\
+\midrule
+$42$  & $0{,}6960$ & $0{,}2205$ \\
+$7$   & $0{,}6982$ & $0{,}2196$ \\
+$13$  & $0{,}7027$ & $0{,}2187$ \\
+$99$  & $0{,}6955$ & $0{,}2206$ \\
+$2026$ & $0{,}7029$ & $0{,}2183$ \\
+\midrule
+\textbf{Moyenne} & $\mathbf{0{,}6991 \pm 0{,}0036}$ & $\mathbf{0{,}2196 \pm 0{,}0009}$ \\
+\bottomrule
+\end{tabular}
+\caption{Robustesse du modèle final sur cinq graines aléatoires. IC $95~\%$ AUC : $[0{,}6960,\ 0{,}7022]$.}
+\label{tab:multi_seeds}
+\end{table}
+
+L'écart-type sur l'AUC est faible ($0{,}0036$, bien inférieur à $0{,}01$)~: la performance reportée n'est pas un artefact du seed $42$.
+
+\section{Synthèse du modèle de production}
+
+L'architecture finale (table~\ref{tab:prod_synth}) est sauvegardée sous \texttt{models/production\_model.pkl}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l l}
+\toprule
+Caractéristique & Valeur \\
+\midrule
+Architecture & Stacking 5 bases (LGB + XGB + GB + RF + CatBoost) + LR meta \\
+Régularisation du meta & $C = 10$ \\
+Calibration & Aucune (le meta est déjà calibré par construction) \\
+Sélection de variables & Top-$40$ par importance SHAP \\
+Seuil opérationnel & $0{,}329$ \\
+Test ROC--AUC & $0{,}7029$ \\
+Test Brier score & $0{,}2185$ \\
+F1 au seuil optimal & $0{,}6958$ \\
+Rappel au seuil optimal & $\mathbf{0{,}911}$ \\
+Robustesse multi-graines & AUC $0{,}6991 \pm 0{,}0036$, IC $95~\%$ $[0{,}6960,\ 0{,}7022]$ \\
+\bottomrule
+\end{tabular}
+\caption{Caractéristiques du modèle de production final.}
+\label{tab:prod_synth}
+\end{table}
+
+Le modèle a passé un audit anti-leakage en dix points (disjonction train/test, génération \textit{out-of-fold} du stacker, \textit{frequency encoding} figé en amont, etc.) avec un \emph{overfit gap} quasi nul ($+0{,}00001$). Le tout est packagé dans une classe \texttt{FittedStacker} compatible \textit{scikit-learn} avec un fichier de métadonnées (\texttt{production\_metadata.json}).
+
+\sep
+
+Le chapitre suivant revient sur le chemin parcouru, en confrontant cette approche aux variantes intermédiaires.

@@ -1,0 +1,28 @@
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+\markboth{Introduction générale}{Introduction générale}
+
+Dans un secteur des télécommunications devenu mature, la croissance se joue sur la capacité à \emph{retenir} les abonnés plutôt qu'à en conquérir de nouveaux. Le \textit{churn} (résiliation) est devenu un enjeu stratégique central~: chaque client qui part est une perte sèche pour l'opérateur sortant et un gain pour le concurrent. Anticiper la résiliation avant qu'elle ne se produise ouvre la possibilité d'agir — c'est l'enjeu auquel ce projet répond.
+
+Construire un système prédictif de \textit{churn} pose plusieurs difficultés. Le jeu de données rassemble cent mille clients décrits par cent variables hétérogènes (usage, revenus, qualité de service, profils socio-démographiques, codes administratifs). Beaucoup sont mal renseignées, fortement corrélées ou asymétriques, et le signal utile est noyé dans du bruit (les raisons réelles d'une résiliation incluent souvent des facteurs hors-données). La performance accessible est donc bornée par la qualité du dataset autant que par la sophistication des modèles.
+
+\section*{Objectifs}
+
+Ce projet poursuit quatre objectifs interconnectés~:
+
+\begin{itemize}
+  \item \textbf{Comprendre} les données par une analyse exploratoire rigoureuse, en identifiant les défauts de qualité (valeurs manquantes, redondances, outliers) qui menaceraient la modélisation.
+  \item \textbf{Préparer} ces données pour qu'elles soient utilisables par les modèles, à travers une chaîne d'imputation, de nettoyage et d'enrichissement par \textit{feature engineering}.
+  \item \textbf{Construire} un modèle prédictif performant en explorant systématiquement les grandes familles d'algorithmes de classification supervisée, du plus simple au plus complexe, et en justifiant chaque palier de complexité par un gain mesurable.
+  \item \textbf{Valider} les choix méthodologiques par des études comparatives qui mesurent l'impact des principaux leviers (seuil de nettoyage, configuration du \textit{stacking}, calibration, choix du seuil de décision).
+\end{itemize}
+
+Au-delà de la performance brute, nous accordons une importance particulière à l'\emph{interprétabilité} et à la \emph{reproductibilité}. Un modèle légèrement moins précis mais explicable a souvent plus de valeur business qu'un modèle marginalement meilleur mais opaque.
+
+\section*{Démarche}
+
+Le projet s'inscrit dans le cadre \textbf{CRISP-DM} \cite{chapman2000crispdm}. À l'intérieur de la phase de modélisation, nous appliquons une stratégie dite \textit{complexity ladder}~: plutôt qu'un modèle puissant d'emblée, on parcourt six niveaux de complexité croissante (du \textit{baseline} au \textit{stacking}), ce qui force à mesurer le gain marginal de chaque famille et révèle le moment où la sophistication cesse de payer. Le travail est conduit en Python (\texttt{pandas}, \texttt{scikit-learn} \cite{pedregosa2011scikit}, \texttt{XGBoost} \cite{chen2016xgboost}, \texttt{LightGBM} \cite{ke2017lightgbm}, \texttt{SHAP} \cite{lundberg2017unified}) avec une graine fixée et un module utilitaire partagé pour la reproductibilité.
+
+\section*{Plan du rapport}
+
+Le rapport est organisé en huit chapitres. Le \textbf{chapitre~\ref{chap:cadre}} pose le cadre général. Le \textbf{chapitre~\ref{chap:fondements}} rappelle les fondements théoriques mobilisés. Le \textbf{chapitre~\ref{chap:eda}} présente le dataset et l'analyse exploratoire~; le \textbf{chapitre~\ref{chap:pretraitement}} décrit le pré-traitement (imputation, outliers, choix du seuil)~; le \textbf{chapitre~\ref{chap:fe}} détaille le \textit{feature engineering}. Le \textbf{chapitre~\ref{chap:modelisation}} expose la \textit{complexity ladder} en six niveaux et le modèle de production. Le \textbf{chapitre~\ref{chap:comparative}} confronte ce pipeline à plusieurs variantes. Le \textbf{chapitre~\ref{chap:dashboard}} présente le \textit{dashboard} interactif. La conclusion revient sur les apports, les limites et les pistes d'amélioration. Les annexes regroupent dictionnaire de variables, hyperparamètres et tableaux de résultats détaillés.

@@ -1,0 +1,243 @@
+/* =============================================================
+   ESSAI Churn Dashboard — Color & Type Foundations
+   -------------------------------------------------------------
+   Surface = neutral slate. Primary = ESSAI deep blue.
+   Semantic ramp = red / amber / emerald aligned with risk bands.
+   ============================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+:root {
+  /* ---------- Brand ---------- */
+  --essai-blue-900: #002C5C;
+  --essai-blue-800: #003A77;
+  --essai-blue-700: #00468C;   /* primary */
+  --essai-blue-600: #1E6FBF;
+  --essai-blue-500: #1E90FF;   /* accent */
+  --essai-blue-400: #4FA8FF;
+  --essai-blue-300: #8AC3FF;
+  --essai-blue-100: #E1EEFB;
+  --essai-blue-50:  #F1F7FE;
+
+  /* ---------- Neutral / Slate ---------- */
+  --slate-950: #0B1220;
+  --slate-900: #0F172A;
+  --slate-800: #1E293B;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748B;
+  --slate-400: #94A3B8;
+  --slate-300: #CBD5E1;
+  --slate-200: #E2E8F0;
+  --slate-100: #F1F5F9;
+  --slate-50:  #F8FAFC;
+  --white:     #FFFFFF;
+
+  /* ---------- Semantic ---------- */
+  --risk-high-700:  #B91C1C;
+  --risk-high-600:  #DC2626;   /* alert red */
+  --risk-high-100:  #FEE2E2;
+  --risk-high-50:   #FEF2F2;
+
+  --risk-med-700:   #B45309;
+  --risk-med-600:   #F59E0B;   /* amber */
+  --risk-med-100:   #FEF3C7;
+  --risk-med-50:    #FFFBEB;
+
+  --risk-low-700:   #047857;
+  --risk-low-600:   #10B981;   /* emerald */
+  --risk-low-100:   #D1FAE5;
+  --risk-low-50:    #ECFDF5;
+
+  --info-600:       #1E90FF;
+  --info-100:       #DBEAFE;
+
+  /* ---------- Type scale ---------- */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* line-height tightens as size grows */
+  --text-xs:   12px;   --lh-xs: 16px;
+  --text-sm:   13px;   --lh-sm: 18px;
+  --text-base: 14px;   --lh-base: 20px;
+  --text-md:   16px;   --lh-md: 22px;
+  --text-lg:   18px;   --lh-lg: 26px;
+  --text-xl:   20px;   --lh-xl: 28px;
+  --text-2xl:  24px;   --lh-2xl: 30px;
+  --text-3xl:  28px;   --lh-3xl: 34px;
+  --text-4xl:  32px;   --lh-4xl: 38px;
+  --text-display: 40px; --lh-display: 46px;
+
+  --tracking-tight: -0.015em;
+  --tracking-snug:  -0.005em;
+  --tracking-wide:   0.04em;
+
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-semi:    600;
+  --weight-bold:    700;
+
+  /* ---------- Radii ---------- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;   /* default for cards */
+  --radius-2xl: 20px;
+  --radius-pill: 999px;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ---------- Shadows (light) ---------- */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 8px -2px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 12px 24px -8px rgba(15, 23, 42, 0.10), 0 4px 8px -4px rgba(15, 23, 42, 0.05);
+  --shadow-popover: 0 16px 40px -12px rgba(15, 23, 42, 0.18);
+  --shadow-focus-ring: 0 0 0 3px rgba(30, 144, 255, 0.25);
+
+  /* ---------- Borders ---------- */
+  --border-thin: 1px;
+  --border-med:  1.5px;
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast:   120ms;
+  --dur-base:   180ms;
+  --dur-slow:   320ms;
+
+  /* =============================================================
+     SEMANTIC TOKENS — light theme (default)
+     ============================================================= */
+
+  /* Backgrounds */
+  --bg-app:        var(--slate-50);
+  --bg-surface:    var(--white);
+  --bg-subtle:     var(--slate-100);
+  --bg-muted:      var(--slate-50);
+  --bg-inverse:    var(--slate-900);
+  --bg-overlay:    rgba(15, 23, 42, 0.55);
+
+  /* Foreground */
+  --fg-1: var(--slate-900);   /* primary text — titles, KPIs */
+  --fg-2: var(--slate-700);   /* secondary text — body */
+  --fg-3: var(--slate-500);   /* tertiary — labels, captions */
+  --fg-4: var(--slate-400);   /* placeholder, disabled */
+  --fg-on-primary: var(--white);
+  --fg-on-inverse: var(--slate-100);
+  --fg-link: var(--essai-blue-700);
+  --fg-link-hover: var(--essai-blue-800);
+
+  /* Borders */
+  --border-1: var(--slate-200);   /* default hairline */
+  --border-2: var(--slate-300);   /* stronger / focus rest */
+  --border-3: var(--slate-400);
+
+  /* Brand surfaces */
+  --brand:           var(--essai-blue-700);
+  --brand-hover:     var(--essai-blue-800);
+  --brand-active:    var(--essai-blue-900);
+  --brand-soft:      var(--essai-blue-100);
+  --brand-soft-fg:   var(--essai-blue-800);
+  --accent:          var(--essai-blue-500);
+
+  /* Risk semantic */
+  --risk-high-fg:    var(--risk-high-700);
+  --risk-high-bg:    var(--risk-high-100);
+  --risk-high-solid: var(--risk-high-600);
+  --risk-med-fg:     var(--risk-med-700);
+  --risk-med-bg:     var(--risk-med-100);
+  --risk-med-solid:  var(--risk-med-600);
+  --risk-low-fg:     var(--risk-low-700);
+  --risk-low-bg:     var(--risk-low-100);
+  --risk-low-solid:  var(--risk-low-600);
+}
+
+/* =============================================================
+   DARK theme — applied via [data-theme="dark"]
+   ============================================================= */
+[data-theme="dark"] {
+  --bg-app:     var(--slate-950);
+  --bg-surface: #111B2E;            /* slightly lifted from app */
+  --bg-subtle:  #172238;
+  --bg-muted:   #0F1A2D;
+  --bg-inverse: var(--white);
+  --bg-overlay: rgba(0, 0, 0, 0.65);
+
+  --fg-1: #F1F5F9;
+  --fg-2: #CBD5E1;
+  --fg-3: #94A3B8;
+  --fg-4: #64748B;
+  --fg-on-primary: var(--white);
+  --fg-on-inverse: var(--slate-900);
+  --fg-link: var(--essai-blue-400);
+  --fg-link-hover: var(--essai-blue-300);
+
+  --border-1: rgba(148, 163, 184, 0.14);
+  --border-2: rgba(148, 163, 184, 0.22);
+  --border-3: rgba(148, 163, 184, 0.32);
+
+  --brand:        var(--essai-blue-500);
+  --brand-hover:  var(--essai-blue-400);
+  --brand-active: var(--essai-blue-300);
+  --brand-soft:   rgba(30, 144, 255, 0.14);
+  --brand-soft-fg: var(--essai-blue-300);
+
+  --risk-high-bg: rgba(220, 38, 38, 0.15);
+  --risk-high-fg: #FCA5A5;
+  --risk-med-bg:  rgba(245, 158, 11, 0.15);
+  --risk-med-fg:  #FCD34D;
+  --risk-low-bg:  rgba(16, 185, 129, 0.15);
+  --risk-low-fg:  #6EE7B7;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.30);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.40), 0 1px 3px rgba(0, 0, 0, 0.30);
+  --shadow-md: 0 4px 8px -2px rgba(0, 0, 0, 0.45), 0 2px 4px -2px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 24px -8px rgba(0, 0, 0, 0.55), 0 4px 8px -4px rgba(0, 0, 0, 0.40);
+  --shadow-popover: 0 16px 40px -12px rgba(0, 0, 0, 0.65);
+}
+
+/* =============================================================
+   SEMANTIC TYPE — class-based, matches brief sizes
+   - hero     32px (page hero / KPI numbers)
+   - h1       28px (page title)
+   - h2       24px (section title)
+   - h3       18px
+   - body     14px (default)
+   - caption  12px
+   - kpi      32–40px tabular numerals
+   ============================================================= */
+.t-display { font: var(--weight-semi) var(--text-display)/var(--lh-display) var(--font-sans); letter-spacing: var(--tracking-tight); color: var(--fg-1); }
+.t-h1      { font: var(--weight-semi) var(--text-3xl)/var(--lh-3xl) var(--font-sans); letter-spacing: var(--tracking-tight); color: var(--fg-1); }
+.t-h2      { font: var(--weight-semi) var(--text-2xl)/var(--lh-2xl) var(--font-sans); letter-spacing: var(--tracking-snug); color: var(--fg-1); }
+.t-h3      { font: var(--weight-semi) var(--text-lg)/var(--lh-lg) var(--font-sans); color: var(--fg-1); }
+.t-body    { font: var(--weight-regular) var(--text-base)/var(--lh-base) var(--font-sans); color: var(--fg-2); }
+.t-body-strong { font: var(--weight-medium) var(--text-base)/var(--lh-base) var(--font-sans); color: var(--fg-1); }
+.t-small   { font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-sans); color: var(--fg-2); }
+.t-caption { font: var(--weight-medium) var(--text-xs)/var(--lh-xs) var(--font-sans); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--fg-3); }
+.t-label   { font: var(--weight-medium) var(--text-sm)/var(--lh-sm) var(--font-sans); color: var(--fg-2); }
+.t-mono    { font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-mono); color: var(--fg-1); font-variant-numeric: tabular-nums; }
+.t-kpi     { font: var(--weight-semi) var(--text-display)/var(--lh-display) var(--font-sans); letter-spacing: var(--tracking-tight); color: var(--fg-1); font-variant-numeric: tabular-nums; }
+.t-kpi-sm  { font: var(--weight-semi) var(--text-3xl)/var(--lh-3xl) var(--font-sans); letter-spacing: var(--tracking-tight); color: var(--fg-1); font-variant-numeric: tabular-nums; }
+
+/* Page baseline */
+html, body {
+  background: var(--bg-app);
+  color: var(--fg-1);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--lh-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

@@ -1,0 +1,21 @@
+\cleardoublepage
+\thispagestyle{empty}
+\vspace*{1.5cm}
+\begin{center}
+{\Huge\bfseries\color{essaiBlue} Résumé}
+\end{center}
+\vspace{1.2cm}
+
+\noindent
+Dans un secteur des télécommunications devenu mature, la rétention des clients constitue un enjeu stratégique central. Ce projet construit un système prédictif du \emph{churn} (résiliation) à partir d'un dataset de cent mille clients décrits par cent variables hétérogènes.
+
+\medskip
+
+La chaîne de traitement comporte cinq étapes~: une analyse exploratoire qui révèle une cible équilibrée, $215$ paires de variables fortement corrélées et environ $343\,000$ valeurs manquantes concentrées sur les colonnes socio-démographiques~; un pré-traitement combinant imputation stratifiée en trois groupes, indicateurs binaires d'absence et nettoyage des outliers par score IQR multivarié~; un \textit{feature engineering} créant onze variables métier et appliquant un encodage hybride (\textit{frequency} et \textit{one-hot}) ainsi qu'une transformation \texttt{log1p} sur quarante variables asymétriques~; une modélisation par approche progressive en six niveaux de complexité~; et une étude comparative de cinq itérations qui valide les choix retenus.
+
+\medskip
+
+Le modèle de production est un \textit{stacking} de cinq modèles de base (LightGBM, XGBoost, Gradient Boosting, Random Forest, CatBoost) combinés par une régression logistique. Avec une sélection des quarante features les plus importantes par valeurs SHAP, il atteint un ROC--AUC de $0{,}703$ en test, un Brier score de $0{,}219$ et un rappel de $91~\%$ au seuil opérationnel de $0{,}329$. La robustesse multi-graines confirme la stabilité du résultat ($\mathrm{AUC} = 0{,}699 \pm 0{,}004$). Un \textit{dashboard} interactif développé en TypeScript matérialise les sorties du modèle pour les équipes opérationnelles, en cinq écrans articulés autour du cas d'usage métier de la rétention.
+
+\vfill
+\noindent\textbf{Mots-clés~:} \emph{churn}, télécommunications, classification binaire, \textit{stacking}, LightGBM, CatBoost, SHAP, \textit{feature engineering}, validation croisée, \textit{dashboard}.

@@ -1,0 +1,154 @@
+\chapter{Hyperparamètres optimaux}
+\label{annexe:hyperparams}
+
+Cette annexe consigne les hyperparamètres retenus pour les cinq modèles de base et le \textit{meta-learner} du modèle de production. Tous ces réglages sont obtenus par optimisation bayésienne (Optuna) ou recherche RandomSearch + GridSearch sur le dataset \texttt{SEUIL=15} après réduction aux $40$ features sélectionnées par SHAP. Ils sont sérialisés avec le modèle dans \texttt{models/production\_model.pkl}.
+
+\section*{LightGBM}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l r}
+\toprule
+Hyperparamètre & Valeur \\
+\midrule
+\texttt{n\_estimators}     & $889$ \\
+\texttt{learning\_rate}    & $0{,}0158$ \\
+\texttt{num\_leaves}       & $48$ \\
+\texttt{max\_depth}        & $10$ \\
+\texttt{min\_child\_samples} & $22$ \\
+\texttt{reg\_alpha}        & $3{,}99$ \\
+\texttt{reg\_lambda}       & $0{,}0051$ \\
+\texttt{subsample}         & $0{,}91$ \\
+\texttt{colsample\_bytree} & $\sim 0{,}70$ \\
+\texttt{objective}         & \texttt{binary} \\
+\texttt{metric}            & \texttt{auc} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{XGBoost}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l r}
+\toprule
+Hyperparamètre & Valeur \\
+\midrule
+\texttt{n\_estimators}     & $392$ \\
+\texttt{learning\_rate}    & $0{,}0353$ \\
+\texttt{max\_depth}        & $8$ \\
+\texttt{min\_child\_weight} & $8$ \\
+\texttt{gamma}             & $0{,}048$ \\
+\texttt{reg\_alpha}        & $0{,}829$ \\
+\texttt{reg\_lambda}       & $0{,}355$ \\
+\texttt{subsample}         & $0{,}944$ \\
+\texttt{colsample\_bytree} & $0{,}725$ \\
+\texttt{objective}         & \texttt{binary:logistic} \\
+\texttt{eval\_metric}      & \texttt{auc} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Gradient Boosting (\textit{scikit-learn})}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l r}
+\toprule
+Hyperparamètre & Valeur \\
+\midrule
+\texttt{n\_estimators}      & $454$ \\
+\texttt{learning\_rate}     & $0{,}0264$ \\
+\texttt{max\_depth}         & $7$ \\
+\texttt{min\_samples\_leaf} & $24$ \\
+\texttt{min\_samples\_split} & $28$ \\
+\texttt{max\_features}      & $0{,}357$ \\
+\texttt{subsample}          & $0{,}902$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Random Forest}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l r}
+\toprule
+Hyperparamètre & Valeur \\
+\midrule
+\texttt{n\_estimators}      & $687$ \\
+\texttt{max\_depth}         & $20$ \\
+\texttt{max\_features}      & $0{,}241$ \\
+\texttt{min\_samples\_leaf} & $7$ \\
+\texttt{min\_samples\_split} & $33$ \\
+\texttt{criterion}          & \texttt{entropy} \\
+\texttt{bootstrap}          & \texttt{True} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{CatBoost}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l r}
+\toprule
+Hyperparamètre & Valeur \\
+\midrule
+\texttt{iterations}          & $773$ \\
+\texttt{learning\_rate}      & $0{,}0416$ \\
+\texttt{depth}               & $6$ \\
+\texttt{l2\_leaf\_reg}       & $2{,}96$ \\
+\texttt{border\_count}       & $173$ \\
+\texttt{bagging\_temperature} & $0{,}80$ \\
+\texttt{loss\_function}      & \texttt{Logloss} \\
+\texttt{eval\_metric}        & \texttt{AUC} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Meta-learner (régression logistique)}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l r}
+\toprule
+Hyperparamètre & Valeur \\
+\midrule
+\texttt{C}        & $10{,}0$ \\
+\texttt{penalty}  & \texttt{l2} \\
+\texttt{solver}   & \texttt{lbfgs} \\
+\texttt{max\_iter} & $2\,000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Coefficients appris par le \textit{meta-learner} sur les sorties des cinq base learners~:
+
+\[
+\hat p(\churn{}) = \sigma\big(1{,}55 \cdot p_{\textsc{lgb}} + 1{,}48 \cdot p_{\textsc{xgb}} + 1{,}05 \cdot p_{\textsc{gb}} + 0{,}38 \cdot p_{\textsc{cat}} + 0{,}10 \cdot p_{\textsc{rf}} - 2{,}26\big).
+\]
+
+\section*{Configuration globale}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l r}
+\toprule
+Paramètre & Valeur \\
+\midrule
+\texttt{RANDOM\_STATE}     & $42$ \\
+\texttt{TEST\_SIZE}        & $0{,}20$ \\
+\texttt{N\_SPLITS} (CV)    & $5$ (\texttt{StratifiedKFold}) \\
+Seuil opérationnel         & $0{,}329$ \\
+Nombre de features         & $40$ (top SHAP) \\
+\bottomrule
+\end{tabular}
+\end{table}

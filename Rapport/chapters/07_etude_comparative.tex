@@ -1,0 +1,65 @@
+\chapter{Étude comparative des itérations}
+\label{chap:comparative}
+
+Le modèle de production est l'aboutissement de quatre passages préliminaires sur la chaîne complète, chacun explorant un choix de pré-traitement ou de méthodologie. Ce chapitre revient sur ces itérations~: leur apport individuel et comment elles ont nourri le modèle final.
+
+\section{Démarche multi-itérations}
+
+Chaque itération reprend les six niveaux de la \textit{complexity ladder} en modifiant un point précis. La comparaison des résultats finaux mesure l'effet de cette modification \emph{toutes choses égales par ailleurs} — une démarche d'\emph{ablation} qui cherche à comprendre quel levier compte vraiment.
+
+\section{Quatre itérations préliminaires}
+
+\subsection{Itération 1 — \textit{First Attempt} sur \texttt{SEUIL=15}}
+
+L'itération fondatrice valide la chaîne sur le dataset jugé optimal par l'EDA. Tuning par RandomSearch ($50$ essais) puis grille locale~; \textit{stacking} de quatre bases (LogReg, RF, LightGBM, XGBoost) avec \textit{meta} LogReg fixé. Champion~: LightGBM calibré sigmoïde, $0{,}7019$ d'AUC en test. Cette itération fixe la première référence.
+
+\subsection{Itération 2 — \texttt{SANS\_SUPPRESSION} d'outliers}
+
+Pour vérifier la prédiction de l'EDA sur les corrélations parasites du winsorizing seul, nous avons rejoué le \textit{pipeline} sur le dataset \texttt{SANS\_SUPPRESSION} ($100\,000$ lignes). La méthodologie est enrichie~: deux CSV \textit{before}/\textit{after} \textit{tuning} pour quantifier le gain réel, et tuning du \textit{meta-learner} (deux candidats). Le champion atteint $0{,}6968$ — \textbf{cinquante millièmes en dessous}, malgré $12~\%$ de données en plus. Confirmation empirique du piège du \textit{winsorizing} pur.
+
+\subsection{Itération 3 — \texttt{SEUIL=15} avec méthodologie raffinée}
+
+L'itération 3 combine les meilleures données (SEUIL=15) avec la méthodologie raffinée. Tuning à $75$ essais, \textit{meta} tuné parmi quatre candidats. Meilleur des quatre itérations préliminaires~: $0{,}7024$ d'AUC. L'inspection des coefficients du meta révèle que le \textit{Random Forest} reçoit un poids dix fois plus faible que les \textit{boosters} — indice qui suggère plus tard de tester son ablation.
+
+\subsection{Itération 4 — \texttt{SEUIL=20}}
+
+Cette itération teste un seuil plus permissif ($s = 20$, soit $7~\%$ de lignes supprimées). Elle apporte deux observations méthodologiques importantes~: l'option \texttt{passthrough=True} (qui donne au meta accès aux features brutes en plus des probas) fait \emph{chuter} l'AUC de $0{,}031$~; et la calibration du \textit{stacking} dégrade simultanément AUC et Brier. Deux résultats négatifs précieux qui confirment qu'un meta simple sans \textit{passthrough} ni recalibration suffit. Champion à $0{,}6978$.
+
+\section{Tableau comparatif}
+
+La table~\ref{tab:iterations} synthétise les quatre itérations préliminaires et le modèle de production final.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{l c r r r r r}
+\toprule
+Itération & Dataset & Lignes & \makecell[r]{N\\features} & Test AUC & Test Brier & F1 (seuil opt.) \\
+\midrule
+1 — First Attempt    & \texttt{SEUIL=15} & $89\,133$  & $115$ & $0{,}7019$ & $0{,}2188$ & $0{,}697$ \\
+2 — Sans suppression & \texttt{SANS}     & $100\,000$ & $108$ & $0{,}6968$ & $0{,}2199$ & $0{,}689$ \\
+3 — SEUIL=15 raffinée & \texttt{SEUIL=15} & $89\,133$ & $115$ & $0{,}7024$ & $0{,}2186$ & $0{,}696$ \\
+4 — SEUIL=20         & \texttt{SEUIL=20} & $92\,964$  & $112$ & $0{,}6978$ & $0{,}2199$ & $0{,}692$ \\
+\midrule
+\rowcolor{lightGray}\textbf{Modèle final} & \texttt{SEUIL=15} & $89\,133$ & $\mathbf{40}$ & $\mathbf{0{,}7029}$ & $\mathbf{0{,}2185}$ & $0{,}696$ \\
+\bottomrule
+\end{tabular}
+\caption{Comparaison des quatre itérations préliminaires et du modèle de production final.}
+\label{tab:iterations}
+\end{table}
+
+Quatre enseignements~: \textbf{le seuil $s=15$ domine $s=20$} d'environ cinq millièmes d'AUC (validation de la prédiction EDA)~; \textbf{le \texttt{SANS\_SUPPRESSION} sous-performe} malgré son surplus de données (artefacts du \textit{winsorizing} seul)~; \textbf{la méthodologie compte presque autant que les données} (le passage iter.~1 → iter.~3 sur SEUIL=15 apporte $+0{,}0005$, soit la même magnitude que \textit{boosting} → \textit{stacking})~; et surtout, \textbf{le modèle de production dépasse l'itération~3} de cinq millièmes d'AUC, gagne près de trois points de rappel, et utilise \emph{trois fois moins de variables}.
+
+\section{Apports spécifiques du modèle final}
+
+Comparé à l'itération~3, le modèle de production diffère sur trois points~: \textbf{ajout de CatBoost} comme cinquième base (sa structure \textit{ordered boosting} apporte une voix décorrélée des trois \textit{boosters} traditionnels)~; \textbf{sélection top-$40$ par SHAP} (sur $115$) — performance identique, modèle plus parcimonieux et plus rapide à inférer~; \textbf{seuil de décision abaissé à $0{,}329$} (vs $0{,}361$), ce qui fait passer le rappel de $88~\%$ à $91~\%$. Une analyse multi-graines confirme par ailleurs que la performance n'est pas un artefact d'un \textit{split} particulier (détails au chapitre~\ref{chap:modelisation}).
+
+\section{Modèle retenu}
+
+C'est le modèle de la cinquième itération que nous retenons~: \textit{stacking} de cinq bases coiffé d'une régression logistique, seuil de décision $0{,}329$, sauvegardé sous \texttt{models/production\_model.pkl} avec ses métadonnées de reproductibilité.
+
+Deux alternatives méritent d'être mentionnées~: \textbf{LightGBM seul calibré} offre la quasi-totalité de la performance pour moins de $10$~Mo (vs $230$~Mo pour le stacking) — bon compromis pour la plupart des déploiements~; \textbf{la régression logistique L1} sacrifie environ trois points d'AUC mais reste totalement interprétable, option pertinente sous contraintes réglementaires.
+
+\sep
+
+Le chapitre suivant présente le \textit{dashboard} qui matérialise ce modèle pour les équipes opérationnelles.

@@ -1,0 +1,128 @@
+% =====================================================================
+%  Rapport PFA — Telecom Customer Churn Prediction
+%  Auteur   : Mazzez Mohamed Amine
+%  Encadrant: M. Mohamed Adam Baccouche
+%  ESSAI — Année universitaire 2025/2026
+% =====================================================================
+
+\documentclass[12pt,a4paper,oneside]{report}
+
+% --- Encodage et langue ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% --- Mise en page ---
+\usepackage[a4paper,margin=2.5cm,headheight=15pt]{geometry}
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{parskip}
+\usepackage{emptypage}
+
+% --- Mathématiques ---
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+
+% --- Graphiques et figures ---
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{float}
+\graphicspath{{figures/}{figures/eda/}{figures/modeling/}{figures/general/}}
+
+% --- Tableaux ---
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{colortbl}
+\usepackage{xcolor}
+
+% --- Listings de code ---
+\usepackage{listings}
+\input{style/code_style.tex}
+
+% --- En-têtes / pieds de page ---
+\usepackage{fancyhdr}
+
+% --- Style des titres ---
+\usepackage{titlesec}
+
+% --- Hyperliens ---
+\usepackage[unicode,
+            colorlinks=true,
+            linkcolor=black,
+            citecolor=black!70!blue,
+            urlcolor=blue!60!black,
+            pdftitle={Rapport PFA — Telecom Customer Churn Prediction},
+            pdfauthor={Mazzez Mohamed Amine}]{hyperref}
+
+% --- Bibliographie ---
+\usepackage[backend=biber,style=numeric-comp,sorting=none,maxbibnames=99]{biblatex}
+\addbibresource{references.bib}
+
+% --- Style ESSAI custom ---
+\usepackage{style/essai_style}
+
+% =====================================================================
+\begin{document}
+
+% --- Pagination en chiffres romains pour les pages liminaires ---
+\pagenumbering{roman}
+
+\input{front_matter/page_de_garde.tex}
+
+\input{front_matter/dedicaces.tex}
+\input{front_matter/remerciements.tex}
+\input{front_matter/resume.tex}
+\input{front_matter/abstract.tex}
+
+\cleardoublepage
+\pdfbookmark[0]{Table des matières}{toc}
+\tableofcontents
+\cleardoublepage
+\listoffigures
+\cleardoublepage
+\listoftables
+\cleardoublepage
+\input{front_matter/abreviations.tex}
+
+% --- Pagination en chiffres arabes pour le corps ---
+\cleardoublepage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% --- En-têtes pour le corps ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\nouppercase{\leftmark}}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% --- Chapitres ---
+\input{chapters/00_introduction.tex}
+\input{chapters/01_cadre_general.tex}
+\input{chapters/02_fondements_theoriques.tex}
+\input{chapters/03_donnees_eda.tex}
+\input{chapters/04_pretraitement.tex}
+\input{chapters/05_feature_engineering.tex}
+\input{chapters/06_modelisation.tex}
+\input{chapters/07_etude_comparative.tex}
+\input{chapters/08_dashboard.tex}
+\input{chapters/09_conclusion.tex}
+
+% --- Bibliographie ---
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliographie}
+\printbibliography[title={Bibliographie}]
+
+% --- Annexes ---
+\appendix
+\input{annexes/A_dictionnaire.tex}
+\input{annexes/B_hyperparams.tex}
+\input{annexes/C_resultats_complets.tex}
+
+\end{document}

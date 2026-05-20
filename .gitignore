@@ -1,0 +1,83 @@
+# ============================================================
+# Système / OS
+# ============================================================
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# ============================================================
+# Environnement Python
+# ============================================================
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.ipynb_checkpoints/
+
+# ============================================================
+# Node / Vite (dashboard)
+# ============================================================
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ============================================================
+# LaTeX — artefacts de compilation
+# ============================================================
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+
+# ============================================================
+# Modèles entraînés (trop volumineux pour Git — voir README)
+# Régénérables via les notebooks correspondants
+# ============================================================
+Modeling/**/models/*.pkl
+Modeling/**/models/*.joblib
+Modeling/**/models/*.cbm
+Modeling/**/catboost_info/
+Modeling/**/optuna_studies/
+Modeling/**/__pycache__/
+Modeling/**/artifacts/*.pkl
+
+# ============================================================
+# Données générées (régénérables via les notebooks)
+# Les CSV bruts < 100 MB sont conservés
+# ============================================================
+Modeling/**/feature_engineered_data.csv
+Data/clean_data_(SANS_SUPPRESSION).csv
+Data/clean_data_(SEUIL=20).csv
+Data/clean_data_(SEUIL=25).csv
+Data/clean_data_(SEUIL=30).csv
+
+# ============================================================
+# Designs / archives Figma exportés
+# ============================================================
+Dashboard/*.zip
+Dashboard/ESSAI Churn Dashboard Design System*/
+
+# ============================================================
+# Divers
+# ============================================================
+*.tmp
+*.bak
+.idea/
+.vscode/

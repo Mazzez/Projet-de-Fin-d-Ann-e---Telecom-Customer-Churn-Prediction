@@ -1,0 +1,54 @@
+\chapter{Cadre général du projet}
+\label{chap:cadre}
+
+Ce chapitre pose le décor du projet~: pourquoi le \churn{} mobilise les opérateurs, quelle problématique nous traitons, et avec quelle démarche.
+
+\section{Le secteur des télécommunications}
+
+Le marché des télécommunications a atteint la maturité dans la plupart des pays développés~: la quasi-totalité des foyers dispose déjà d'un abonnement mobile. L'acquisition ne vient donc plus du recrutement de \og premiers utilisateurs \fg{} mais du transfert d'abonnés entre concurrents. Chaque résiliation représente une perte sèche pour l'opérateur sortant et un gain pour celui qui récupère le client~: la concurrence ne se joue plus sur la conquête, mais sur la \emph{rétention}.
+
+\section{Le phénomène du churn}
+
+Le \emph{churn} désigne la résiliation d'un contrat — variable binaire dans notre cadre. Trois constats motivent l'attention qui lui est portée~: le coût de rétention est cinq à sept fois inférieur au coût d'acquisition \cite{verbeke2012new}~; l'effet sur le revenu récurrent est mécanique (chaque point de \churn{} évité, multiplié par l'ARPU\footnote{\emph{Average Revenue Per User}.} et la taille de la base, donne des montants substantiels)~; et le \churn{} est rarement instantané — il s'accompagne de signaux faibles (usage en baisse, multiplication des appels au support, qualité de service perçue dégradée). C'est cette dernière propriété qui rend le problème accessible à l'apprentissage automatique~: les comportements observés \emph{avant} la résiliation portent une information exploitable.
+
+\section{Problématique}
+
+La question opérationnelle est simple~: \emph{parmi les clients actifs, lesquels sont les plus susceptibles de résilier prochainement~?} Sa traduction statistique l'est moins. Trois difficultés~: le signal est \emph{noyé dans du bruit} (beaucoup de résiliations ont des causes hors-données — déménagement, mariage, offre concurrente)~; les variables sont \emph{nombreuses, hétérogènes et imparfaites} (usages, facturation, profils, dates, beaucoup de valeurs manquantes)~; et le \emph{critère de performance n'est pas évident} — un modèle qui détecte 95~\% des résiliants en accusant un client fidèle sur deux ne sera pas exploitable comme un modèle plus prudent.
+
+\section{Objectifs}
+
+Le projet poursuit quatre objectifs~: \emph{comprendre} et nettoyer un jeu de données réel (100~000 clients, 100 variables)~; \emph{construire} des variables dérivées informatives par lecture métier~; \emph{entraîner et comparer} un éventail de modèles, du plus simple au plus sophistiqué~; \emph{sélectionner} un modèle de production justifié par un compromis performance / fiabilité / coût / interprétabilité. Un \textit{dashboard} interactif vient matérialiser le modèle pour un usage opérationnel.
+
+\section{Démarche méthodologique}
+
+Le projet s'inscrit dans le standard \textbf{CRISP-DM} \cite{chapman2000crispdm} (compréhension métier, données, préparation, modélisation, évaluation, déploiement). À l'intérieur de la phase de modélisation, nous adoptons une stratégie dite \emph{complexity ladder}~: plutôt qu'un modèle puissant d'emblée, on parcourt des paliers de complexité croissante (du \textit{baseline} trivial au \textit{stacking}). Cette discipline, détaillée au chapitre~\ref{chap:modelisation}, valide la cohérence du \textit{pipeline}, quantifie le gain marginal de chaque famille, et évite de surinvestir dans une complexité que les données ne justifient pas.
+
+\section{Outils et environnement}
+
+Le travail a été mené en \textbf{Python~3} dans des notebooks \textit{Jupyter}, qui mêlent code, visualisations et commentaires. Les principales bibliothèques sont listées table~\ref{tab:outils}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{>{\bfseries}l L{0.66\linewidth}}
+\toprule
+Bibliothèque & Usage principal \\
+\midrule
+\texttt{pandas}, \texttt{numpy} & Manipulation et calcul matriciel sur les tableaux de données. \\
+\texttt{matplotlib}, \texttt{seaborn} & Visualisations statistiques (histogrammes, boxplots, matrices de corrélation). \\
+\texttt{scipy.stats} & Tests d'hypothèse pour l'analyse bivariée. \\
+\texttt{scikit-learn} \cite{pedregosa2011scikit} & Modèles linéaires, arbres, ensembles, métriques, \textit{cross-validation}, recherche d'hyperparamètres. \\
+\texttt{xgboost} \cite{chen2016xgboost} & Implémentation optimisée du \textit{gradient boosting}. \\
+\texttt{lightgbm} \cite{ke2017lightgbm} & Variante \textit{leaf-wise} du \textit{gradient boosting}, plus rapide sur les grands volumes. \\
+\texttt{shap} \cite{lundberg2017unified} & Interprétabilité \textit{post-hoc} des modèles à arbres. \\
+\bottomrule
+\end{tabular}
+\caption{Principales bibliothèques Python utilisées dans le projet.}
+\label{tab:outils}
+\end{table}
+
+Toute la chaîne est ré-exécutable de bout en bout grâce à un \textit{seed} fixe et à un module utilitaire partagé. Cette reproductibilité conditionne la fiabilité des comparaisons que nous présenterons.
+
+\sep
+
+Le chapitre suivant rappelle les concepts théoriques mobilisés~; le suivant détaille le jeu de données et notre analyse exploratoire.

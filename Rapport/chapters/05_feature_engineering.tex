@@ -1,0 +1,92 @@
+\chapter{Feature Engineering}
+\label{chap:fe}
+
+À la sortie du chapitre précédent, les données sont propres mais brutes. Le \textit{feature engineering} les enrichit en quatre opérations~: création de variables dérivées métier, encodage des catégorielles, réduction de l'asymétrie, élimination des redondances.
+
+\section{Création de features métier}
+
+Onze variables dérivées ont été créées (table~\ref{tab:fe_features}), toutes calculées par division entre deux colonnes existantes selon une logique métier vérifiable. Une fonction \texttt{safe\_div} retourne $0$ quand le dénominateur l'est — convention métier raisonnable~: un client sans activité a un ratio nul, pas une médiane qui injecterait un signal inexistant.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily}l >{\ttfamily}c X@{}}
+\toprule
+\textnormal{Feature} & \textnormal{Formule} & \textnormal{Sens métier} \\
+\midrule
+rev\_per\_min            & totrev~/~totmou               & Yield économique~: revenu généré par minute consommée. \\
+avg\_call\_duration      & totmou~/~totcalls             & Durée moyenne d'un appel. Un appel long peut signaler un usage intensif ou un appel au service client. \\
+overage\_revenue\_ratio  & ovrrev\_Mean~/~rev\_Mean      & Part du revenu provenant des dépassements de forfait — pression tarifaire perçue. \\
+overage\_usage\_ratio    & ovrmou\_Mean~/~mou\_Mean      & Part de l'usage qui a lieu en dépassement — inadéquation forfait/usage. \\
+drop\_block\_rate        & drop\_blk\_Mean~/~attempt\_Mean & Taux d'échec d'appel — indicateur direct de qualité de service. \\
+custcare\_per\_min       & custcare\_Mean~/~mou\_Mean    & Fréquence des appels au support rapportée à l'usage — friction relationnelle. \\
+monthly\_rev\_lifetime   & totrev~/~months               & Revenu mensuel moyen sur toute l'ancienneté du client. \\
+monthly\_usage\_lifetime & totmou~/~months               & Usage mensuel moyen sur toute l'ancienneté. \\
+models\_per\_phone       & models~/~phones               & Diversité des appareils possédés — proxy du turnover matériel. \\
+inactive\_sub\_ratio     & (uniqsubs $-$ actvsubs)~/~uniqsubs & Part des souscriptions devenues inactives — désengagement multi-lignes. \\
+TenureGroup              & --                            & Discrétisation de \texttt{months} en quatre tranches~: \texttt{0\_12}, \texttt{12\_24}, \texttt{24\_36}, \texttt{36\_plus}. \\
+\bottomrule
+\end{tabularx}
+\caption{Les onze variables créées par \textit{feature engineering}.}
+\label{tab:fe_features}
+\end{table}
+
+L'idée commune~: prendre deux colonnes liées et calculer leur rapport, en pariant que la \emph{relation} porte un signal que les valeurs absolues ne livrent pas. Deux clients ayant le même \texttt{rev\_Mean} peuvent ainsi se distinguer par un \texttt{rev\_per\_min} élevé (forte monétisation) ou faible (forfait sous-utilisé) — distinction invisible dans les colonnes brutes.
+
+\section{Encodage des variables catégorielles}
+
+Le choix de la méthode dépend de la cardinalité.
+
+\subsection{Frequency encoding (haute cardinalité)}
+
+Pour les cinq variables avec plus de $6$ modalités (\texttt{crclscod}, \texttt{area}, \texttt{ethnic}, \texttt{dwllsize}, \texttt{HHstatin}), un \textit{one-hot} brut créerait plus de cent colonnes clairsemées. Nous appliquons un \emph{frequency encoding}~: chaque modalité $m$ de $X$ est remplacée par sa fréquence relative dans le train,
+\begin{equation}
+\phi_X(m) = \frac{|\{i \in \text{train} : X_i = m\}|}{|\text{train}|}.
+\label{eq:freq}
+\end{equation}
+Une seule colonne dense par variable, qui préserve un ordre informatif. Les \emph{mappings} sont calculés sur le train et sauvegardés dans \texttt{feature\_engineering\_metadata.json} pour application cohérente en production (anti-leakage).
+
+\subsection{One-hot encoding (faible cardinalité)}
+
+Les $17$ catégorielles avec $\leq 6$ modalités sont encodées en \textit{one-hot} avec \texttt{drop\_first=True} pour éviter la colinéarité parfaite~: \texttt{marital}, \texttt{prizm\_social\_one}, \texttt{TenureGroup}, \texttt{dualband}, indicateurs d'enfants, etc.
+
+\section{Réduction d'asymétrie par \texttt{log1p}}
+
+L'asymétrie marquée des variables d'usage et de revenu (\textit{skewness} dépassant souvent $5$) pose problème aux modèles linéaires. La transformation $\texttt{log1p}(x) = \ln(1 + x)$ tasse les queues droites tout en restant définie en $x = 0$. Nous l'avons appliquée aux \textbf{40 variables} numériques avec $|\text{skew}| > 1$ et valeurs $\geq 0$ (les variables comme \texttt{change\_mou}, qui peuvent être négatives, sont exclues). La \textit{skewness} moyenne passe de $\approx 3{,}5$ à $\approx 0{,}8$ après transformation.
+
+\section{Filtre de corrélation \textit{target-aware}}
+
+Les grappes très corrélées identifiées en EDA ($|r| > 0{,}95$) sont filtrées avec une règle \emph{informée par la cible}~: pour chaque paire $(X_i, X_j)$ avec $|\rho(X_i, X_j)| > 0{,}95$, on conserve celle qui est la plus corrélée à \texttt{churn},
+\begin{equation}
+\text{garder } X_k \text{ tel que } k = \argmax_{k' \in \{i,j\}} |\rho(X_{k'}, \texttt{churn})|.
+\end{equation}
+Au total, \textbf{18 features} sont supprimées~: \texttt{adjrev}, \texttt{adjmou}, \texttt{adjqty} (versions ajustées redondantes avec les totaux)~; le cluster d'appels (\texttt{plcd\_vce\_Mean}, \texttt{attempt\_Mean}, \texttt{comp\_vce\_Mean})~; les dépassements \texttt{ovrmou\_Mean} et \texttt{ovrrev\_Mean}~; et quelques modalités de \textit{one-hot} (\texttt{hnd\_webcap\_WCMB}, \texttt{ownrent\_Unknown}, etc.).
+
+\section{Dataset final pour la modélisation}
+
+Le dataset final compte \textbf{89~133 lignes et 116 colonnes} ($115$ features + cible). Toutes les valeurs sont numériques, sans \texttt{NaN}, avec des distributions assainies. La table~\ref{tab:fe_synthese} récapitule l'évolution depuis le brut.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l r r}
+\toprule
+Étape & Lignes & Colonnes \\
+\midrule
+Dataset brut & $100\,000$ & $100$ \\
+Après imputation NaN + flags \texttt{\_was\_nan} & $100\,000$ & $109$ \\
+Après suppression IQR multivariée ($s = 15$) & $89\,133$ & $109$ \\
+Après création des 11 features dérivées & $89\,133$ & $120$ \\
+Après encodage des catégorielles & $89\,133$ & $134$ \\
+Après filtre de corrélation \textit{target-aware} & $89\,133$ & $\mathbf{116}$ \\
+\bottomrule
+\end{tabular}
+\caption{Évolution des dimensions du dataset au fil des transformations.}
+\label{tab:fe_synthese}
+\end{table}
+
+Le \emph{scaling} n'est volontairement pas appliqué ici~: il sera intégré aux \textit{pipelines} de modélisation, ajusté \emph{fold par fold} pendant la CV pour éviter toute fuite du \textit{test} vers l'entraînement.
+
+\sep
+
+Le chapitre suivant aborde la modélisation supervisée par paliers de complexité.

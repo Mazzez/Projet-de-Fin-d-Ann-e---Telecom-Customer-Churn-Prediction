@@ -1,0 +1,78 @@
+\chapter{Pré-traitement des données}
+\label{chap:pretraitement}
+
+Le diagnostic du chapitre précédent a identifié deux défauts à traiter~: NaN nombreux et structurés, observations atypiques. Toutes les opérations sont déterministes et appliquées dans un ordre fixe~: déduplication, correction des types, imputation, traitement des outliers, validation.
+
+\section{Stratégie d'imputation des valeurs manquantes}
+
+Nous avons stratifié l'imputation selon le \emph{taux} et la \emph{nature} de chaque variable, en trois groupes (table~\ref{tab:imputation}).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{0.22\linewidth} X >{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
+\toprule
+Groupe & Variables concernées & Stratégie d'imputation \\
+\midrule
+G1 — démographiques (NaN $> 10~\%$) & \texttt{numbcars}, \texttt{lor}, \texttt{income}, \texttt{adults}, \texttt{dwllsize}, \texttt{HHstatin}, \texttt{ownrent}, \texttt{dwlltype}, \texttt{infobase} (9 variables) & flag \texttt{\_was\_nan} + médiane (numérique) ou ``Unknown'' (catégorielle) \\
+\addlinespace
+G2 — catégorielles modérées ($3$--$10~\%$) & \texttt{hnd\_webcap}, \texttt{prizm\_social\_one}, \texttt{ethnic}, \texttt{marital}, \texttt{kid0\_2} à \texttt{kid16\_17}, \texttt{creditcd}, \texttt{forgntvl}, \texttt{truck}, \texttt{rv} & mode (valeur la plus fréquente) \\
+\addlinespace
+G3 — numériques faibles ($< 2~\%$) & \texttt{rev\_Mean}, \texttt{mou\_Mean}, \texttt{change\_mou}, \texttt{change\_rev}, \texttt{hnd\_price} et autres & médiane simple \\
+\bottomrule
+\end{tabularx}
+\caption{Stratégie d'imputation en trois groupes selon le taux de \texttt{NaN}.}
+\label{tab:imputation}
+\end{table}
+
+\subsection{Indicateurs \texttt{\_was\_nan}}
+
+Pour le groupe G1, l'imputation s'accompagne d'un \emph{drapeau binaire} \texttt{\{nom\_variable\}\_was\_nan} valant $1$ si la valeur d'origine manquait. Ce choix répond à l'observation faite en EDA~: l'absence n'est pas aléatoire et peut elle-même être informative (refus de communiquer ses informations foyer, par exemple). Neuf indicateurs sont créés, portant le nombre de colonnes à $109$.
+
+\subsection{Cas particulier des variables \texttt{avg6\_*}}
+
+Les trois variables \texttt{avg6mou}, \texttt{avg6qty}, \texttt{avg6rev} ($2{,}8~\%$ de NaN) sont imputées en cascade~: par leur version trois mois (\texttt{avg3\_*}, fortement corrélée), puis par la médiane si \texttt{avg3\_*} manque aussi. Ce raffinement préserve la cohérence des trajectoires d'usage.
+
+À l'issue de cette étape, le dataset ne contient \emph{plus aucune valeur manquante}.
+
+\section{Traitement des outliers}
+
+Le traitement se fait en deux temps~: \emph{suppression} des observations multi-atypiques, puis \emph{winsorizing} par colonne.
+
+\subsection{Suppression multivariée par score IQR}
+
+Le score IQR multivarié (chapitre~\ref{chap:eda}) compte pour chaque ligne les variables hors des bornes $[Q_1 - 1{,}5 \cdot \mathrm{IQR},\ Q_3 + 1{,}5 \cdot \mathrm{IQR}]$. Un seuil $s$ écarte les clients de score $\geq s$. Trop bas, on perd de l'information~; trop haut, on laisse passer des cas franchement atypiques.
+
+\subsection{Winsorizing par colonne}
+
+Sur les lignes conservées, les valeurs hors des bornes IQR sont remplacées par la borne la plus proche (\textit{clipping}). Les colonnes binaires (\texttt{truck}, \texttt{rv}, \texttt{forgntvl}, indicateurs \texttt{\_was\_nan}), la cible et l'identifiant sont exclus. Le winsorizing préserve la taille du dataset tout en stabilisant les distributions.
+
+\section{Étude comparative des seuils de suppression}
+
+Pour fixer $s$, nous avons rejoué la chaîne d'EDA pour sept valeurs candidates (\texttt{SANS\_SUPPRESSION}, $5$, $10$, $15$, $20$, $25$, $30$) et comparé les datasets sur trois critères~: perte d'information, stabilité du taux de \churn{}, et qualité de la matrice de corrélation après nettoyage (table~\ref{tab:seuils}).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{r r r r r r}
+\toprule
+Seuil $s$ & Lignes restantes & \% supprimé & Taux \churn{} & Paires fortes ($|r|>0{,}7$) & $\Delta$ vs initial \\
+\midrule
+SANS & $100\,000$ & $0{,}00~\%$ & $49{,}56~\%$ & $271$ & $+56$ \\
+$5$  & $65\,447$  & $34{,}55~\%$ & $50{,}49~\%$ & $130$ & $-85$ \\
+$10$ & $81\,240$  & $18{,}76~\%$ & $50{,}30~\%$ & $168$ & $-47$ \\
+\rowcolor{lightGray}\textbf{15} & $\mathbf{89\,133}$ & $\mathbf{10{,}87~\%}$ & $\mathbf{50{,}13~\%}$ & $179$ & $-36$ \\
+$20$ & $92\,964$  & $7{,}04~\%$  & $49{,}92~\%$ & $191$ & $-24$ \\
+$25$ & $95\,249$  & $4{,}75~\%$  & $49{,}86~\%$ & $205$ & $-10$ \\
+$30$ & $96\,813$  & $3{,}19~\%$  & $49{,}81~\%$ & $216$ & $+1$ \\
+\bottomrule
+\end{tabular}
+\caption{Comparaison des sept seuils. Référence~: $215$ paires $|r|>0{,}7$ avant nettoyage. La colonne $\Delta$ indique la variation nette (paires apparues moins paires disparues).}
+\label{tab:seuils}
+\end{table}
+
+Trois lectures se dégagent~: \textbf{le taux de \churn{} reste presque inchangé} quel que soit $s$ (variation maximale $+0{,}93$ point), l'équilibre des classes est préservé. \textbf{La variante \texttt{SANS\_SUPPRESSION} est piégeuse}~: le winsorizing seul \emph{crée} $70$ nouvelles corrélations fortes (artefacts de tassement aux bornes), faisant passer le nombre de paires fortes de $215$ à $271$ — moins lisible après qu'avant. \textbf{Le compromis se joue dans $s \in [10,\,20]$}~: à $s=5$, on perd un tiers du dataset (dont $47{,}8~\%$ de churners)~; à $s=30$, le bénéfice est négligeable.
+
+\section{Choix retenu : $s = 15$}
+
+Le compromis $s=15$ a été retenu~: perte modérée ($10{,}87~\%$, soit $10\,867$ lignes), $36$ corrélations parasites éliminées, équilibre des classes préservé ($50{,}13~\%$ après nettoyage). Les variantes $s=20$ et \texttt{SANS\_SUPPRESSION} sont conservées pour la confrontation au chapitre~\ref{chap:comparative}. Le dataset final comporte $89\,133$ lignes et $109$ colonnes ($100$ d'origine + 9 indicateurs \texttt{\_was\_nan}), sans aucun NaN.

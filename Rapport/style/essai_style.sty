@@ -1,0 +1,72 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{style/essai_style}[2026/05/08 ESSAI report style]
+
+% --- Couleurs ---
+\definecolor{essaiBlue}{RGB}{0, 70, 140}
+\definecolor{essaiAccent}{RGB}{200, 30, 50}
+\definecolor{lightGray}{RGB}{245, 245, 245}
+\definecolor{midGray}{RGB}{120, 120, 120}
+
+% --- Style des chapitres : sobre et compact ---
+\titleformat{\chapter}[display]
+  {\normalfont\Huge\bfseries\color{essaiBlue}}
+  {\filright\Large\MakeUppercase{\chaptertitlename} \thechapter}
+  {12pt}
+  {\Huge\filright}
+\titlespacing*{\chapter}{0pt}{-30pt}{20pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{essaiBlue}}
+  {\thesection}{0.8em}{}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}
+  {\thesubsection}{0.6em}{}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\itshape}
+  {\thesubsubsection}{0.5em}{}
+
+% --- Box d'encadré pour insights ---
+\usepackage[most]{tcolorbox}
+
+\newtcolorbox{insight}[1][]{
+  colback=lightGray,
+  colframe=essaiBlue,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+  fonttitle=\bfseries,
+  title=\textit{Observation},
+  #1
+}
+
+\newtcolorbox{remarque}[1][]{
+  colback=lightGray,
+  colframe=midGray,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+  fonttitle=\bfseries,
+  title=\textit{Remarque},
+  #1
+}
+
+% --- Tableaux : colonnes utiles ---
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% --- Raccourcis math ---
+\DeclareMathOperator*{\argmin}{argmin}
+\DeclareMathOperator*{\argmax}{argmax}
+\newcommand{\churn}{\textit{churn}}
+
+% --- Ligne de séparation discrète ---
+\newcommand{\sep}{\vspace{0.3em}\hrule height 0.4pt\vspace{0.5em}}
