@@ -1,0 +1,22 @@
+[
+  {
+    "stage": "Clients à risque (score ≥ 0,329)",
+    "count": 12659,
+    "color": "var(--essai-blue-700)"
+  },
+  {
+    "stage": "Ciblés par campagne",
+    "count": 6329,
+    "color": "var(--essai-blue-600)"
+  },
+  {
+    "stage": "Contactés",
+    "count": 4683,
+    "color": "var(--essai-blue-500)"
+  },
+  {
+    "stage": "Retenus",
+    "count": 2215,
+    "color": "var(--risk-low-600)"
+  }
+]

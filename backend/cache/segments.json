@@ -1,0 +1,26 @@
+[
+  {
+    "segment": "High value",
+    "count": 26740,
+    "churnRate": 50.1,
+    "arpu": 78,
+    "tenure": 18,
+    "score": 0.501
+  },
+  {
+    "segment": "Mid value",
+    "count": 35655,
+    "churnRate": 48.9,
+    "arpu": 44,
+    "tenure": 18,
+    "score": 0.489
+  },
+  {
+    "segment": "Low value",
+    "count": 26740,
+    "churnRate": 52.3,
+    "arpu": 25,
+    "tenure": 19,
+    "score": 0.523
+  }
+]

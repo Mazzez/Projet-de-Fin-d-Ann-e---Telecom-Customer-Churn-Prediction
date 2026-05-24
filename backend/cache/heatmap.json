@@ -1,0 +1,162 @@
+{
+  "areas": [
+    "Île-de-France",
+    "Auvergne-Rhône-Alpes",
+    "Hauts-de-France",
+    "Provence-Alpes-Côte d'Azur",
+    "Occitanie",
+    "Nouvelle-Aquitaine"
+  ],
+  "tenureGroups": [
+    "0_12",
+    "12_24",
+    "24_36",
+    "36_plus"
+  ],
+  "cells": [
+    {
+      "tenureGroup": "0_12",
+      "area": "Île-de-France",
+      "rate": 0.573,
+      "n": 837
+    },
+    {
+      "tenureGroup": "0_12",
+      "area": "Auvergne-Rhône-Alpes",
+      "rate": 0.571,
+      "n": 548
+    },
+    {
+      "tenureGroup": "0_12",
+      "area": "Hauts-de-France",
+      "rate": 0.587,
+      "n": 383
+    },
+    {
+      "tenureGroup": "0_12",
+      "area": "Provence-Alpes-Côte d'Azur",
+      "rate": 0.545,
+      "n": 424
+    },
+    {
+      "tenureGroup": "0_12",
+      "area": "Occitanie",
+      "rate": 0.619,
+      "n": 367
+    },
+    {
+      "tenureGroup": "0_12",
+      "area": "Nouvelle-Aquitaine",
+      "rate": 0.543,
+      "n": 304
+    },
+    {
+      "tenureGroup": "12_24",
+      "area": "Île-de-France",
+      "rate": 0.928,
+      "n": 1527
+    },
+    {
+      "tenureGroup": "12_24",
+      "area": "Auvergne-Rhône-Alpes",
+      "rate": 0.925,
+      "n": 1015
+    },
+    {
+      "tenureGroup": "12_24",
+      "area": "Hauts-de-France",
+      "rate": 0.889,
+      "n": 774
+    },
+    {
+      "tenureGroup": "12_24",
+      "area": "Provence-Alpes-Côte d'Azur",
+      "rate": 0.916,
+      "n": 771
+    },
+    {
+      "tenureGroup": "12_24",
+      "area": "Occitanie",
+      "rate": 0.91,
+      "n": 721
+    },
+    {
+      "tenureGroup": "12_24",
+      "area": "Nouvelle-Aquitaine",
+      "rate": 0.932,
+      "n": 606
+    },
+    {
+      "tenureGroup": "24_36",
+      "area": "Île-de-France",
+      "rate": 0.868,
+      "n": 688
+    },
+    {
+      "tenureGroup": "24_36",
+      "area": "Auvergne-Rhône-Alpes",
+      "rate": 0.864,
+      "n": 469
+    },
+    {
+      "tenureGroup": "24_36",
+      "area": "Hauts-de-France",
+      "rate": 0.847,
+      "n": 320
+    },
+    {
+      "tenureGroup": "24_36",
+      "area": "Provence-Alpes-Côte d'Azur",
+      "rate": 0.85,
+      "n": 339
+    },
+    {
+      "tenureGroup": "24_36",
+      "area": "Occitanie",
+      "rate": 0.873,
+      "n": 275
+    },
+    {
+      "tenureGroup": "24_36",
+      "area": "Nouvelle-Aquitaine",
+      "rate": 0.863,
+      "n": 270
+    },
+    {
+      "tenureGroup": "36_plus",
+      "area": "Île-de-France",
+      "rate": 0.813,
+      "n": 171
+    },
+    {
+      "tenureGroup": "36_plus",
+      "area": "Auvergne-Rhône-Alpes",
+      "rate": 0.772,
+      "n": 123
+    },
+    {
+      "tenureGroup": "36_plus",
+      "area": "Hauts-de-France",
+      "rate": 0.82,
+      "n": 100
+    },
+    {
+      "tenureGroup": "36_plus",
+      "area": "Provence-Alpes-Côte d'Azur",
+      "rate": 0.771,
+      "n": 109
+    },
+    {
+      "tenureGroup": "36_plus",
+      "area": "Occitanie",
+      "rate": 0.755,
+      "n": 106
+    },
+    {
+      "tenureGroup": "36_plus",
+      "area": "Nouvelle-Aquitaine",
+      "rate": 0.769,
+      "n": 78
+    }
+  ]
+}

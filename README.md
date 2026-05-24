@@ -21,6 +21,9 @@ project/
 │   ├── seuil = 15/         #   itération 3 — meilleure config exploratoire
 │   ├── seuil = 20/         #   itération 4 — variante de seuil
 │   └── Final Model/        #   itération 5 — modèle de production
+├── backend/                # API REST FastAPI servant les artefacts du modèle
+│   ├── app/                #   FastAPI app + script de pré-calcul
+│   └── cache/              #   artefacts JSON pré-calculés (~170 KB)
 ├── Dashboard/
 │   └── churn-dashboard/    # Application TypeScript + Vite + React 18
 ├── Rapport/                # Source LaTeX du rapport final (PDF inclus)
@@ -56,16 +59,44 @@ Le modèle de production est livré dans `Modeling/Final Model/` :
 
 ## Dashboard
 
-Application web TypeScript décrite dans `Dashboard/churn-dashboard/`. Elle restitue les sorties du modèle en cinq écrans : *Vue d'ensemble*, *Clients à risque*, *Profil client*, *Cohortes*, *Insights modèle*.
+Application web TypeScript décrite dans `Dashboard/churn-dashboard/`, alimentée par une API REST Python (`backend/`). Elle restitue les sorties du modèle en cinq écrans : *Vue d'ensemble*, *Clients à risque*, *Profil client*, *Cohortes*, *Insights modèle*.
 
-```bash
-cd Dashboard/churn-dashboard
-npm install
-npm run dev      # serveur de développement sur http://localhost:5173/
-npm run build    # build de production
+### Architecture
+
+```
+┌──────────────────────────────┐         HTTP/JSON          ┌─────────────────────────┐
+│  Frontend                    │ ◄──────────────────────►   │  Backend                │
+│  React 18 + Vite + Recharts  │   localhost:8000/api/*     │  FastAPI + Python 3.10  │
+│  React Router 6              │                            │  Cache JSON (~170 KB)   │
+│  → http://localhost:5173/    │                            │  → production_model.pkl │
+└──────────────────────────────┘                            └─────────────────────────┘
 ```
 
-Stack : React 18 + Vite 5 + Recharts 2, typage strict TypeScript. Les données sont actuellement *mockées* dans `src/data/mock.ts` ; le passage en production consiste à remplacer ce module par un client API.
+Toutes les données affichées (KPIs, courbes ROC/PR, SHAP local, prédictions) proviennent du modèle réel via le backend : aucune donnée mockée côté frontend.
+
+### Démarrage (3 commandes)
+
+```bash
+# 1. Construire le cache backend depuis le modèle (à faire UNE FOIS)
+cd backend
+pip install -r requirements.txt
+python -m app.build_cache
+
+# 2. Lancer l'API
+uvicorn app.main:app --reload --port 8000
+
+# 3. Dans un autre terminal : lancer le dashboard
+cd Dashboard/churn-dashboard
+npm install
+npm run dev
+```
+
+- Dashboard : <http://localhost:5173/>
+- API + Swagger : <http://localhost:8000/docs>
+
+Stack frontend : React 18 + Vite 5 + Recharts 2 + React Router 6, typage strict TypeScript, tests Vitest. Stack backend : FastAPI 0.115 + Pydantic 2 + Pandas + scikit-learn + LightGBM/XGBoost/CatBoost pour charger le modèle.
+
+Voir `backend/README.md` pour la liste complète des endpoints et `Dashboard/churn-dashboard/README.md` pour la structure frontend.
 
 ## Rapport
 

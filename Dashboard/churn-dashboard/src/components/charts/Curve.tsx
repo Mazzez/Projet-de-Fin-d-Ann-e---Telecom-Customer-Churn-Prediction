@@ -10,23 +10,23 @@ import {
   Tooltip,
 } from "recharts";
 
-interface CurveProps {
-  data: Array<Record<string, number>>;
-  xField: string;
-  yField: string;
+interface CurveProps<T extends object> {
+  data: T[];
+  xField: keyof T & string;
+  yField: keyof T & string;
   marker?: { x: number; y: number; label: string };
   height?: number;
   color?: string;
 }
 
-export const Curve = ({
+export const Curve = <T extends object>({
   data,
   xField,
   yField,
   marker,
   height = 240,
   color = "var(--brand)",
-}: CurveProps) => (
+}: CurveProps<T>) => (
   <ResponsiveContainer width="100%" height={height}>
     <RLineChart data={data} margin={{ top: 12, right: 16, left: 4, bottom: 24 }}>
       <CartesianGrid stroke="var(--border-1)" strokeDasharray="2 4" />

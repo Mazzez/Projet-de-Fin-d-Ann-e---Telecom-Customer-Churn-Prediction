@@ -1,0 +1,4402 @@
+{
+  "CUS-20196851": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.5249
+    },
+    {
+      "feature": "months",
+      "impact": 0.4217
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.2358
+    },
+    {
+      "feature": "avgqty",
+      "impact": 0.1846
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.1656
+    }
+  ],
+  "CUS-00224754": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.8786
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.2602
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1433
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1348
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1238
+    }
+  ],
+  "CUS-15308531": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.8902
+    },
+    {
+      "feature": "months",
+      "impact": 0.3287
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.3162
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1425
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1177
+    }
+  ],
+  "CUS-19469968": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.7876
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.2583
+    },
+    {
+      "feature": "months",
+      "impact": 0.1987
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1712
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1039
+    }
+  ],
+  "CUS-19118620": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.4402
+    },
+    {
+      "feature": "change_mou",
+      "impact": 0.3108
+    },
+    {
+      "feature": "months",
+      "impact": 0.2209
+    },
+    {
+      "feature": "hnd_price",
+      "impact": -0.2153
+    },
+    {
+      "feature": "drop_block_rate",
+      "impact": 0.1971
+    }
+  ],
+  "CUS-07805469": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.4392
+    },
+    {
+      "feature": "months",
+      "impact": 0.3414
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.2744
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.2074
+    },
+    {
+      "feature": "asl_flag_Y",
+      "impact": -0.1944
+    }
+  ],
+  "CUS-05246739": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.8845
+    },
+    {
+      "feature": "months",
+      "impact": 0.3447
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.3099
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1577
+    },
+    {
+      "feature": "avgqty",
+      "impact": -0.0942
+    }
+  ],
+  "CUS-18370096": [
+    {
+      "feature": "change_mou",
+      "impact": 0.3574
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.3241
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.2723
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.184
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1459
+    }
+  ],
+  "CUS-11074533": [
+    {
+      "feature": "change_mou",
+      "impact": 0.4855
+    },
+    {
+      "feature": "months",
+      "impact": 0.3747
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.257
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.111
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.0961
+    }
+  ],
+  "CUS-22438604": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.3985
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.2986
+    },
+    {
+      "feature": "months",
+      "impact": 0.2162
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.1692
+    },
+    {
+      "feature": "avgqty",
+      "impact": 0.1396
+    }
+  ],
+  "CUS-18091309": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.7612
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.2818
+    },
+    {
+      "feature": "crclscod_freq",
+      "impact": -0.1774
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.1655
+    },
+    {
+      "feature": "months",
+      "impact": 0.1428
+    }
+  ],
+  "CUS-16470780": [
+    {
+      "feature": "change_mou",
+      "impact": 0.4141
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.3422
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1485
+    },
+    {
+      "feature": "crclscod_freq",
+      "impact": -0.121
+    },
+    {
+      "feature": "drop_block_rate",
+      "impact": 0.1146
+    }
+  ],
+  "CUS-04276713": [
+    {
+      "feature": "months",
+      "impact": 0.5905
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.3502
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.2175
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.158
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.1376
+    }
+  ],
+  "CUS-18782548": [
+    {
+      "feature": "change_mou",
+      "impact": 0.3591
+    },
+    {
+      "feature": "months",
+      "impact": 0.2394
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.1414
+    },
+    {
+      "feature": "monthly_usage_lifetime",
+      "impact": 0.1344
+    },
+    {
+      "feature": "avgmou",
+      "impact": 0.1307
+    }
+  ],
+  "CUS-21199975": [
+    {
+      "feature": "change_mou",
+      "impact": 0.3846
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.3066
+    },
+    {
+      "feature": "avgqty",
+      "impact": 0.1648
+    },
+    {
+      "feature": "avgmou",
+      "impact": 0.1473
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.121
+    }
+  ],
+  "CUS-20012266": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.4396
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.244
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.142
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.1399
+    },
+    {
+      "feature": "avgqty",
+      "impact": 0.1293
+    }
+  ],
+  "CUS-13279369": [
+    {
+      "feature": "change_mou",
+      "impact": 0.5367
+    },
+    {
+      "feature": "ethnic_freq",
+      "impact": -0.2284
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.2056
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1349
+    },
+    {
+      "feature": "avgqty",
+      "impact": 0.1086
+    }
+  ],
+  "CUS-07687080": [
+    {
+      "feature": "months",
+      "impact": 0.4019
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.2195
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1359
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.1307
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.098
+    }
+  ],
+  "CUS-02344299": [
+    {
+      "feature": "months",
+      "impact": 0.3655
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.232
+    },
+    {
+      "feature": "change_mou",
+      "impact": 0.166
+    },
+    {
+      "feature": "drop_block_rate",
+      "impact": 0.1283
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.092
+    }
+  ],
+  "CUS-17190025": [
+    {
+      "feature": "months",
+      "impact": 0.3721
+    },
+    {
+      "feature": "change_mou",
+      "impact": 0.349
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.2158
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.2049
+    },
+    {
+      "feature": "avgqty",
+      "impact": -0.0939
+    }
+  ],
+  "CUS-13782204": [
+    {
+      "feature": "change_mou",
+      "impact": 0.5139
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.23
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1729
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1491
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.098
+    }
+  ],
+  "CUS-11130545": [
+    {
+      "feature": "change_mou",
+      "impact": 0.4794
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1282
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1238
+    },
+    {
+      "feature": "avgqty",
+      "impact": 0.1016
+    },
+    {
+      "feature": "avgmou",
+      "impact": 0.0799
+    }
+  ],
+  "CUS-16107975": [
+    {
+      "feature": "months",
+      "impact": 0.3039
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1648
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.1402
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1197
+    },
+    {
+      "feature": "lor",
+      "impact": 0.1082
+    }
+  ],
+  "CUS-17895267": [
+    {
+      "feature": "months",
+      "impact": 0.5087
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.2993
+    },
+    {
+      "feature": "monthly_usage_lifetime",
+      "impact": 0.1981
+    },
+    {
+      "feature": "avgmou",
+      "impact": 0.1298
+    },
+    {
+      "feature": "avgqty",
+      "impact": 0.1172
+    }
+  ],
+  "CUS-09904646": [
+    {
+      "feature": "months",
+      "impact": 0.5232
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.3536
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.3111
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.1496
+    },
+    {
+      "feature": "asl_flag_Y",
+      "impact": -0.1491
+    }
+  ],
+  "CUS-22719937": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.9086
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.2311
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.2277
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1431
+    },
+    {
+      "feature": "months",
+      "impact": -0.1368
+    }
+  ],
+  "CUS-20725146": [
+    {
+      "feature": "change_mou",
+      "impact": 0.4555
+    },
+    {
+      "feature": "months",
+      "impact": 0.2995
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1935
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.0884
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": -0.0858
+    }
+  ],
+  "CUS-05982533": [
+    {
+      "feature": "rev_Mean",
+      "impact": 0.2242
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1941
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1739
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1135
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.1039
+    }
+  ],
+  "CUS-19119893": [
+    {
+      "feature": "ethnic_freq",
+      "impact": 0.2224
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.2088
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1415
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.1161
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1147
+    }
+  ],
+  "CUS-20653858": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.8543
+    },
+    {
+      "feature": "asl_flag_Y",
+      "impact": -0.3691
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.2563
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1961
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": -0.194
+    }
+  ],
+  "CUS-12896196": [
+    {
+      "feature": "months",
+      "impact": 0.4287
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.3735
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.2807
+    },
+    {
+      "feature": "avgqty",
+      "impact": -0.1531
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1504
+    }
+  ],
+  "CUS-03339785": [
+    {
+      "feature": "change_mou",
+      "impact": 0.428
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.2042
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.1664
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.072
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": 0.0503
+    }
+  ],
+  "CUS-04947584": [
+    {
+      "feature": "months",
+      "impact": 0.3595
+    },
+    {
+      "feature": "rev_Mean",
+      "impact": 0.2737
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.261
+    },
+    {
+      "feature": "crclscod_freq",
+      "impact": -0.1745
+    },
+    {
+      "feature": "change_rev",
+      "impact": 0.0977
+    }
+  ],
+  "CUS-16781392": [
+    {
+      "feature": "change_mou",
+      "impact": 0.3352
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.255
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.237
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1695
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1681
+    }
+  ],
+  "CUS-01126038": [
+    {
+      "feature": "change_mou",
+      "impact": 0.2575
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1607
+    },
+    {
+      "feature": "months",
+      "impact": -0.1226
+    },
+    {
+      "feature": "avgmou",
+      "impact": 0.1198
+    },
+    {
+      "feature": "lor",
+      "impact": 0.1024
+    }
+  ],
+  "CUS-10145243": [
+    {
+      "feature": "months",
+      "impact": 0.483
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.2828
+    },
+    {
+      "feature": "ethnic_freq",
+      "impact": 0.1693
+    },
+    {
+      "feature": "avgqty",
+      "impact": 0.0917
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": -0.0886
+    }
+  ],
+  "CUS-01241881": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.3688
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.212
+    },
+    {
+      "feature": "change_mou",
+      "impact": 0.1001
+    },
+    {
+      "feature": "avgqty",
+      "impact": 0.0968
+    },
+    {
+      "feature": "drop_block_rate",
+      "impact": 0.0868
+    }
+  ],
+  "CUS-01776541": [
+    {
+      "feature": "change_mou",
+      "impact": 0.5112
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1694
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.1444
+    },
+    {
+      "feature": "avgqty",
+      "impact": 0.1062
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": -0.0906
+    }
+  ],
+  "CUS-15229605": [
+    {
+      "feature": "months",
+      "impact": 0.4898
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.3222
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1325
+    },
+    {
+      "feature": "ethnic_freq",
+      "impact": 0.106
+    },
+    {
+      "feature": "drop_block_rate",
+      "impact": 0.0826
+    }
+  ],
+  "CUS-10051041": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.4101
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.2612
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.2258
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.181
+    },
+    {
+      "feature": "months",
+      "impact": 0.1695
+    }
+  ],
+  "CUS-13868768": [
+    {
+      "feature": "months",
+      "impact": 0.4473
+    },
+    {
+      "feature": "change_mou",
+      "impact": 0.335
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.2532
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.2325
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1347
+    }
+  ],
+  "CUS-05931613": [
+    {
+      "feature": "months",
+      "impact": 0.5313
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.3398
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.2135
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1833
+    },
+    {
+      "feature": "avgqty",
+      "impact": 0.092
+    }
+  ],
+  "CUS-22386411": [
+    {
+      "feature": "change_mou",
+      "impact": 0.4097
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.2609
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1695
+    },
+    {
+      "feature": "rev_Mean",
+      "impact": 0.1424
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1392
+    }
+  ],
+  "CUS-07675623": [
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.2331
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1764
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1491
+    },
+    {
+      "feature": "change_rev",
+      "impact": 0.1242
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.118
+    }
+  ],
+  "CUS-16445320": [
+    {
+      "feature": "months",
+      "impact": 0.5302
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.3795
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.3151
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.1473
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1437
+    }
+  ],
+  "CUS-17135286": [
+    {
+      "feature": "months",
+      "impact": 0.5682
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.5197
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.3568
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.1478
+    },
+    {
+      "feature": "avgqty",
+      "impact": -0.1245
+    }
+  ],
+  "CUS-20231222": [
+    {
+      "feature": "eqpdays",
+      "impact": 0.2773
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.212
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1875
+    },
+    {
+      "feature": "change_rev",
+      "impact": 0.1447
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.1219
+    }
+  ],
+  "CUS-11653748": [
+    {
+      "feature": "hnd_price",
+      "impact": 0.1864
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1335
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.1329
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1143
+    },
+    {
+      "feature": "peak_vce_Mean",
+      "impact": 0.1093
+    }
+  ],
+  "CUS-13350657": [
+    {
+      "feature": "change_mou",
+      "impact": 0.3478
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.3119
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.259
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.1542
+    },
+    {
+      "feature": "lor",
+      "impact": 0.0906
+    }
+  ],
+  "CUS-13704551": [
+    {
+      "feature": "change_mou",
+      "impact": 0.5367
+    },
+    {
+      "feature": "months",
+      "impact": 0.1376
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": -0.1182
+    },
+    {
+      "feature": "inactive_sub_ratio",
+      "impact": 0.1123
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1112
+    }
+  ],
+  "CUS-12482471": [
+    {
+      "feature": "hnd_price",
+      "impact": 0.1912
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1275
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.1056
+    },
+    {
+      "feature": "inactive_sub_ratio",
+      "impact": 0.103
+    },
+    {
+      "feature": "lor",
+      "impact": 0.0991
+    }
+  ],
+  "CUS-21592059": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.4437
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.2792
+    },
+    {
+      "feature": "change_mou",
+      "impact": 0.2225
+    },
+    {
+      "feature": "avgqty",
+      "impact": 0.1
+    },
+    {
+      "feature": "lor",
+      "impact": -0.0978
+    }
+  ],
+  "CUS-10935776": [
+    {
+      "feature": "change_mou",
+      "impact": -0.1581
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1458
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1179
+    },
+    {
+      "feature": "inactive_sub_ratio",
+      "impact": 0.1143
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.1063
+    }
+  ],
+  "CUS-04354366": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.3914
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.168
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1364
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.1003
+    },
+    {
+      "feature": "crclscod_freq",
+      "impact": -0.0988
+    }
+  ],
+  "CUS-20042818": [
+    {
+      "feature": "months",
+      "impact": 0.4562
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.2935
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.2431
+    },
+    {
+      "feature": "asl_flag_Y",
+      "impact": -0.1827
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1532
+    }
+  ],
+  "CUS-01343721": [
+    {
+      "feature": "change_mou",
+      "impact": 0.4454
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.2532
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1918
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1472
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.1278
+    }
+  ],
+  "CUS-05589176": [
+    {
+      "feature": "months",
+      "impact": 0.447
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.2951
+    },
+    {
+      "feature": "change_mou",
+      "impact": 0.256
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.226
+    },
+    {
+      "feature": "avgqty",
+      "impact": 0.1213
+    }
+  ],
+  "CUS-19335030": [
+    {
+      "feature": "change_mou",
+      "impact": -0.2305
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.2077
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1656
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1288
+    },
+    {
+      "feature": "drop_block_rate",
+      "impact": 0.1165
+    }
+  ],
+  "CUS-20007174": [
+    {
+      "feature": "eqpdays",
+      "impact": 0.3798
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.3497
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.2284
+    },
+    {
+      "feature": "avgqty",
+      "impact": -0.1395
+    },
+    {
+      "feature": "lor",
+      "impact": -0.1213
+    }
+  ],
+  "CUS-13475411": [
+    {
+      "feature": "change_mou",
+      "impact": 0.2687
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.2069
+    },
+    {
+      "feature": "area_freq",
+      "impact": 0.1379
+    },
+    {
+      "feature": "uniqsubs",
+      "impact": 0.1306
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": -0.1288
+    }
+  ],
+  "CUS-03431441": [
+    {
+      "feature": "months",
+      "impact": 0.3797
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.203
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.1885
+    },
+    {
+      "feature": "avgqty",
+      "impact": -0.154
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1375
+    }
+  ],
+  "CUS-09149757": [
+    {
+      "feature": "months",
+      "impact": 0.4545
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.3242
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.2415
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": -0.1468
+    },
+    {
+      "feature": "area_freq",
+      "impact": -0.0743
+    }
+  ],
+  "CUS-08119900": [
+    {
+      "feature": "months",
+      "impact": 0.3572
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1975
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1452
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1175
+    },
+    {
+      "feature": "inactive_sub_ratio",
+      "impact": 0.1096
+    }
+  ],
+  "CUS-00461532": [
+    {
+      "feature": "months",
+      "impact": 0.3611
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.2998
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.2512
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.2178
+    },
+    {
+      "feature": "avgrev",
+      "impact": -0.0969
+    }
+  ],
+  "CUS-16949428": [
+    {
+      "feature": "inactive_sub_ratio",
+      "impact": 0.1719
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1666
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1566
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.1034
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.0832
+    }
+  ],
+  "CUS-17051268": [
+    {
+      "feature": "change_mou",
+      "impact": 0.3753
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.3675
+    },
+    {
+      "feature": "months",
+      "impact": 0.1633
+    },
+    {
+      "feature": "area_freq",
+      "impact": 0.1425
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": 0.1043
+    }
+  ],
+  "CUS-08676201": [
+    {
+      "feature": "hnd_price",
+      "impact": 0.1998
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1472
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.1344
+    },
+    {
+      "feature": "change_rev",
+      "impact": 0.1049
+    },
+    {
+      "feature": "vceovr_Mean",
+      "impact": 0.0992
+    }
+  ],
+  "CUS-02029868": [
+    {
+      "feature": "rev_Mean",
+      "impact": 0.1878
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1535
+    },
+    {
+      "feature": "vceovr_Mean",
+      "impact": 0.1049
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": 0.1029
+    },
+    {
+      "feature": "area_freq",
+      "impact": -0.0871
+    }
+  ],
+  "CUS-05834865": [
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.3997
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.2696
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1483
+    },
+    {
+      "feature": "vceovr_Mean",
+      "impact": 0.1224
+    },
+    {
+      "feature": "uniqsubs",
+      "impact": 0.1161
+    }
+  ],
+  "CUS-03801884": [
+    {
+      "feature": "eqpdays",
+      "impact": 0.1647
+    },
+    {
+      "feature": "change_mou",
+      "impact": 0.1506
+    },
+    {
+      "feature": "drop_block_rate",
+      "impact": 0.1184
+    },
+    {
+      "feature": "ethnic_freq",
+      "impact": 0.1031
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1007
+    }
+  ],
+  "CUS-06603757": [
+    {
+      "feature": "ethnic_freq",
+      "impact": 0.2597
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.198
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.187
+    },
+    {
+      "feature": "opk_vce_Mean",
+      "impact": 0.0879
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.0755
+    }
+  ],
+  "CUS-14734408": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.8352
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.2566
+    },
+    {
+      "feature": "avgqty",
+      "impact": -0.223
+    },
+    {
+      "feature": "change_mou",
+      "impact": 0.1474
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.138
+    }
+  ],
+  "CUS-21879757": [
+    {
+      "feature": "change_mou",
+      "impact": 0.471
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1152
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": -0.0898
+    },
+    {
+      "feature": "inactive_sub_ratio",
+      "impact": 0.0849
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.0691
+    }
+  ],
+  "CUS-13126609": [
+    {
+      "feature": "eqpdays",
+      "impact": 0.2067
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1491
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1187
+    },
+    {
+      "feature": "vceovr_Mean",
+      "impact": 0.0854
+    },
+    {
+      "feature": "change_rev",
+      "impact": 0.0813
+    }
+  ],
+  "CUS-08643103": [
+    {
+      "feature": "months",
+      "impact": 0.63
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.2227
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.1479
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.0937
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.0914
+    }
+  ],
+  "CUS-10534781": [
+    {
+      "feature": "hnd_price",
+      "impact": 0.227
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.2079
+    },
+    {
+      "feature": "lor",
+      "impact": -0.1534
+    },
+    {
+      "feature": "inactive_sub_ratio",
+      "impact": 0.1432
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1283
+    }
+  ],
+  "CUS-21609881": [
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1556
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1476
+    },
+    {
+      "feature": "inactive_sub_ratio",
+      "impact": 0.1374
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1262
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.1154
+    }
+  ],
+  "CUS-19033329": [
+    {
+      "feature": "mou_Mean",
+      "impact": -0.3951
+    },
+    {
+      "feature": "change_mou",
+      "impact": 0.3668
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.353
+    },
+    {
+      "feature": "months",
+      "impact": -0.0843
+    },
+    {
+      "feature": "monthly_usage_lifetime",
+      "impact": 0.0763
+    }
+  ],
+  "CUS-21119776": [
+    {
+      "feature": "eqpdays",
+      "impact": 0.1753
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.122
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1212
+    },
+    {
+      "feature": "drop_block_rate",
+      "impact": 0.0833
+    },
+    {
+      "feature": "mouiwylisv_Mean",
+      "impact": 0.0608
+    }
+  ],
+  "CUS-18376461": [
+    {
+      "feature": "asl_flag_Y",
+      "impact": -0.23
+    },
+    {
+      "feature": "crclscod_freq",
+      "impact": -0.1632
+    },
+    {
+      "feature": "months",
+      "impact": 0.156
+    },
+    {
+      "feature": "drop_block_rate",
+      "impact": 0.145
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.142
+    }
+  ],
+  "CUS-19374493": [
+    {
+      "feature": "months",
+      "impact": 0.2668
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.232
+    },
+    {
+      "feature": "ethnic_freq",
+      "impact": -0.1364
+    },
+    {
+      "feature": "uniqsubs",
+      "impact": 0.1245
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.0888
+    }
+  ],
+  "CUS-02702012": [
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1617
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1575
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.134
+    },
+    {
+      "feature": "vceovr_Mean",
+      "impact": 0.1286
+    },
+    {
+      "feature": "change_rev",
+      "impact": 0.1255
+    }
+  ],
+  "CUS-02052782": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.3701
+    },
+    {
+      "feature": "avgqty",
+      "impact": -0.2465
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.2087
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1459
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.1309
+    }
+  ],
+  "CUS-01031836": [
+    {
+      "feature": "ethnic_freq",
+      "impact": 0.2192
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1448
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.1395
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1233
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": 0.1103
+    }
+  ],
+  "CUS-09529111": [
+    {
+      "feature": "change_mou",
+      "impact": 0.4099
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.2764
+    },
+    {
+      "feature": "months",
+      "impact": -0.2587
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.2273
+    },
+    {
+      "feature": "inactive_sub_ratio",
+      "impact": 0.1948
+    }
+  ],
+  "CUS-16368940": [
+    {
+      "feature": "change_mou",
+      "impact": 0.3471
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.2181
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1431
+    },
+    {
+      "feature": "lor",
+      "impact": -0.1204
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.1159
+    }
+  ],
+  "CUS-03117010": [
+    {
+      "feature": "eqpdays",
+      "impact": 0.3025
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.2304
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.2087
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.141
+    },
+    {
+      "feature": "months",
+      "impact": -0.067
+    }
+  ],
+  "CUS-07822018": [
+    {
+      "feature": "ethnic_freq",
+      "impact": 0.2386
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.2083
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1545
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.139
+    },
+    {
+      "feature": "lor",
+      "impact": 0.0867
+    }
+  ],
+  "CUS-06226949": [
+    {
+      "feature": "months",
+      "impact": 0.5036
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.2852
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1304
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.115
+    },
+    {
+      "feature": "drop_block_rate",
+      "impact": 0.0968
+    }
+  ],
+  "CUS-13093511": [
+    {
+      "feature": "hnd_price",
+      "impact": 0.1529
+    },
+    {
+      "feature": "inactive_sub_ratio",
+      "impact": 0.1355
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1148
+    },
+    {
+      "feature": "vceovr_Mean",
+      "impact": 0.1107
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.0908
+    }
+  ],
+  "CUS-13924780": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.3547
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.2177
+    },
+    {
+      "feature": "drop_block_rate",
+      "impact": 0.1462
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1148
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.1138
+    }
+  ],
+  "CUS-08382138": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.7097
+    },
+    {
+      "feature": "avgqty",
+      "impact": -0.2184
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1935
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.1869
+    },
+    {
+      "feature": "totcalls",
+      "impact": -0.1299
+    }
+  ],
+  "CUS-07636160": [
+    {
+      "feature": "months",
+      "impact": 0.4628
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.2965
+    },
+    {
+      "feature": "hnd_price",
+      "impact": -0.2932
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1576
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.0933
+    }
+  ],
+  "CUS-09851180": [
+    {
+      "feature": "months",
+      "impact": 0.4736
+    },
+    {
+      "feature": "avgqty",
+      "impact": -0.1871
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.1281
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1267
+    },
+    {
+      "feature": "lor",
+      "impact": 0.1037
+    }
+  ],
+  "CUS-06162026": [
+    {
+      "feature": "hnd_price",
+      "impact": 0.2517
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.1927
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1666
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1598
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1315
+    }
+  ],
+  "CUS-14868073": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.2441
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.2201
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.2091
+    },
+    {
+      "feature": "avgqty",
+      "impact": 0.1178
+    },
+    {
+      "feature": "lor",
+      "impact": -0.0886
+    }
+  ],
+  "CUS-19429232": [
+    {
+      "feature": "months",
+      "impact": 0.5033
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.3353
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.2297
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1829
+    },
+    {
+      "feature": "asl_flag_Y",
+      "impact": -0.1365
+    }
+  ],
+  "CUS-19644369": [
+    {
+      "feature": "ethnic_freq",
+      "impact": 0.2419
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1715
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1428
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.135
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.1272
+    }
+  ],
+  "CUS-04398921": [
+    {
+      "feature": "months",
+      "impact": 0.5046
+    },
+    {
+      "feature": "asl_flag_Y",
+      "impact": -0.2806
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.2428
+    },
+    {
+      "feature": "change_mou",
+      "impact": 0.1617
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1551
+    }
+  ],
+  "CUS-15676428": [
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1647
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1381
+    },
+    {
+      "feature": "area_freq",
+      "impact": 0.1333
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": 0.1312
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1303
+    }
+  ],
+  "CUS-15805001": [
+    {
+      "feature": "mou_Mean",
+      "impact": -0.3357
+    },
+    {
+      "feature": "months",
+      "impact": 0.1491
+    },
+    {
+      "feature": "asl_flag_Y",
+      "impact": -0.144
+    },
+    {
+      "feature": "change_mou",
+      "impact": 0.1281
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1184
+    }
+  ],
+  "CUS-04642064": [
+    {
+      "feature": "months",
+      "impact": 0.2126
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1097
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": 0.1055
+    },
+    {
+      "feature": "change_rev",
+      "impact": 0.1027
+    },
+    {
+      "feature": "lor",
+      "impact": -0.0938
+    }
+  ],
+  "CUS-11968179": [
+    {
+      "feature": "change_mou",
+      "impact": 0.3559
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1714
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1249
+    },
+    {
+      "feature": "crclscod_freq",
+      "impact": -0.1012
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": 0.0854
+    }
+  ],
+  "CUS-16422406": [
+    {
+      "feature": "hnd_price",
+      "impact": 0.2639
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.2475
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.2129
+    },
+    {
+      "feature": "lor",
+      "impact": 0.1222
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.1201
+    }
+  ],
+  "CUS-13224630": [
+    {
+      "feature": "months",
+      "impact": 0.4047
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.2617
+    },
+    {
+      "feature": "avgqty",
+      "impact": -0.1786
+    },
+    {
+      "feature": "inactive_sub_ratio",
+      "impact": 0.1412
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1308
+    }
+  ],
+  "CUS-01143860": [
+    {
+      "feature": "months",
+      "impact": 0.1874
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.185
+    },
+    {
+      "feature": "vceovr_Mean",
+      "impact": 0.1409
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1294
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1075
+    }
+  ],
+  "CUS-05563716": [
+    {
+      "feature": "months",
+      "impact": 0.1766
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1609
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.1266
+    },
+    {
+      "feature": "vceovr_Mean",
+      "impact": 0.1021
+    },
+    {
+      "feature": "monthly_usage_lifetime",
+      "impact": 0.1002
+    }
+  ],
+  "CUS-06005447": [
+    {
+      "feature": "hnd_price",
+      "impact": 0.2238
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.2121
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1418
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1353
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": -0.0922
+    }
+  ],
+  "CUS-16193266": [
+    {
+      "feature": "eqpdays",
+      "impact": 0.3795
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.2356
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1347
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1236
+    },
+    {
+      "feature": "months",
+      "impact": -0.0831
+    }
+  ],
+  "CUS-13788569": [
+    {
+      "feature": "hnd_price",
+      "impact": 0.1807
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": 0.1662
+    },
+    {
+      "feature": "inactive_sub_ratio",
+      "impact": 0.1385
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1229
+    },
+    {
+      "feature": "months",
+      "impact": -0.1031
+    }
+  ],
+  "CUS-14992827": [
+    {
+      "feature": "months",
+      "impact": 0.5143
+    },
+    {
+      "feature": "change_mou",
+      "impact": 0.3584
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.2488
+    },
+    {
+      "feature": "avgqty",
+      "impact": -0.1329
+    },
+    {
+      "feature": "avgrev",
+      "impact": -0.1131
+    }
+  ],
+  "CUS-22485705": [
+    {
+      "feature": "hnd_price",
+      "impact": 0.1835
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.18
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1761
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.1374
+    },
+    {
+      "feature": "months",
+      "impact": -0.0861
+    }
+  ],
+  "CUS-05149991": [
+    {
+      "feature": "months",
+      "impact": 0.4753
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.3205
+    },
+    {
+      "feature": "asl_flag_Y",
+      "impact": -0.2197
+    },
+    {
+      "feature": "area_freq",
+      "impact": 0.1101
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1011
+    }
+  ],
+  "CUS-10127421": [
+    {
+      "feature": "months",
+      "impact": 0.3909
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.3028
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1591
+    },
+    {
+      "feature": "lor",
+      "impact": 0.1098
+    },
+    {
+      "feature": "hnd_price",
+      "impact": -0.0792
+    }
+  ],
+  "CUS-05853960": [
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1657
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1578
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": 0.0775
+    },
+    {
+      "feature": "change_rev",
+      "impact": 0.0718
+    },
+    {
+      "feature": "vceovr_Mean",
+      "impact": 0.0673
+    }
+  ],
+  "CUS-03794246": [
+    {
+      "feature": "mou_Mean",
+      "impact": -0.2086
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1245
+    },
+    {
+      "feature": "inactive_sub_ratio",
+      "impact": 0.1055
+    },
+    {
+      "feature": "lor",
+      "impact": 0.0945
+    },
+    {
+      "feature": "change_rev",
+      "impact": 0.0747
+    }
+  ],
+  "CUS-00325321": [
+    {
+      "feature": "mou_Mean",
+      "impact": -0.2444
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1673
+    },
+    {
+      "feature": "rev_Mean",
+      "impact": 0.1521
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": -0.1455
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1125
+    }
+  ],
+  "CUS-03968647": [
+    {
+      "feature": "eqpdays",
+      "impact": 0.1587
+    },
+    {
+      "feature": "lor",
+      "impact": 0.1214
+    },
+    {
+      "feature": "change_mou",
+      "impact": 0.0972
+    },
+    {
+      "feature": "area_freq",
+      "impact": 0.0964
+    },
+    {
+      "feature": "avgmou",
+      "impact": 0.0803
+    }
+  ],
+  "CUS-08360497": [
+    {
+      "feature": "change_mou",
+      "impact": 0.5624
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.2494
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1798
+    },
+    {
+      "feature": "months",
+      "impact": -0.1122
+    },
+    {
+      "feature": "inactive_sub_ratio",
+      "impact": 0.1091
+    }
+  ],
+  "CUS-05281110": [
+    {
+      "feature": "months",
+      "impact": 0.3076
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.2323
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": -0.2147
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.1365
+    },
+    {
+      "feature": "monthly_usage_lifetime",
+      "impact": 0.1182
+    }
+  ],
+  "CUS-21299269": [
+    {
+      "feature": "hnd_price",
+      "impact": 0.2445
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1763
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1728
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1442
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.1374
+    }
+  ],
+  "CUS-04811373": [
+    {
+      "feature": "months",
+      "impact": 0.4175
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.2556
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.2402
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": -0.0872
+    },
+    {
+      "feature": "drop_block_rate",
+      "impact": -0.0857
+    }
+  ],
+  "CUS-02654911": [
+    {
+      "feature": "eqpdays",
+      "impact": 0.2305
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1744
+    },
+    {
+      "feature": "ethnic_freq",
+      "impact": -0.1567
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1387
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1156
+    }
+  ],
+  "CUS-02817855": [
+    {
+      "feature": "eqpdays",
+      "impact": -0.2888
+    },
+    {
+      "feature": "rev_Mean",
+      "impact": 0.2024
+    },
+    {
+      "feature": "months",
+      "impact": -0.1484
+    },
+    {
+      "feature": "vceovr_Mean",
+      "impact": 0.1465
+    },
+    {
+      "feature": "uniqsubs",
+      "impact": 0.135
+    }
+  ],
+  "CUS-00705948": [
+    {
+      "feature": "eqpdays",
+      "impact": 0.2748
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.2004
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1528
+    },
+    {
+      "feature": "lor",
+      "impact": 0.1007
+    },
+    {
+      "feature": "months",
+      "impact": -0.0711
+    }
+  ],
+  "CUS-08497981": [
+    {
+      "feature": "eqpdays",
+      "impact": -0.2886
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.2007
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": 0.1588
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1183
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.1042
+    }
+  ],
+  "CUS-16091426": [
+    {
+      "feature": "months",
+      "impact": 0.1976
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.157
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1466
+    },
+    {
+      "feature": "change_rev",
+      "impact": 0.125
+    },
+    {
+      "feature": "lor",
+      "impact": 0.1131
+    }
+  ],
+  "CUS-21328548": [
+    {
+      "feature": "change_mou",
+      "impact": 0.2108
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.2069
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1363
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": -0.1149
+    },
+    {
+      "feature": "months",
+      "impact": -0.0926
+    }
+  ],
+  "CUS-06417899": [
+    {
+      "feature": "mou_Mean",
+      "impact": -0.175
+    },
+    {
+      "feature": "rev_Mean",
+      "impact": 0.1315
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.11
+    },
+    {
+      "feature": "change_rev",
+      "impact": 0.1019
+    },
+    {
+      "feature": "vceovr_Mean",
+      "impact": 0.095
+    }
+  ],
+  "CUS-11910894": [
+    {
+      "feature": "eqpdays",
+      "impact": -0.2297
+    },
+    {
+      "feature": "change_mou",
+      "impact": 0.1526
+    },
+    {
+      "feature": "refurb_new_R",
+      "impact": 0.1264
+    },
+    {
+      "feature": "lor",
+      "impact": 0.1038
+    },
+    {
+      "feature": "ethnic_freq",
+      "impact": 0.0946
+    }
+  ],
+  "CUS-12793083": [
+    {
+      "feature": "change_mou",
+      "impact": 0.3054
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.2201
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": 0.1345
+    },
+    {
+      "feature": "inactive_sub_ratio",
+      "impact": 0.1136
+    },
+    {
+      "feature": "uniqsubs",
+      "impact": 0.0856
+    }
+  ],
+  "CUS-15687885": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.8021
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.3687
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.2708
+    },
+    {
+      "feature": "months",
+      "impact": -0.2698
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.2116
+    }
+  ],
+  "CUS-12468468": [
+    {
+      "feature": "mou_Mean",
+      "impact": -0.2662
+    },
+    {
+      "feature": "hnd_price",
+      "impact": -0.1889
+    },
+    {
+      "feature": "months",
+      "impact": 0.154
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1311
+    },
+    {
+      "feature": "monthly_usage_lifetime",
+      "impact": 0.1053
+    }
+  ],
+  "CUS-17587201": [
+    {
+      "feature": "change_mou",
+      "impact": 0.4866
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.3594
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.2598
+    },
+    {
+      "feature": "uniqsubs",
+      "impact": 0.0943
+    },
+    {
+      "feature": "avgqty",
+      "impact": 0.0761
+    }
+  ],
+  "CUS-08482705": [
+    {
+      "feature": "months",
+      "impact": 0.5234
+    },
+    {
+      "feature": "asl_flag_Y",
+      "impact": -0.2809
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.2722
+    },
+    {
+      "feature": "change_mou",
+      "impact": 0.2282
+    },
+    {
+      "feature": "mouiwylisv_Mean",
+      "impact": -0.1086
+    }
+  ],
+  "CUS-05452965": [
+    {
+      "feature": "hnd_price",
+      "impact": 0.1768
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1488
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1161
+    },
+    {
+      "feature": "lor",
+      "impact": 0.0892
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.082
+    }
+  ],
+  "CUS-20995022": [
+    {
+      "feature": "totmrc_Mean",
+      "impact": -0.2115
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1991
+    },
+    {
+      "feature": "rev_Mean",
+      "impact": 0.196
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1595
+    },
+    {
+      "feature": "change_rev",
+      "impact": 0.0948
+    }
+  ],
+  "CUS-07068402": [
+    {
+      "feature": "eqpdays",
+      "impact": 0.2192
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1595
+    },
+    {
+      "feature": "lor",
+      "impact": -0.1321
+    },
+    {
+      "feature": "change_mou",
+      "impact": 0.111
+    },
+    {
+      "feature": "mou_cvce_Mean",
+      "impact": 0.0889
+    }
+  ],
+  "CUS-10734642": [
+    {
+      "feature": "hnd_price",
+      "impact": 0.225
+    },
+    {
+      "feature": "inactive_sub_ratio",
+      "impact": 0.1638
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1354
+    },
+    {
+      "feature": "drop_block_rate",
+      "impact": 0.1244
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1113
+    }
+  ],
+  "CUS-15891565": [
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1398
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1157
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.0954
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": -0.0928
+    },
+    {
+      "feature": "avgqty",
+      "impact": 0.0803
+    }
+  ],
+  "CUS-02204269": [
+    {
+      "feature": "change_mou",
+      "impact": 0.4272
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.3963
+    },
+    {
+      "feature": "asl_flag_Y",
+      "impact": -0.3206
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1246
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.1141
+    }
+  ],
+  "CUS-11346955": [
+    {
+      "feature": "mou_Mean",
+      "impact": -0.2991
+    },
+    {
+      "feature": "area_freq",
+      "impact": 0.1745
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": 0.1301
+    },
+    {
+      "feature": "change_mou",
+      "impact": 0.1195
+    },
+    {
+      "feature": "lor",
+      "impact": -0.0976
+    }
+  ],
+  "CUS-14328321": [
+    {
+      "feature": "hnd_price",
+      "impact": 0.2334
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1705
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": -0.1253
+    },
+    {
+      "feature": "avgqty",
+      "impact": -0.1068
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1031
+    }
+  ],
+  "CUS-06383528": [
+    {
+      "feature": "eqpdays",
+      "impact": 0.1865
+    },
+    {
+      "feature": "ethnic_freq",
+      "impact": 0.1146
+    },
+    {
+      "feature": "lor",
+      "impact": 0.0765
+    },
+    {
+      "feature": "avgrev",
+      "impact": -0.0635
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.0597
+    }
+  ],
+  "CUS-11784867": [
+    {
+      "feature": "change_mou",
+      "impact": 0.12
+    },
+    {
+      "feature": "inactive_sub_ratio",
+      "impact": 0.1192
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": -0.0964
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.0885
+    },
+    {
+      "feature": "avgrev",
+      "impact": -0.0766
+    }
+  ],
+  "CUS-19891331": [
+    {
+      "feature": "eqpdays",
+      "impact": -0.3053
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.2196
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.1188
+    },
+    {
+      "feature": "hnd_price",
+      "impact": -0.0846
+    },
+    {
+      "feature": "lor",
+      "impact": 0.0678
+    }
+  ],
+  "CUS-08088075": [
+    {
+      "feature": "eqpdays",
+      "impact": 0.2041
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1537
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1252
+    },
+    {
+      "feature": "uniqsubs",
+      "impact": 0.0708
+    },
+    {
+      "feature": "avgqty",
+      "impact": -0.0571
+    }
+  ],
+  "CUS-20254136": [
+    {
+      "feature": "eqpdays",
+      "impact": 0.2774
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1327
+    },
+    {
+      "feature": "lor",
+      "impact": 0.1285
+    },
+    {
+      "feature": "area_freq",
+      "impact": -0.0939
+    },
+    {
+      "feature": "change_mou",
+      "impact": 0.0934
+    }
+  ],
+  "CUS-01935666": [
+    {
+      "feature": "eqpdays",
+      "impact": -0.2514
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.2078
+    },
+    {
+      "feature": "drop_block_rate",
+      "impact": 0.1953
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.1788
+    },
+    {
+      "feature": "avgqty",
+      "impact": -0.1559
+    }
+  ],
+  "CUS-04995958": [
+    {
+      "feature": "months",
+      "impact": 0.3287
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.2365
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": -0.1683
+    },
+    {
+      "feature": "refurb_new_R",
+      "impact": 0.1099
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1046
+    }
+  ],
+  "CUS-20737876": [
+    {
+      "feature": "change_mou",
+      "impact": -0.1923
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1897
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1644
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.1095
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": 0.0705
+    }
+  ],
+  "CUS-22670290": [
+    {
+      "feature": "change_mou",
+      "impact": 0.3339
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.2331
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.2162
+    },
+    {
+      "feature": "monthly_usage_lifetime",
+      "impact": 0.166
+    },
+    {
+      "feature": "avgqty",
+      "impact": 0.1138
+    }
+  ],
+  "CUS-01213875": [
+    {
+      "feature": "eqpdays",
+      "impact": 0.2461
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.2408
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.1647
+    },
+    {
+      "feature": "lor",
+      "impact": -0.1316
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1223
+    }
+  ],
+  "CUS-09033914": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.3168
+    },
+    {
+      "feature": "lor",
+      "impact": -0.1785
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1606
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1355
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1251
+    }
+  ],
+  "CUS-08186096": [
+    {
+      "feature": "asl_flag_Y",
+      "impact": -0.2183
+    },
+    {
+      "feature": "lor",
+      "impact": 0.1174
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.0953
+    },
+    {
+      "feature": "change_rev",
+      "impact": 0.0895
+    },
+    {
+      "feature": "avg6mou",
+      "impact": 0.0698
+    }
+  ],
+  "CUS-00436072": [
+    {
+      "feature": "hnd_price",
+      "impact": 0.2287
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1939
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": -0.146
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.0883
+    },
+    {
+      "feature": "avgmou",
+      "impact": -0.0815
+    }
+  ],
+  "CUS-17962736": [
+    {
+      "feature": "eqpdays",
+      "impact": 0.4651
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.198
+    },
+    {
+      "feature": "lor",
+      "impact": -0.1368
+    },
+    {
+      "feature": "months",
+      "impact": -0.111
+    },
+    {
+      "feature": "avgrev",
+      "impact": -0.0886
+    }
+  ],
+  "CUS-20655131": [
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1982
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": -0.169
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1389
+    },
+    {
+      "feature": "monthly_usage_lifetime",
+      "impact": 0.0954
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.0919
+    }
+  ],
+  "CUS-07090043": [
+    {
+      "feature": "eqpdays",
+      "impact": -0.2496
+    },
+    {
+      "feature": "avgrev",
+      "impact": -0.235
+    },
+    {
+      "feature": "drop_block_rate",
+      "impact": 0.1536
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1249
+    },
+    {
+      "feature": "uniqsubs",
+      "impact": 0.1077
+    }
+  ],
+  "CUS-04435838": [
+    {
+      "feature": "change_mou",
+      "impact": 0.3668
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.264
+    },
+    {
+      "feature": "asl_flag_Y",
+      "impact": -0.236
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.2001
+    },
+    {
+      "feature": "crclscod_freq",
+      "impact": -0.13
+    }
+  ],
+  "CUS-10850485": [
+    {
+      "feature": "change_mou",
+      "impact": -0.1731
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1222
+    },
+    {
+      "feature": "mouiwylisv_Mean",
+      "impact": 0.0747
+    },
+    {
+      "feature": "months",
+      "impact": -0.0674
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": -0.0566
+    }
+  ],
+  "CUS-09154849": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.2183
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1785
+    },
+    {
+      "feature": "avgqty",
+      "impact": -0.1192
+    },
+    {
+      "feature": "lor",
+      "impact": 0.1078
+    },
+    {
+      "feature": "avgmou",
+      "impact": -0.0964
+    }
+  ],
+  "CUS-11838333": [
+    {
+      "feature": "mou_Mean",
+      "impact": -0.3214
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": -0.1924
+    },
+    {
+      "feature": "inactive_sub_ratio",
+      "impact": 0.1179
+    },
+    {
+      "feature": "rev_Mean",
+      "impact": 0.0927
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.09
+    }
+  ],
+  "CUS-08603640": [
+    {
+      "feature": "eqpdays",
+      "impact": 0.1819
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1414
+    },
+    {
+      "feature": "area_freq",
+      "impact": -0.0947
+    },
+    {
+      "feature": "lor",
+      "impact": 0.0805
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": -0.0675
+    }
+  ],
+  "CUS-11507353": [
+    {
+      "feature": "avgqty",
+      "impact": -0.2547
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1598
+    },
+    {
+      "feature": "totcalls",
+      "impact": -0.1416
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.1331
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1286
+    }
+  ],
+  "CUS-12915291": [
+    {
+      "feature": "hnd_price",
+      "impact": 0.1705
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1694
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.1494
+    },
+    {
+      "feature": "vceovr_Mean",
+      "impact": 0.1073
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": -0.0906
+    }
+  ],
+  "CUS-01566496": [
+    {
+      "feature": "asl_flag_Y",
+      "impact": -0.2258
+    },
+    {
+      "feature": "months",
+      "impact": 0.1686
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.1533
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1508
+    },
+    {
+      "feature": "area_freq",
+      "impact": 0.129
+    }
+  ],
+  "CUS-10953598": [
+    {
+      "feature": "change_mou",
+      "impact": 0.5957
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.3032
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": -0.1081
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1049
+    },
+    {
+      "feature": "phones",
+      "impact": 0.0914
+    }
+  ],
+  "CUS-20613122": [
+    {
+      "feature": "mou_Mean",
+      "impact": -0.3143
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.2126
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": -0.1473
+    },
+    {
+      "feature": "lor",
+      "impact": 0.0993
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.0895
+    }
+  ],
+  "CUS-20535469": [
+    {
+      "feature": "hnd_price",
+      "impact": -0.3392
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.2449
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1604
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1436
+    },
+    {
+      "feature": "months",
+      "impact": -0.136
+    }
+  ],
+  "CUS-07051853": [
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1521
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1494
+    },
+    {
+      "feature": "months",
+      "impact": 0.1314
+    },
+    {
+      "feature": "lor",
+      "impact": 0.1244
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": -0.1064
+    }
+  ],
+  "CUS-08174639": [
+    {
+      "feature": "asl_flag_Y",
+      "impact": -0.285
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.2093
+    },
+    {
+      "feature": "crclscod_freq",
+      "impact": -0.1835
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.1818
+    },
+    {
+      "feature": "months",
+      "impact": 0.14
+    }
+  ],
+  "CUS-14944453": [
+    {
+      "feature": "eqpdays",
+      "impact": -0.2961
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.2109
+    },
+    {
+      "feature": "hnd_price",
+      "impact": -0.1135
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.1123
+    },
+    {
+      "feature": "lor",
+      "impact": -0.0998
+    }
+  ],
+  "CUS-16920149": [
+    {
+      "feature": "eqpdays",
+      "impact": -0.1973
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1743
+    },
+    {
+      "feature": "inactive_sub_ratio",
+      "impact": 0.161
+    },
+    {
+      "feature": "months",
+      "impact": 0.1312
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": -0.1007
+    }
+  ],
+  "CUS-14394517": [
+    {
+      "feature": "avgqty",
+      "impact": -0.2306
+    },
+    {
+      "feature": "lor",
+      "impact": -0.1949
+    },
+    {
+      "feature": "hnd_price",
+      "impact": 0.1602
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1505
+    },
+    {
+      "feature": "totcalls",
+      "impact": -0.1485
+    }
+  ],
+  "CUS-22479340": [
+    {
+      "feature": "months",
+      "impact": -0.4617
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.3887
+    },
+    {
+      "feature": "change_mou",
+      "impact": 0.2839
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.218
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": -0.1931
+    }
+  ],
+  "CUS-22783587": [
+    {
+      "feature": "eqpdays",
+      "impact": -0.6659
+    },
+    {
+      "feature": "months",
+      "impact": -0.224
+    },
+    {
+      "feature": "overage_usage_ratio",
+      "impact": 0.1246
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.1064
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": -0.0934
+    }
+  ],
+  "CUS-16968523": [
+    {
+      "feature": "mou_Mean",
+      "impact": 0.315
+    },
+    {
+      "feature": "avgqty",
+      "impact": -0.2223
+    },
+    {
+      "feature": "totcalls",
+      "impact": -0.1721
+    },
+    {
+      "feature": "avg3qty",
+      "impact": 0.1035
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": -0.0951
+    }
+  ],
+  "CUS-11634653": [
+    {
+      "feature": "asl_flag_Y",
+      "impact": -0.3497
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.2656
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.2277
+    },
+    {
+      "feature": "months",
+      "impact": -0.1373
+    },
+    {
+      "feature": "change_mou",
+      "impact": 0.1211
+    }
+  ],
+  "CUS-06422991": [
+    {
+      "feature": "hnd_price",
+      "impact": 0.3314
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.3255
+    },
+    {
+      "feature": "ethnic_freq",
+      "impact": -0.1572
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1422
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1405
+    }
+  ],
+  "CUS-15794817": [
+    {
+      "feature": "eqpdays",
+      "impact": -0.2227
+    },
+    {
+      "feature": "lor",
+      "impact": -0.1934
+    },
+    {
+      "feature": "rev_Mean",
+      "impact": 0.1175
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1162
+    },
+    {
+      "feature": "mou_cvce_Mean",
+      "impact": -0.1151
+    }
+  ],
+  "CUS-19747482": [
+    {
+      "feature": "change_mou",
+      "impact": -0.1944
+    },
+    {
+      "feature": "avgqty",
+      "impact": -0.1624
+    },
+    {
+      "feature": "lor",
+      "impact": -0.1553
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": 0.1512
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1436
+    }
+  ],
+  "CUS-12008915": [
+    {
+      "feature": "eqpdays",
+      "impact": -0.3554
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.2128
+    },
+    {
+      "feature": "lor",
+      "impact": 0.1584
+    },
+    {
+      "feature": "hnd_price",
+      "impact": -0.1153
+    },
+    {
+      "feature": "peak_vce_Mean",
+      "impact": 0.0722
+    }
+  ],
+  "CUS-12892377": [
+    {
+      "feature": "avgqty",
+      "impact": -0.1669
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1454
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": -0.1207
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.0992
+    },
+    {
+      "feature": "hnd_price",
+      "impact": -0.0941
+    }
+  ],
+  "CUS-02267919": [
+    {
+      "feature": "lor",
+      "impact": -0.2013
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1838
+    },
+    {
+      "feature": "avgqty",
+      "impact": -0.1751
+    },
+    {
+      "feature": "months",
+      "impact": 0.1719
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1079
+    }
+  ],
+  "CUS-06187486": [
+    {
+      "feature": "eqpdays",
+      "impact": -0.3682
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1914
+    },
+    {
+      "feature": "crclscod_freq",
+      "impact": -0.1812
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": -0.1775
+    },
+    {
+      "feature": "drop_block_rate",
+      "impact": 0.1483
+    }
+  ],
+  "CUS-03999199": [
+    {
+      "feature": "change_mou",
+      "impact": -0.2162
+    },
+    {
+      "feature": "months",
+      "impact": -0.1647
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1641
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": 0.1614
+    },
+    {
+      "feature": "lor",
+      "impact": -0.1556
+    }
+  ],
+  "CUS-02260281": [
+    {
+      "feature": "eqpdays",
+      "impact": -0.5903
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.163
+    },
+    {
+      "feature": "months",
+      "impact": 0.1419
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": -0.0793
+    },
+    {
+      "feature": "avgrev",
+      "impact": -0.0762
+    }
+  ],
+  "CUS-19595995": [
+    {
+      "feature": "asl_flag_Y",
+      "impact": -0.4966
+    },
+    {
+      "feature": "months",
+      "impact": -0.4013
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.2952
+    },
+    {
+      "feature": "change_mou",
+      "impact": 0.2041
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": -0.1364
+    }
+  ],
+  "CUS-14229027": [
+    {
+      "feature": "eqpdays",
+      "impact": -0.3628
+    },
+    {
+      "feature": "months",
+      "impact": -0.3081
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.2476
+    },
+    {
+      "feature": "asl_flag_Y",
+      "impact": -0.1816
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": -0.1663
+    }
+  ],
+  "CUS-13807664": [
+    {
+      "feature": "eqpdays",
+      "impact": -0.4158
+    },
+    {
+      "feature": "months",
+      "impact": -0.2301
+    },
+    {
+      "feature": "asl_flag_Y",
+      "impact": -0.2274
+    },
+    {
+      "feature": "change_rev",
+      "impact": 0.0801
+    },
+    {
+      "feature": "avgrev",
+      "impact": -0.0769
+    }
+  ],
+  "CUS-19380858": [
+    {
+      "feature": "eqpdays",
+      "impact": -0.4145
+    },
+    {
+      "feature": "months",
+      "impact": -0.4041
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.145
+    },
+    {
+      "feature": "asl_flag_Y",
+      "impact": -0.1228
+    },
+    {
+      "feature": "avgrev",
+      "impact": -0.0941
+    }
+  ],
+  "CUS-11690665": [
+    {
+      "feature": "avgqty",
+      "impact": -0.1921
+    },
+    {
+      "feature": "lor",
+      "impact": -0.1585
+    },
+    {
+      "feature": "drop_vce_Mean",
+      "impact": -0.1561
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1406
+    },
+    {
+      "feature": "eqpdays",
+      "impact": 0.1184
+    }
+  ],
+  "CUS-16559890": [
+    {
+      "feature": "eqpdays",
+      "impact": -0.4455
+    },
+    {
+      "feature": "months",
+      "impact": -0.2913
+    },
+    {
+      "feature": "lor",
+      "impact": -0.1601
+    },
+    {
+      "feature": "avgrev",
+      "impact": -0.1001
+    },
+    {
+      "feature": "hnd_price",
+      "impact": -0.0941
+    }
+  ],
+  "CUS-12832546": [
+    {
+      "feature": "months",
+      "impact": -0.3661
+    },
+    {
+      "feature": "eqpdays",
+      "impact": -0.3623
+    },
+    {
+      "feature": "asl_flag_Y",
+      "impact": -0.2134
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.2094
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": -0.1392
+    }
+  ],
+  "CUS-13094784": [
+    {
+      "feature": "eqpdays",
+      "impact": -0.3613
+    },
+    {
+      "feature": "months",
+      "impact": -0.3247
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.194
+    },
+    {
+      "feature": "lor",
+      "impact": -0.1397
+    },
+    {
+      "feature": "hnd_price",
+      "impact": -0.117
+    }
+  ],
+  "CUS-03651670": [
+    {
+      "feature": "eqpdays",
+      "impact": -0.4093
+    },
+    {
+      "feature": "months",
+      "impact": -0.368
+    },
+    {
+      "feature": "asl_flag_Y",
+      "impact": -0.2189
+    },
+    {
+      "feature": "ethnic_freq",
+      "impact": -0.1978
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.1682
+    }
+  ],
+  "CUS-21380741": [
+    {
+      "feature": "eqpdays",
+      "impact": -0.4025
+    },
+    {
+      "feature": "hnd_price",
+      "impact": -0.3195
+    },
+    {
+      "feature": "months",
+      "impact": -0.2462
+    },
+    {
+      "feature": "ethnic_freq",
+      "impact": -0.2212
+    },
+    {
+      "feature": "asl_flag_Y",
+      "impact": -0.1574
+    }
+  ],
+  "CUS-16109248": [
+    {
+      "feature": "eqpdays",
+      "impact": -0.4828
+    },
+    {
+      "feature": "months",
+      "impact": -0.4614
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": -0.1427
+    },
+    {
+      "feature": "lor",
+      "impact": -0.1376
+    },
+    {
+      "feature": "change_mou",
+      "impact": -0.1338
+    }
+  ],
+  "CUS-20806618": [
+    {
+      "feature": "eqpdays",
+      "impact": -0.4116
+    },
+    {
+      "feature": "months",
+      "impact": -0.3764
+    },
+    {
+      "feature": "mou_Mean",
+      "impact": -0.2064
+    },
+    {
+      "feature": "lor",
+      "impact": -0.2059
+    },
+    {
+      "feature": "totmrc_Mean",
+      "impact": -0.1297
+    }
+  ]
+}

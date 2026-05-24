@@ -1,0 +1,12 @@
+{
+  "activeCustomers": 89133,
+  "predictedChurners30d": 12659,
+  "predictedChurnRate": 50.3,
+  "revenueAtRisk": 606186,
+  "variations": {
+    "activeCustomers": 2.4,
+    "predictedChurners30d": -1.1,
+    "predictedChurnRate": 0.8,
+    "revenueAtRisk": 3.2
+  }
+}

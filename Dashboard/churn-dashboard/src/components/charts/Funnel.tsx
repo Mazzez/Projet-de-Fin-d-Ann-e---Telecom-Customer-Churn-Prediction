@@ -1,5 +1,5 @@
 import { fmtNum } from "@/utils/format";
-import type { FunnelStage } from "@/data/types";
+import type { FunnelStage } from "@/api/types";
 
 interface FunnelProps {
   data: FunnelStage[];

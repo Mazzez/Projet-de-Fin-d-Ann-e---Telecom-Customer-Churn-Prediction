@@ -1,0 +1,49 @@
+Voici l'analyse complète des résultats du Niveau 2.
+
+📊 Analyse des résultats du Niveau 2
+🏆 Classement global mis à jour (Niveaux 0 → 2)
+
+🎯 Verdict du diagnostic interactions
+Gain (DT - L1) = +0.0077 → c'est dans la zone 🟡 ambiguë (entre 0.005 et 0.02).
+Lecture nuancée : Le Decision Tree bat la LogReg, mais de façon modeste. Il y a quelques interactions exploitables, mais le problème reste majoritairement linéaire.
+Implication pour la suite :
+Random Forest et Extra Trees apporteront probablement un gain modéré (+0.5 à +1.5 points AUC)
+XGBoost / LightGBM apporteront un peu plus mais on ne va probablement pas exploser la barrière des 0.70
+
+✅ Ce qui s'est bien passé
+1. Decision Tree très bien régularisé 🎯
+Profondeur effective : 11
+27 features actives sur 115 (l'arbre a fait sa propre sélection)
+min_samples_leaf=35, ccp_alpha=0.00014 → bien régularisé
+Overfit gap : +0.023 (acceptable, à surveiller)
+
+2. La sparsité confirme tes top features ✨ 27/115 features utilisées par l'arbre = signal concentré sur un petit nombre de variables → cohérent avec les 14 features que la L1 avait annulées.
+3. Stabilité CV exceptionnelle DT : std = 0.003 (la plus stable du tableau !) → modèle reproductible
+⚠️ Le problème : KNN performe moins bien que LogReg
+C'est inhabituel mais explicable :
+1. Malédiction de la dimensionnalité confirmée Avec n_neighbors=108 (énorme !), le tuning a "trouvé" qu'il faut moyenner sur beaucoup de voisins → en fait, le KNN converge vers une approximation de la moyenne globale. C'est le symptôme classique : à 115 dimensions, tous les points sont à peu près à la même distance les uns des autres.
+2. PCA n'a pas aidé 📉
+KNN_PCA30 = 0.6053 (encore pire que KNN brut à 0.6209)
+30 composantes capturent 75% de variance → on perd 25% du signal
+Conclusion : le signal est distribué sur beaucoup de features, pas concentré sur quelques axes principaux
+
+3. Métrique Manhattan + uniform Le tuning a choisi manhattan + uniform (pas distance) → encore un signe que le KNN "abandonne" et lisse les prédictions au maximum.
+🔍 Interprétation business
+Le DecisionTree devient le nouveau leader (mais à peine). Il se passe ceci :
+LogReg a appris la "moyenne pondérée" des features
+DT a découvert quelques règles d'interaction (ex: "si eqpdays > X ET months < Y → churn élevé")
+Ces interactions valent +0.8 points d’AUC
+
+Threshold tuning DT : seuil optimal à 0.33 (plus bas que la LogReg à 0.35) → confirme que DT prédit des probabilités plus "extrêmes" mais avec plus de précision sur les cas certains.
+F1 passe de 0.6307 → 0.6848 (gain de +5.4 points)
+Recall = 91.8% au seuil optimal
+
+📈 Plafond probable du projet
+Avec ces résultats, je peux maintenant donner une estimation réaliste :
+
+Le plafond probable est autour de 0.72 AUC. Au-delà, on toucherait aux limites intrinsèques du problème (churn = comportement humain partiellement aléatoire).
+🚦 Recommandation
+Pour la suite : continuer la complexity ladder normalement — le Niveau 3 (RF + Extra Trees) va te donner une estimation plus stable des performances accessibles avant le boosting du Niveau 4.
+Indicateur à surveiller au Niveau 3 :
+Si RF >> DT (gap > 1.5 points) → le boosting va vraiment briller au Niveau 4
+Si RF ≈ DT → le plafond linéaire est très proche, on va vite atteindre le maximum

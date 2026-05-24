@@ -1,0 +1,53 @@
+📊 Résultats du stacking                                                                                                                                                                                
+                                                                                                                                                                                                          
+  ┌───────────┬──────────────┬───────────┬────────────┬──────────────────┐                                                                                                        
+│Modèle     │ Test ROC-AUC │  Test F1  │ Test Brier │    Temps CV      │                                                                                                        
+├───────────┼──────────────┼───────────┼────────────┼──────────────────┤                                                                                                        
+│Stacking_final (thr=0.5)│ 0.6978    │ 0.6476    │ 0.2199 ✨  │ 3716 s │
+├───────────┼──────────────┼───────────┼────────────┼──────────────────┤                                                                                                        
+│ Stacking_final_opt_thr (thr=0.343) │ 0.6978       │ 0.6924 ✨ │0.2199|                                                                                                     
+├────────────┼──────────────┼───────────┼────────────┼─────────────────┤                                                                                                        
+│ XGBoost.   | 0.6966       │ 0.6473    │ 0.2201     │ 16 s            │                                                                                                        
+├────────────┼──────────────┼───────────┼────────────┼─────────────────┤                                                                                                        
+│ LightGBM   │ 0.6958       │ 0.6442    │ 0.2202     │ 38 s            │                                                                                                        
+├────────────┼──────────────┼───────────┼────────────┼─────────────────┤                                                                                                        
+│ GradientBoosting │ 0.6951 │ 0.6462    │ 0.2206     │ 338 s           │                                                                                                        
+├────────────┼──────────────┼───────────┼────────────┼─────────────────┤                                                                                                        
+│ RandomForest │ 0.6832     │ 0.6435    │ 0.2244     │ 388 s           │                                                                                                    └────────────┴──────────────┴───────────┴────────────┴─────────────────┘                                                                                                        
+                                                                                                                                                                                                          
+  🔍 Insights critiques                                                                                                                                                                                   
+                                                                                                                                                                                                          
+  1. Le gain du stacking est marginal : +0.0012 ROC-AUC vs XGBoost seul. C'est sous le seuil de 0.005 que tu avais fixé dans la reco business → le stacking ne se justifie pas opérationnellement.        
+                                                                                                                                                                                                          
+  2. Corrélation OOF des base learners — la racine du problème :                                                                                                                                          
+                xgb    lgb    gbm    rf                                                                                                                                                                   
+     xgboost   1.000  0.971  0.965  0.915                                                                                                                                                                 
+     lightgbm  0.971  1.000  0.964  0.924                                                                                                                                                                 
+     gbm       0.965  0.964  1.000  0.919                                                                                                                                                                 
+     rf        0.915  0.924  0.919  1.000   
+                                                                                                                                                              
+  Les 3 boosters sont quasi-redondants (0.96-0.97). Seul RF apporte ~8 % de diversité, et c'est suffisant pour que le stacking grappille +0.001 mais pas +0.005. Plafond de signal atteint sur les        
+  features actuelles.                                                                                                                                                                                     
+                                                                                                                                                                                                          
+  3. Meta-learner gagnant : LogReg L2 (C=5.0), AUC OOF = 0.6994. La variante passthrough chute à 0.669 — le meta n'arrive pas à intégrer les 113 features originales en plus des prédictions, signe que   
+  les base learners ont déjà extrait l'essentiel.                                                                                                                                                         
+                                                                                                                                                                                                          
+  4. Calibration : le stacking brut est déjà le mieux calibré (Brier = 0.2199 < tous les base learners). La recalibration sigmoïde/isotonique dégrade tout (Brier ↑ à 0.224 et AUC ↓ à 0.683) → variante  
+  brut retenue automatiquement.                                                                                                                                                                           
+                                                                                                                                                                                                          
+  5. Threshold tuning gagnant (orthogonal au stacking) : seuil 0.343 → F1 passe de 0.648 à 0.692 (recall=0.89, precision=0.57). Mais XGBoost seul aurait le même gain.                                    
+                                   
+
+
+                                                                                                                                                                       
+  🎯 Recommandation business finale                                                                                                                                                                       
+                                                                                                                                                                                                          
+  Déployer XGBoost seul, avec threshold=0.343 :                                                                                                                                                           
+  - Performance quasi-identique au stacking (–0.0012 ROC-AUC, invisible en prod)
+  - 230× plus rapide à entraîner (16 s vs 3716 s)                                                                                                                                                         
+  - 80× plus léger en mémoire (3 MB vs ~250 MB)  
+  - 1 modèle à monitorer vs 5                                                                                                                                                                             
+  - Seuil 0.343 récupère un recall de 89 % (essentiel pour ne pas rater de churners)                                                                                                                      
+                                                                                                                                                                                                          
+  Le stacking aurait été pertinent si la corrélation OOF était < 0.85 — pas le cas ici. La prochaine vraie marge est dans le feature engineering (signaux temporels, interactions explicites), pas dans   
+  l'empilage de modèles.

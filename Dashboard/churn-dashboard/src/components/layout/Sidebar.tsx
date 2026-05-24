@@ -1,29 +1,44 @@
+import { NavLink } from "react-router-dom";
 import { Icon, type IconName } from "@/components/primitives/Icon";
-
-export type PageId = "overview" | "atrisk" | "profile" | "cohort" | "insights";
+import { useApi } from "@/hooks/useApi";
+import { useT } from "@/context/LanguageContext";
+import { getKpis, listCampaigns, getUrgentAlerts } from "@/api/endpoints";
+import { fmtNum } from "@/utils/format";
+import type { TranslationKey } from "@/i18n/translations";
 
 interface NavItem {
-  id: PageId;
-  label: string;
+  to: string;
+  labelKey: TranslationKey;
   icon: IconName;
-  badge?: string;
+  matchPaths?: string[];
 }
 
-const NAV: NavItem[] = [
-  { id: "overview", label: "Vue d'ensemble",   icon: "layout" },
-  { id: "atrisk",   label: "Clients à risque", icon: "users", badge: "8 472" },
-  { id: "cohort",   label: "Cohortes",          icon: "chart" },
-  { id: "insights", label: "Insights modèle",   icon: "cpu" },
+const PRIMARY_NAV: NavItem[] = [
+  { to: "/", labelKey: "sidebar.overview", icon: "layout" },
+  {
+    to: "/at-risk",
+    labelKey: "sidebar.atRisk",
+    icon: "users",
+    matchPaths: ["/customers/"],
+  },
+  { to: "/cohorts", labelKey: "sidebar.cohorts", icon: "chart" },
+  {
+    to: "/campaigns",
+    labelKey: "sidebar.campaigns",
+    icon: "send",
+    matchPaths: ["/campaigns/"],
+  },
+  { to: "/insights", labelKey: "sidebar.insights", icon: "cpu" },
 ];
 
-interface SidebarProps {
-  page: PageId;
-  setPage: (p: PageId) => void;
-}
+const ACCOUNT_NAV: NavItem[] = [
+  { to: "/settings", labelKey: "sidebar.settings", icon: "settings" },
+  { to: "/notifications", labelKey: "sidebar.notifications", icon: "bell" },
+];
 
 const SidebarBrand = () => (
   <div className="sidebar-brand">
-    <div className="sidebar-mark">
+    <div className="sidebar-mark" aria-hidden="true">
       <svg
         width="16"
         height="16"
@@ -40,32 +55,68 @@ const SidebarBrand = () => (
   </div>
 );
 
-export const Sidebar = ({ page, setPage }: SidebarProps) => (
-  <aside className="sidebar">
-    <SidebarBrand />
-    {NAV.map((item) => (
-      <button
-        key={item.id}
-        className={`nav-item ${
-          page === item.id || (item.id === "atrisk" && page === "profile")
-            ? "active"
-            : ""
-        }`}
-        onClick={() => setPage(item.id)}
-      >
-        <Icon name={item.icon} size={16} />
-        {item.label}
-        {item.badge && <span className="nav-badge">{item.badge}</span>}
-      </button>
-    ))}
-    <div className="sidebar-cap">Compte</div>
-    <button className="nav-item">
-      <Icon name="settings" size={16} />
-      Paramètres
-    </button>
-    <button className="nav-item">
-      <Icon name="bell" size={16} />
-      Notifications
-    </button>
-  </aside>
-);
+export const Sidebar = () => {
+  const t = useT();
+  const { data: kpis } = useApi((signal) => getKpis(signal), []);
+  const { data: alerts } = useApi((signal) => getUrgentAlerts(signal), []);
+  const { data: campaigns } = useApi(
+    (signal) => listCampaigns({ limit: 1 }, signal),
+    [],
+  );
+
+  const atRiskBadge = kpis ? fmtNum(kpis.predictedChurners30d) : null;
+  const notifBadgeCount = (alerts?.length ?? 0) + (campaigns?.total ?? 0);
+
+  return (
+    <aside className="sidebar" aria-label={t("sidebar.nav")}>
+      <SidebarBrand />
+      <nav>
+        {PRIMARY_NAV.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            end={item.to === "/"}
+            className={({ isActive }) => {
+              const matched = item.matchPaths?.some((p) =>
+                window.location.pathname.startsWith(p),
+              );
+              return `nav-item${isActive || matched ? " active" : ""}`;
+            }}
+          >
+            <Icon name={item.icon} size={16} />
+            {t(item.labelKey)}
+            {item.to === "/at-risk" && atRiskBadge && (
+              <span
+                className="nav-badge"
+                aria-label={t("sidebar.atRiskCount", { n: atRiskBadge })}
+              >
+                {atRiskBadge}
+              </span>
+            )}
+          </NavLink>
+        ))}
+      </nav>
+      <div className="sidebar-cap">{t("sidebar.account")}</div>
+      <nav>
+        {ACCOUNT_NAV.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            className={({ isActive }) => `nav-item${isActive ? " active" : ""}`}
+          >
+            <Icon name={item.icon} size={16} />
+            {t(item.labelKey)}
+            {item.to === "/notifications" && notifBadgeCount > 0 && (
+              <span
+                className="nav-badge"
+                aria-label={t("sidebar.notifCount", { n: notifBadgeCount })}
+              >
+                {notifBadgeCount}
+              </span>
+            )}
+          </NavLink>
+        ))}
+      </nav>
+    </aside>
+  );
+};

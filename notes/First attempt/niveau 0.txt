@@ -1,0 +1,12 @@
+Tes résultats sont exactement conformes aux attentes. Voici l'analyse rapide puis on enchaîne sur le Niveau 1.
+📊 Lecture des baselines
+
+🔍 Observations importantes
+1. Le plancher ROC-AUC est confirmé à 0.50 ✅ Tous les modèles à partir du Niveau 1 doivent strictement battre 0.50.
+2. Le F1 de 0.6678 sur most_frequent est trompeur ⚠️ Comme churn=1 est légèrement majoritaire (50.13%), prédire tout le monde comme churneur donne :
+Recall = 1.0 (on attrape tous les vrais churneurs)
+Precision = 0.50 (la moitié de nos prédictions sont fausses)
+F1 = 0.67 → trompeur, paraît élevé
+→ Conclusion : pour ce projet, ROC-AUC est plus fiable que F1 comme métrique principale, parce que F1 peut être "gonflé" artificiellement même par un modèle qui ne discrimine rien.
+3. Le Brier score de uniform (0.25) est intéressant 💡 Il est meilleur que les autres baselines parce qu'il prédit proba=0.5partout, ce qui est statistiquement la meilleure prédiction "ignorante" pour des classes 50/50. À garder en tête : un modèle de Niveau 1+ devra avoir Brier < 0.25 pour être bien calibré.
+4. Pas d'overfitting, splits cohérents entre CV et test (différences < 0.002 partout). Le pipeline est sain. ✅

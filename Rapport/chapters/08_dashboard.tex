@@ -1,21 +1,13 @@
 \chapter{Dashboard interactif}
 \label{chap:dashboard}
 
-Un modèle ne devient utile qu'en arrivant entre les mains des équipes opérationnelles. Le \textit{dashboard} interactif que nous avons développé matérialise les sorties du modèle de production en cinq écrans organisés autour d'un cas d'usage clair~: identifier les clients à risque et déclencher des actions de rétention ciblées.
+Un modèle ne devient utile qu'en arrivant entre les mains des équipes opérationnelles. Le \textit{dashboard} interactif que nous avons développé matérialise les sorties du modèle de production sous la forme d'une application \textit{full-stack} composée d'un backend Python qui sert les prédictions du modèle et d'un \textit{front-end} React qui les visualise. Au total, neuf écrans organisés autour de deux cas d'usage~: identifier les clients à risque et déclencher des actions de rétention dont l'impact économique est mesuré en temps réel.
 
-\section{Choix technologique}
+\section{Architecture générale}
 
-L'application est développée en \textbf{TypeScript} avec \textbf{React}~18 et compilée par \textbf{Vite}. Le typage statique garantit la cohérence du contrat de données entre \textit{back} et \textit{front}~: un changement de \textit{schema} fait remonter une erreur de compilation plutôt qu'un \textit{bug} d'exécution. Les visualisations standards (lignes, courbes ROC, \textit{sparklines}) utilisent \textbf{Recharts}~; les composants spécifiques (\textit{gauge}, \textit{heatmap}, \textit{funnel}) sont des SVG sur mesure. La charte est celle d'ESSAI utilisée dans le rapport.
+L'application suit une architecture client–serveur classique en deux processus distincts. \textbf{Le backend} est une API REST développée en Python avec \textbf{FastAPI}, qui charge le \textit{stacking} de production (\texttt{production\_model.pkl}) au démarrage et expose vingt-cinq \textit{endpoints} typés via Pydantic. Pour éviter de refaire l'inférence sur les $17\,827$ clients du \textit{test set} à chaque requête, un module de pré-calcul génère une fois pour toutes les artefacts dérivés du modèle (courbes ROC et précision–rappel, valeurs SHAP, KPI, cohortes) et les sérialise en JSON dans un cache local d'environ $170~\mathrm{kB}$. Le serveur ne fait alors que lire ce cache, ce qui maintient la latence de chaque requête sous les $10~\mathrm{ms}$. Une base SQLite assure la persistance des campagnes créées.
 
-\section{Architecture}
-
-Trois couches~: \texttt{src/data/} (types TypeScript et données mockées), \texttt{src/components/} (\textit{primitives}, \textit{layout}, \textit{charts}), \texttt{src/pages/} (les cinq écrans). Le \textit{routing} est minimaliste — un état React commande l'écran affiché. La navigation s'opère via la \textit{sidebar} de gauche.
-
-\section{Les cinq écrans}
-
-\subsection{Vue d'ensemble}
-
-L'écran d'accueil (figure~\ref{fig:dash_overview}) présente quatre KPI (clients actifs, churners prédits 30~j, taux prédit, revenu à risque), une courbe d'évolution sur douze mois et un histogramme des scores. Le \textit{marker} rouge matérialise le seuil opérationnel ($0{,}329$). Une carte d'alertes ferme l'écran avec les actions urgentes.
+Le \textbf{front-end} est une \textit{single-page application} en \textbf{TypeScript} avec \textbf{React}~18, compilée par \textbf{Vite}. Le routage est géré par \textbf{React Router}~6, ce qui rend chaque écran accessible par une URL stable. Les visualisations standards utilisent \textbf{Recharts}~; les composants spécifiques (\textit{gauge}, \textit{heatmap}, \textit{funnel}) sont des SVG sur mesure.
 
 \begin{figure}[H]
 \centering
@@ -24,9 +16,18 @@ L'écran d'accueil (figure~\ref{fig:dash_overview}) présente quatre KPI (client
 \label{fig:dash_overview}
 \end{figure}
 
+\section{API REST et pré-calcul des artefacts}
+\label{sec:api}
+
+Le backend expose les ressources du modèle selon un schéma REST cohérent, regroupé en cinq familles~: \texttt{/kpis} et \texttt{/risk-distribution} pour les indicateurs agrégés~; \texttt{/customers} pour la liste paginée filtrable et le détail enrichi des contributions SHAP locales et de l'historique d'usage~; \texttt{/model/*} pour les métriques (ROC--AUC, F1, rappel, Brier, matrice de confusion) et les courbes ROC et précision--rappel réelles (calculées par \texttt{sklearn.metrics} puis \textit{downsamplées} à $200$ points)~; \texttt{/cohorts/*} pour la heatmap ancienneté $\times$ région, les segments et le funnel~; et \texttt{/campaigns/*} pour la création, l'aperçu de ROI, le cycle de vie et les statistiques agrégées des campagnes. Toutes les réponses sont typées par des schémas Pydantic, dont les contreparties TypeScript sont synchronisées côté \textit{front-end} pour qu'un écart contractuel soit détecté à la compilation.
+
+Ce découpage présente deux propriétés intéressantes. D'abord, le cache permet de déployer le backend sans le fichier \texttt{.pkl} (qui pèse $\sim 200~\mathrm{MB}$ et ne peut pas être versionné sur GitHub) — les $170~\mathrm{kB}$ de cache JSON suffisent à faire tourner toute la démonstration. Ensuite, la séparation client-serveur facilite l'évolution~: ajouter un nouveau modèle ne demande que de regénérer le cache via \texttt{python -m app.build\_cache}, sans toucher au \textit{front-end}.
+
+\section{Écrans destinés au métier}
+
 \subsection{Clients à risque}
 
-C'est l'outil de travail principal des équipes de rétention (figure~\ref{fig:dash_atrisk})~: liste filtrable (seuil de score ajustable, recherche par identifiant, filtres ancienneté/zone/statut crédit), sélection multiple, top facteur de risque par ligne (\textit{Équipement vieux}, \textit{Usage en baisse}…), et deux actions par ligne (profil détaillé, ajout à une campagne). Le bouton \textit{Ajouter à la campagne} agrège l'action en lot pour les clients sélectionnés.
+C'est l'outil de travail principal des équipes de rétention (figure~\ref{fig:dash_atrisk}). Il propose un tableau filtrable (seuil de score ajustable, recherche par identifiant, filtres ancienneté, zone et statut crédit), une sélection multiple, le top facteur de risque par ligne ainsi que deux actions par ligne (consulter le profil, lancer une campagne). Les filtres sont sérialisés dans l'URL, ce qui rend chaque vue partageable et résiliente à un rafraîchissement de la page.
 
 \begin{figure}[H]
 \centering
@@ -37,29 +38,29 @@ C'est l'outil de travail principal des équipes de rétention (figure~\ref{fig:d
 
 \subsection{Profil client}
 
-L'écran de \textit{drill-down} (figure~\ref{fig:dash_profile}) affiche pour un client~: \textit{gauge} circulaire du score, top 5 des facteurs locaux (lecture inspirée de SHAP, barres rouges si \textit{push churn} vertes sinon), trois \textit{sparklines} (minutes, revenu, taux d'échec sur six mois) et un panneau d'actions recommandées avec coût et impact estimés. C'est le support principal pour un appel de rétention.
+L'écran de \textit{drill-down} (figure~\ref{fig:dash_profile}) affiche pour un client donné~: une \textit{gauge} circulaire du score, le top 5 des facteurs locaux issus de SHAP (barres rouges si la variable pousse vers le \textit{churn}, vertes sinon), trois \textit{sparklines} d'usage sur six mois (minutes, revenu, taux d'échec) et un panneau d'actions recommandées dont les paramètres sont contextualisés par le profil réel du client (par exemple le nombre exact de jours d'équipement). C'est le support principal pour un appel de rétention.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/dashboard/dashboard_profile.png}
-\caption{Écran \textit{Profil client}~: \textit{gauge} du score, contributions SHAP locales, historique d'usage et actions recommandées.}
+\caption{Écran \textit{Profil client} : \textit{gauge} du score, contributions SHAP locales calculées en arrière-plan par TreeSHAP sur LightGBM, historique d'usage et actions recommandées.}
 \label{fig:dash_profile}
 \end{figure}
 
 \subsection{Cohortes}
 
-Vue analytique transverse (figure~\ref{fig:dash_cohorts})~: \textit{heatmap} ancienneté × région pour repérer les cellules à risque, \textit{barplot} des taux par tranche d'ancienneté, \textit{funnel} de rétention (clients à risque $9\,620$ → ciblés $4\,810$ → contactés $3\,540$ → retenus $1\,680$), et tableau de comparaison de segments \textit{High}/\textit{Mid}/\textit{Low value}.
+Vue analytique transverse (figure~\ref{fig:dash_cohorts})~: une \textit{heatmap} ancienneté $\times$ région permet de repérer les cellules à risque, un \textit{barplot} compare les taux observés et prédits par tranche d'ancienneté, un \textit{funnel} matérialise les étapes de rétention (clients à risque → ciblés → contactés → retenus), et un tableau de comparaison de segments (\textit{High}/\textit{Mid}/\textit{Low value}) calculé à partir des percentiles d'ARPU sur les vraies prédictions complète la vue.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/dashboard/dashboard_cohorts.png}
-\caption{Écran \textit{Cohortes} : heatmap ancienneté × région, bar chart par tranche, funnel de rétention.}
+\caption{Écran \textit{Cohortes} : heatmap ancienneté $\times$ région, bar chart par tranche, funnel de rétention.}
 \label{fig:dash_cohorts}
 \end{figure}
 
 \subsection{Insights modèle}
 
-Écran de pilotage destiné aux équipes \textit{data science} et MLOps (figure~\ref{fig:dash_insights})~: six métriques de performance, top features par importance, matrice de confusion sur le test, courbes ROC et précision-rappel avec marqueurs au seuil opérationnel, et un encart documentant le dernier réentraînement. Le sous-titre rappelle l'architecture exacte du modèle déployé pour traçabilité.
+Écran de pilotage destiné aux équipes \textit{data science} et MLOps (figure~\ref{fig:dash_insights})~: six métriques de performance (ROC-AUC, F1, précision, rappel, Brier, accuracy), top quinze features par importance gain LightGBM, matrice de confusion sur le \textit{test set} et courbes ROC et précision-rappel \textbf{réelles}. Contrairement à une première version qui synthétisait les courbes par interpolation, celles-ci sont désormais calculées par \texttt{sklearn.metrics.roc\_curve} sur les $17\,827$ prédictions du test, puis \textit{downsamplées} à $200$ points pour l'affichage. Le marqueur du point opérationnel est positionné aux coordonnées exactes $(\mathrm{FPR}, \mathrm{TPR})$ déduites de la matrice de confusion.
 
 \begin{figure}[H]
 \centering
@@ -68,10 +69,54 @@ Vue analytique transverse (figure~\ref{fig:dash_cohorts})~: \textit{heatmap} anc
 \label{fig:dash_insights}
 \end{figure}
 
-\section{Connexion au modèle de production}
+\section{Système de campagnes et calcul du ROI}
+\label{sec:campaigns}
 
-L'interface est aujourd'hui alimentée par des données mockées qui imitent le contrat du modèle. La transition vers la production consiste à remplacer le module \texttt{src/data/mock.ts} par un \textit{client} qui appelle une API à trois \textit{endpoints} (liste filtrable des clients, détail d'un client, métriques agrégées). Les types TypeScript du \textit{front} forment le contrat à respecter. La latence d'inférence étant $< 5$~ms par client, un appel synchrone est envisageable même en temps réel.
+Le \textit{dashboard} ne se contente pas d'afficher des prédictions~: il permet d'agir et de mesurer l'impact économique de chaque action. Quatre canaux sont proposés (table~\ref{tab:canaux}), chacun avec son coût marginal par client et son \textit{lift} de rétention attendu, calibrés à partir d'ordres de grandeur publiés dans la littérature \textit{telco}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Canal} & \textbf{Coût / client} & \textbf{Lift retention} & \textbf{Usage type} \\
+\midrule
+SMS               & $0{,}05$~€ & $+10~\%$ & Large couverture, faible engagement \\
+Email             & $0{,}01$~€ & $+5~\%$  & Quasi-gratuit, faible taux d'ouverture \\
+Appel téléphonique & $8{,}00$~€ & $+30~\%$ & Conseiller dédié, fort engagement \\
+Multi-canal       & $2{,}50$~€ & $+22~\%$ & Séquence email J0 → SMS J3 → appel J7 \\
+\bottomrule
+\end{tabular}
+\caption{Canaux de campagne avec leurs paramètres économiques.}
+\label{tab:canaux}
+\end{table}
+
+\subsection*{Formule de ROI}
+
+Pour chaque client $i$ sélectionné dans une campagne, le revenu attendu sauvé sur un horizon de douze mois s'écrit~:
+\begin{equation}
+R_i = \mathrm{lift}_{\text{canal}} \times \hat p_i \times \mathrm{ARPU}_i \times 12,
+\label{eq:roi_client}
+\end{equation}
+où $\mathrm{lift}_{\text{canal}}$ est le supplément de probabilité de rétention apporté par le canal et $\hat p_i$ la probabilité de \textit{churn} prédite par le modèle pour le client $i$. Le ROI total d'une campagne de $N$ clients vaut alors~:
+\begin{equation}
+\mathrm{ROI} = \frac{\sum_{i=1}^N R_i - N \cdot c_{\text{canal}}}{N \cdot c_{\text{canal}}},
+\label{eq:roi_total}
+\end{equation}
+avec $c_{\text{canal}}$ le coût marginal par client. Cette formule traduit en chiffres l'arbitrage coût/impact que les équipes commerciales font implicitement, et permet de comparer les canaux entre eux \emph{toutes choses égales par ailleurs} sur une cible donnée.
+
+\subsection*{Parcours opérationnel}
+
+Le parcours de création d'une campagne tient en quatre clics~: depuis la liste des clients à risque, l'utilisateur sélectionne quelques clients, déclenche le \textit{wizard}, choisit un canal, vérifie le ROI prévisionnel (calculé par l'\textit{endpoint} \texttt{POST /campaigns/preview} sans créer la campagne), puis confirme. La campagne est alors persistée dans SQLite et le cycle de vie suit la chaîne \texttt{pending → sending → completed} (ou \texttt{cancelled} à tout moment).
+
+Un écran d'\textit{analytics} agrège ensuite les indicateurs de toutes les campagnes lancées~: coût cumulé, revenu estimé sauvé, ROI global, et — surtout — \textbf{ROI moyen par canal}. Pour la démonstration, l'appel téléphonique ressort comme le canal le plus rentable lorsqu'il est dirigé vers les clients à très haute probabilité de \textit{churn} (ROI typique autour de $8{,}5\times$ sur un échantillon de quelques clients), illustrant la valeur économique du modèle bien au-delà de sa seule performance statistique.
+
+\section{Internationalisation, accessibilité et qualité logicielle}
+
+L'interface est entièrement bilingue français–anglais via un dictionnaire centralisé de plus de $200$ chaînes typées exposé par un contexte React. La langue est détectée au premier chargement à partir de \texttt{navigator.language} puis persistée dans \texttt{localStorage}. Les valeurs venant du backend (libellés de canaux, facteurs de risque, statuts) sont traduites par un module de \textit{mapping} qui convertit chaque valeur catégorielle en clé i18n, sans nécessiter de modification du backend.
+
+Côté accessibilité~: lien d'évitement vers le contenu principal, focus géré sur le titre de page à chaque navigation, \texttt{aria-label} sur les boutons icôniques, \texttt{role="alert"} et \texttt{aria-live} sur les messages d'erreur et de \textit{loading}. Côté qualité logicielle~: TypeScript strict (zéro \texttt{any} implicite), onze tests unitaires Vitest sur les fonctions critiques, \textit{build} de $670~\mathrm{kB}$ minifiés ($190~\mathrm{kB}$ gzippés), et gestion uniforme des états \textit{loading} et \textit{error} via un \textit{hook} \texttt{useApi} maison qui annule proprement les requêtes obsolètes via \texttt{AbortController}.
 
 \sep
 
-Avec ce \textit{dashboard}, le projet sort du périmètre de la \textit{data science} pure pour entrer dans celui de la décision opérationnelle. Le modèle devient un outil que des équipes métier peuvent utiliser au quotidien.
+Avec ce dashboard, le projet sort du périmètre de la \textit{data science} pure pour entrer dans celui de la décision opérationnelle. Le modèle devient un outil que des équipes métier peuvent utiliser au quotidien, et — peut-être plus important encore — un outil dont la valeur économique se mesure en euros plutôt qu'en points d'AUC.

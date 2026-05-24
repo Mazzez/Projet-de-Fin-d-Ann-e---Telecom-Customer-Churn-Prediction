@@ -1,21 +1,22 @@
 import { fmtNum, fmtScore } from "@/utils/format";
-import type { RiskBin } from "@/data/types";
+import type { RiskBin } from "@/api/types";
 
 interface HistogramProps {
   data: RiskBin[];
   threshold?: number;
 }
 
-const colorFor = (band: RiskBin["band"]) =>
-  ({
-    low: "var(--essai-blue-600)",
-    "low-med": "var(--essai-blue-500)",
-    med: "var(--risk-med-600)",
-    high: "var(--risk-high-600)",
-    "very-high": "var(--risk-high-700)",
-  })[band];
+const BAND_COLORS: Record<RiskBin["band"], string> = {
+  low: "var(--essai-blue-600)",
+  "low-med": "var(--essai-blue-500)",
+  med: "var(--risk-med-600)",
+  high: "var(--risk-high-600)",
+  "very-high": "var(--risk-high-700)",
+};
 
-export const Histogram = ({ data, threshold = 0.36 }: HistogramProps) => {
+const colorFor = (band: RiskBin["band"]) => BAND_COLORS[band];
+
+export const Histogram = ({ data, threshold = 0.329 }: HistogramProps) => {
   const max = Math.max(...data.map((d) => d.count));
   const threshPct = threshold * 100;
   return (

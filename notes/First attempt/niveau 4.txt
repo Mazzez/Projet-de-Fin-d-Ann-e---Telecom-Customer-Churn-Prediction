@@ -1,0 +1,67 @@
+Voici l'analyse complète du Niveau 4.
+
+📊 Analyse des résultats du Niveau 4
+🏆 Classement global mis à jour (Niveaux 0 → 4)
+
+🎯 Verdict du diagnostic
+Gain (LightGBM - RF) = +0.0111 → 🟡 ZONE JAUNE
+🟡 Gain modéré du boosting → boosting et bagging sont équivalents en pratique → arbitrage à faire entre simplicité (RF) et performance (XGB)
+✅ Points forts
+1. LightGBM en tête 🥇
+0.6974 CV ROC-AUC (test : 0.7020)
++1.1 point vs RF, +5.2 points vs LogReg → on a franchi la barre des 0.70 ✅
+Plus rapide à entraîner (CV en 36s vs 248s pour GradientBoosting)
+Meilleur Brier score (0.2187 → meilleure calibration)
+
+2. Les 3 boosters quasi-identiques : LightGBM ≈ XGBoost ≈ GradientBoosting (à 0.0006 près) → Signal robuste, on a touché un plafond statistique, pas un plafond de configuration.
+3. Early stopping a fait son travail :
+XGBoost : 425 itérations optimales → ajusté précisément
+LightGBM : 353 itérations optimales
+
+4. Threshold optimal LightGBM : seuil 0.37
+F1 passe de 0.6547 → 0.6954 (gain +6.1 points)
+Recall dépasse 90% (à confirmer dans la sortie complète)
+
+🟡 Le préoccupant : overfitting persistant
+
+Bonne nouvelle : c'est moins pire que RandomForest (+0.275). Early stopping a aidé, mais pas totalement.
+Conséquence pratique : les modèles sont moins bien calibrés pour les probabilités extrêmes. On verra avec le calibration plot si c'est critique pour le business.
+🔍 Top features XGB vs LGB — surprise
+
+
+Communes : 7 / 20 (35%)
+Uniques XGB : 13
+Uniques LGB : 13
+Seulement 35% de chevauchement entre XGBoost et LightGBM dans le top 20 ! C'est étonnamment faible — d'habitude on est à 60-80%.
+Interprétation :
+LightGBM (leaf-wise) explore plus profondément certaines branches → trouve des features secondaires
+XGBoost (level-wise) explore plus uniformément → top features plus "moyennes"
+Les deux modèles convergent en performance mais via des chemins différents
+→ Le stacking au Niveau 5 devrait apporter quelque chose : ils capturent du signal complémentaire
+
+📈 Résumé du voyage performance
+
+
+Niveau 0 (Dummy)         : 0.50  ← plancher
+Niveau 1 (LogReg)        : 0.6451  (+14.5 pts)
+Niveau 2 (DecisionTree)  : 0.6528  (+0.8 pt)
+Niveau 3 (RandomForest)  : 0.6864  (+3.4 pts)
+Niveau 4 (LightGBM)      : 0.6974  (+1.1 pt)
+                          ──────
+Total                    : +19.7 pts vs hasard pur
+
+Plafond projet observé : ~0.70 AUC. Au-delà, on tape les limites intrinsèques du churn (comportement humain non capturé par les features disponibles).
+🚦 Décision business possible
+À ce stade, deux options de production se dessinent :
+
+→ Mon choix : LightGBM pour la performance + production simple + meilleur Brier.
+➡️ Niveau 5 — Stacking
+Vu que les 3 boosters convergent à 0.0006 près, un stacking Logistic Regression + RandomForest + LightGBMpourrait arracher +0.005 à +0.010 d'AUC en exploitant la diversité (3 familles différentes).
+Pour le Niveau 5, je vais inclure :
+Stacking avec meta-learner LogisticRegression
+Calibration des modèles (Platt scaling) si le calibration plot du N4 montre des problèmes
+Comparaison finale tous niveaux (tableau récap + ROC superposées)
+Threshold tuning final sur le meilleur modèle
+Recommandation business documentée
+
+⚠️ Petit défi technique : le Niveau 5 doit re-fitter les modèles à la volée (à cause du conflit sklearn 1.7) — donc il sera un peu plus long que prévu (peut-être +30-45 min de re-training avant le stacking).

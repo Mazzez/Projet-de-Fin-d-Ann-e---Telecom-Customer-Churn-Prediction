@@ -1,0 +1,27 @@
+[
+  {
+    "range": "0 – 0,2",
+    "count": 4604,
+    "band": "low"
+  },
+  {
+    "range": "0,2 – 0,4",
+    "count": 21429,
+    "band": "low-med"
+  },
+  {
+    "range": "0,4 – 0,6",
+    "count": 34239,
+    "band": "med"
+  },
+  {
+    "range": "0,6 – 0,8",
+    "count": 25854,
+    "band": "high"
+  },
+  {
+    "range": "0,8 – 1,0",
+    "count": 3004,
+    "band": "very-high"
+  }
+]

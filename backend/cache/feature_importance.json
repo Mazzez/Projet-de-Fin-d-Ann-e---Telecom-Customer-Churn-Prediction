@@ -1,0 +1,62 @@
+[
+  {
+    "feature": "eqpdays",
+    "importance": 0.1197
+  },
+  {
+    "feature": "months",
+    "importance": 0.1124
+  },
+  {
+    "feature": "mou_Mean",
+    "importance": 0.0629
+  },
+  {
+    "feature": "change_mou",
+    "importance": 0.0553
+  },
+  {
+    "feature": "totmrc_Mean",
+    "importance": 0.0511
+  },
+  {
+    "feature": "hnd_price",
+    "importance": 0.04
+  },
+  {
+    "feature": "avgqty",
+    "importance": 0.0295
+  },
+  {
+    "feature": "change_rev",
+    "importance": 0.0245
+  },
+  {
+    "feature": "rev_Mean",
+    "importance": 0.0235
+  },
+  {
+    "feature": "avg3qty",
+    "importance": 0.0231
+  },
+  {
+    "feature": "totcalls",
+    "importance": 0.0225
+  },
+  {
+    "feature": "avgrev",
+    "importance": 0.0222
+  },
+  {
+    "feature": "totrev",
+    "importance": 0.0215
+  },
+  {
+    "feature": "lor",
+    "importance": 0.0204
+  },
+  {
+    "feature": "mou_cvce_Mean",
+    "importance": 0.0201
+  }
+]

@@ -5,7 +5,7 @@ export type IconName =
   | "download" | "arrowR" | "arrowUp" | "arrowDown" | "sun" | "moon"
   | "bell" | "settings" | "target" | "money" | "user" | "close" | "filter"
   | "chevR" | "chevL" | "plus" | "check" | "grid" | "funnel" | "send"
-  | "refresh" | "spark";
+  | "refresh" | "spark" | "phone" | "trendingUp";
 
 interface IconProps {
   name: IconName;
@@ -43,6 +43,8 @@ const PATHS: Record<IconName, ReactElement> = {
   send:      <g><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4z"/></g>,
   refresh:   <g><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></g>,
   spark:     <g><path d="m12 3-1.9 5.8L4 10l5.8 1.9L12 18l1.9-5.8L20 10l-5.8-1.9z"/></g>,
+  phone:     <g><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g>,
+  trendingUp:<g><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></g>,
 };
 
 export const Icon = ({ name, size = 16, className = "" }: IconProps) => (

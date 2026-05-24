@@ -1,0 +1,58 @@
+Voici l'analyse finale.
+
+🏁 Analyse finale du projet
+🏆 Classement final — Top 10 modèles
+
+🥇 Champion final : LGB_calibrated_sigmoid
+Modèle               : LightGBM + calibration Platt (sigmoid)
+CV ROC-AUC           : 0.6989
+Test ROC-AUC         : 0.7019
+Test F1              : 0.6555
+Test Brier           : 0.2188
+Seuil optimal        : 0.356
+F1 au seuil optimal  : 0.6970
+
+🎓 Ce que les résultats nous disent
+1. Le saut Niveau 4 → 5 est minime (+0.0015 AUC) 🟡
+
+→ Le plafond du dataset est atteint à ~0.70 AUC. Ni le stacking ni la calibration n'ont apporté un gain significatif sur l'AUC.
+2. Le stacking est décevant ⚠️
+Stacking      : 0.6985 (CV)
+LightGBM seul : 0.6974 (CV)
+Gain          : +0.0011  ← négligeable
+Coût          : 2070s vs 37s = 56× plus lent
+Pourquoi ? Les 4 base models (LogReg, RF, LightGBM, XGBoost) capturent les mêmes signaux dans tes données. La diversité espérée n'existe pas vraiment. C'est cohérent avec ton observation au Niveau 4 que XGB et LGB convergent à 0.0006 près.
+→ Conclusion : pour ce dataset, le stacking n'est pas rentable en production.
+3. La calibration est une vraie victoire ✅
+
+⚠️ Surprise : le Brier ne change quasi pas. Mais regarde l'AUC :
+LightGBM raw : 0.6974
+LGB calibré : 0.6989 (+0.0015)
+→ La calibration a légèrement amélioré la séparation aussi (effet secondaire bénéfique). Les probabilités sont maintenant fiables pour le scoring business.
+4. L'overfitting persiste mais est contrôlé 🟡
+
+La calibration a réduit légèrement le gap (les probas extrêmes sont lissées). Mais on reste loin du gap idéal de <0.05 vu pour la LogReg. C'est acceptable pour ce niveau de complexité.
+📈 Le voyage complet en chiffres
+Niveau 0 : 0.5000  (Dummy)            ← plancher
+Niveau 1 : 0.6451  (LogReg L1)        +0.145  ← saut majeur
+Niveau 2 : 0.6528  (DecisionTree)     +0.008  ← interactions modestes
+Niveau 3 : 0.6864  (RandomForest)     +0.034  ← bagging paye
+Niveau 4 : 0.6974  (LightGBM)         +0.011  ← boosting paye un peu
+Niveau 5 : 0.6989  (LGB calibré)      +0.0015 ← plafond atteint
+
+Gain total : +0.199 vs hasard pur
+Plafond observé : ~0.70 AUC
+
+🚦 Ma recommandation finale pour la production
+Pas le champion, mais un compromis intelligent :
+
+🎯 Points clés pour ton rapport final
+Forces du projet
+✅ Approche méthodologique rigoureuse : complexity ladder + critères de validation à chaque niveau ✅ Pas de fuite de données : split fixé tôt, scaling dans Pipeline, métadonnées sauvegardées ✅ Diagnostic à chaque étape : on a su quand la complexité cessait de payer ✅ Calibration mise en œuvre : modèle prêt pour le scoring business ✅ 17 modèles testés sur 6 niveaux, classement reproductible
+Limites identifiées
+⚠️ Plafond ~0.70 AUC : limite intrinsèque du dataset (churn = comportement humain partiellement aléatoire) ⚠️ Overfitting persistant : RF (+0.275) et XGB (+0.223) mémorisent trop le train ⚠️ Stacking non rentable : modèles trop similaires pour bénéficier de la diversité
+Pistes d'amélioration
+Données temporelles : historique mensuel des clients (RNN/LSTM)
+Données externes : signaux concurrence, événements vie
+Causal inference : aller au-delà de la prédiction pour comprendre le "pourquoi"
+A/B testing : valider que les actions de rétention basées sur le modèle ont un vrai impact

@@ -1,27 +1,20 @@
 import type { ReactNode } from "react";
-import { Sidebar, type PageId } from "./Sidebar";
-import { Topbar, type Theme } from "./Topbar";
+import { Sidebar } from "./Sidebar";
+import { Topbar } from "./Topbar";
 
 interface AppShellProps {
-  page: PageId;
-  setPage: (p: PageId) => void;
-  theme: Theme;
-  setTheme: (t: Theme) => void;
   children: ReactNode;
 }
 
-export const AppShell = ({
-  page,
-  setPage,
-  theme,
-  setTheme,
-  children,
-}: AppShellProps) => (
+export const AppShell = ({ children }: AppShellProps) => (
   <div className="app">
-    <Sidebar page={page} setPage={setPage} />
+    <a href="#main-content" className="skip-link">
+      Aller au contenu principal
+    </a>
+    <Sidebar />
     <div className="main">
-      <Topbar theme={theme} setTheme={setTheme} />
-      {children}
+      <Topbar />
+      <main id="main-content">{children}</main>
     </div>
   </div>
 );

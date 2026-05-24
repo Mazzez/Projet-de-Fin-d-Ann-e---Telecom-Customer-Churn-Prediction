@@ -1,0 +1,27 @@
+[
+  {
+    "area": "La Réunion",
+    "rate": 86.1,
+    "count": 825
+  },
+  {
+    "area": "Corse",
+    "rate": 85.2,
+    "count": 745
+  },
+  {
+    "area": "Guyane",
+    "rate": 83.4,
+    "count": 905
+  },
+  {
+    "area": "Bretagne",
+    "rate": 82.2,
+    "count": 5095
+  },
+  {
+    "area": "Occitanie",
+    "rate": 81.9,
+    "count": 7345
+  }
+]

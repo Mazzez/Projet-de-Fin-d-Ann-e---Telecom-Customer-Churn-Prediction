@@ -1,4 +1,3 @@
-import { MOCK } from "@/data/mock";
 import { fmtNum, fmtPct } from "@/utils/format";
 import { Card } from "@/components/primitives/Card";
 import { Button } from "@/components/primitives/Button";
@@ -7,7 +6,15 @@ import { ScoreBadge } from "@/components/primitives/ScoreBadge";
 import { Heatmap } from "@/components/charts/Heatmap";
 import { BarChartH } from "@/components/charts/BarChartH";
 import { Funnel } from "@/components/charts/Funnel";
-import type { TenureGroup } from "@/data/types";
+import { DataState } from "@/components/primitives/States";
+import { useApi } from "@/hooks/useApi";
+import { useT } from "@/context/LanguageContext";
+import { exportCsv } from "@/utils/csv";
+import { toast } from "@/App";
+import {
+  getCohorts, getFunnel, getHeatmap, getSegments,
+} from "@/api/endpoints";
+import type { TenureGroup } from "@/api/types";
 
 const TENURE_LABEL: Record<TenureGroup, string> = {
   "0_12": "0–12",
@@ -17,103 +24,140 @@ const TENURE_LABEL: Record<TenureGroup, string> = {
 };
 
 export const PageCohort = () => {
-  const cols = MOCK.HEATMAP_AREAS.slice(0, 6);
-  const rows = MOCK.TENURE_GROUPS;
-  const getValue = (r: TenureGroup, c: string): number => {
-    const cell = MOCK.HEATMAP.find((h) => h.tenureGroup === r && h.area === c);
-    return cell ? cell.rate : 0;
+  const t = useT();
+  const heatmapQ = useApi((s) => getHeatmap(s), []);
+  const cohortsQ = useApi((s) => getCohorts(s), []);
+  const funnelQ = useApi((s) => getFunnel(s), []);
+  const segmentsQ = useApi((s) => getSegments(s), []);
+
+  const handleExport = () => {
+    if (!segmentsQ.data) return;
+    exportCsv(
+      "segments",
+      [
+        { key: "segment", header: t("cohort.segments.col.segment") },
+        { key: "count", header: t("cohort.segments.col.count") },
+        { key: "churnRate", header: t("cohort.segments.col.churnRate") },
+        { key: "arpu", header: t("cohort.segments.col.arpu") },
+        { key: "tenure", header: t("cohort.segments.col.tenure") },
+        { key: "score", header: t("cohort.segments.col.score") },
+      ],
+      segmentsQ.data,
+    );
+    toast(t("cohort.exportToast"));
   };
 
   return (
     <div className="page">
       <div className="page-head">
         <div>
-          <h1 className="page-title">Cohortes</h1>
-          <div className="page-sub">
-            Analyse comparative par segment et région
-          </div>
+          <h1 className="page-title">{t("cohort.title")}</h1>
+          <div className="page-sub">{t("cohort.subtitle")}</div>
         </div>
-        <Button variant="secondary" icon="download">
-          Exporter
+        <Button variant="secondary" icon="download" onClick={handleExport}>
+          {t("common.export")}
         </Button>
       </div>
 
       <Card
-        title="Taux de churn observé × prédit"
-        subtitle="Tranches d'ancienneté × régions"
+        title={t("cohort.heatmap.title")}
+        subtitle={t("cohort.heatmap.subtitle")}
         className="mb-4"
       >
-        <Heatmap
-          rows={rows}
-          cols={cols}
-          getValue={getValue}
-          formatRow={(r) => `${TENURE_LABEL[r]} mois`}
-          formatCol={(c) => (c.length > 18 ? c.slice(0, 16) + "…" : c)}
-        />
+        <DataState
+          data={heatmapQ.data}
+          loading={heatmapQ.loading}
+          error={heatmapQ.error}
+          onRetry={heatmapQ.refetch}
+        >
+          {(hm) => (
+            <Heatmap
+              rows={hm.tenureGroups}
+              cols={hm.areas}
+              getValue={(r, c) => {
+                const cell = hm.cells.find((x) => x.tenureGroup === r && x.area === c);
+                return cell ? cell.rate : 0;
+              }}
+              formatRow={(r) => `${TENURE_LABEL[r as TenureGroup]} ${t("cohort.monthsShort")}`}
+              formatCol={(c) => (c.length > 18 ? c.slice(0, 16) + "…" : c)}
+            />
+          )}
+        </DataState>
       </Card>
 
       <div className="grid-2 mb-4">
-        <Card title="Taux de churn par ancienneté" subtitle="Observé vs prédit">
-          <BarChartH
-            data={MOCK.COHORTS.map((c) => ({
-              label: `${TENURE_LABEL[c.tenureGroup]} mois`,
-              value: c.predicted * 100,
-            }))}
-            suffix=" %"
-          />
+        <Card title={t("cohort.bar.title")} subtitle={t("cohort.bar.subtitle")}>
+          <DataState
+            data={cohortsQ.data}
+            loading={cohortsQ.loading}
+            error={cohortsQ.error}
+            onRetry={cohortsQ.refetch}
+          >
+            {(cohorts) => (
+              <BarChartH
+                data={cohorts.map((c) => ({
+                  label: `${TENURE_LABEL[c.tenureGroup]} ${t("cohort.monthsShort")}`,
+                  value: c.predicted * 100,
+                }))}
+                suffix=" %"
+              />
+            )}
+          </DataState>
         </Card>
-        <Card
-          title="Funnel de rétention"
-          subtitle="Du risque détecté au client retenu"
-        >
-          <Funnel data={MOCK.FUNNEL} />
+        <Card title={t("cohort.funnel.title")} subtitle={t("cohort.funnel.subtitle")}>
+          <DataState
+            data={funnelQ.data}
+            loading={funnelQ.loading}
+            error={funnelQ.error}
+            onRetry={funnelQ.refetch}
+          >
+            {(funnel) => <Funnel data={funnel} />}
+          </DataState>
         </Card>
       </div>
 
-      <Card
-        title="Comparaison de segments"
-        subtitle="High / mid / low value"
-      >
-        <table className="table">
-          <thead>
-            <tr>
-              <th>Segment</th>
-              <th className="right">Clients</th>
-              <th className="right">Taux de churn</th>
-              <th className="right">ARPU moyen</th>
-              <th className="right">Ancienneté moy.</th>
-              <th className="right">Score moyen</th>
-            </tr>
-          </thead>
-          <tbody>
-            {MOCK.SEGMENTS.map((s) => (
-              <tr key={s.segment}>
-                <td>
-                  <strong>{s.segment}</strong>
-                </td>
-                <td className="right">{fmtNum(s.count)}</td>
-                <td className="right">
-                  <Badge
-                    tone={
-                      s.churnRate > 50
-                        ? "high"
-                        : s.churnRate > 40
-                          ? "med"
-                          : "low"
-                    }
-                  >
-                    {fmtPct(s.churnRate)}
-                  </Badge>
-                </td>
-                <td className="right">{s.arpu} €</td>
-                <td className="right">{s.tenure} mois</td>
-                <td className="right">
-                  <ScoreBadge score={s.score} />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <Card title={t("cohort.segments.title")} subtitle={t("cohort.segments.subtitle")}>
+        <DataState
+          data={segmentsQ.data}
+          loading={segmentsQ.loading}
+          error={segmentsQ.error}
+          onRetry={segmentsQ.refetch}
+        >
+          {(segments) => (
+            <table className="table" aria-label={t("cohort.segments.label")}>
+              <thead>
+                <tr>
+                  <th>{t("cohort.segments.col.segment")}</th>
+                  <th className="right">{t("cohort.segments.col.count")}</th>
+                  <th className="right">{t("cohort.segments.col.churnRate")}</th>
+                  <th className="right">{t("cohort.segments.col.arpu")}</th>
+                  <th className="right">{t("cohort.segments.col.tenure")}</th>
+                  <th className="right">{t("cohort.segments.col.score")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {segments.map((s) => (
+                  <tr key={s.segment}>
+                    <td><strong>{s.segment}</strong></td>
+                    <td className="right">{fmtNum(s.count)}</td>
+                    <td className="right">
+                      <Badge
+                        tone={s.churnRate > 50 ? "high" : s.churnRate > 40 ? "med" : "low"}
+                      >
+                        {fmtPct(s.churnRate)}
+                      </Badge>
+                    </td>
+                    <td className="right">{s.arpu} €</td>
+                    <td className="right">
+                      {s.tenure} {t("cohort.monthsShort")}
+                    </td>
+                    <td className="right"><ScoreBadge score={s.score} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </DataState>
       </Card>
     </div>
   );

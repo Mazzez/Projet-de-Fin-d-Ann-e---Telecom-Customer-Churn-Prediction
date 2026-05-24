@@ -1,0 +1,43 @@
+
+
+Excellent, j'ai maintenant tout ce qu'il me faut pour faire une analyse complète. Voici mon retour détaillé.
+
+📊 Analyse des résultats du Niveau 1
+🏆 Classement des modèles (par CV ROC-AUC)
+
+✅ Le bon
+Critères du Niveau 1 tous validés : tous les modèles dépassent les seuils (ROC-AUC > 0.55, std < 0.02, overfit gap < 0.005 — quasi nul, signe d'un pipeline propre).
+Cohérence CV ↔ Test : différences < 0.01 partout. Pas de fuite, le split est sain.
+L1 a annulé 14/115 features (12%) — modeste sparsité, ce qui suggère que la majorité des features apportent un peu de signal (cohérent avec ton smart-drop du FE qui avait déjà nettoyé les redondances).
+NB en retrait (-5 points AUC) : exactement attendu — l'hypothèse d'indépendance est trop violée par les corrélations résiduelles entre features.
+Top features sémantiquement cohérentes :
+totcalls (+) : plus de calls totaux → plus de churn
+monthly_usage_lifetime (−) : plus d'usage moyen → moins de churn (clients engagés)
+months (−) : ancienneté → fidélité
+eqpdays (+) : équipement vieux → churn ✅ (intuition métier classique)
+
+🟡 Le préoccupant
+AUC plafonné à ~0.65 ⚠️
+C'est moyen pour du churn télécom. Les benchmarks de la littérature sur ce type de problème tournent autour de 0.70–0.85. Plusieurs hypothèses :
+Problème intrinsèquement non-linéaire → les modèles linéaires plafonnent. C'est ce que les niveaux 2-4 vont nous dire (si Random Forest atteint 0.75+, c'est confirmé).
+Le churn dans ce dataset est partiellement aléatoire (clients qui partent pour des raisons hors-données : déménagement, mariage, etc.) → plafond théorique.
+Possible feature manquante critique (concurrent, nouveau forfait, événement promotionnel) qui n'est pas dans le dataset original.
+Threshold optimal très bas (0.35) ⚠️
+
+F1 au seuil 0.50 : 0.6175  →  F1 au seuil optimal 0.35 : 0.6790
+Precision: 0.5341,  Recall: 0.9320
+Au seuil 0.35, le modèle "crie au loup" sur 93% des vrais churneurs mais avec seulement 53% de précision. Interprétation business : pour ne rater quasiment aucun churneur, on accepte de cibler ~46% de faux positifs en plus.
+Tous les modèles linéaires sont à égalité parfaite (0.6451)
+C'est suspect mais explicable : avec 115 features bien préparées, L1, L2 et ElasticNet convergent vers la même solution parce que le problème n'est pas dominé par la régularisation (les C optimaux sont élevés → faible régularisation). C'est un signe que tu as déjà bien nettoyé tes données — la régularisation n'a plus grand chose à faire.
+
+
+🎯 Top features — analyse business
+Quelques observations intéressantes :
+totcalls POSITIF (+2.12) : plus quelqu'un appelle, plus il churne ? ⚠️ Contre-intuitif. Mais quand on regarde monthly_usage_lifetime NÉGATIF (-1.85), l'image se complète : c'est probablement un effet de saturation (clients qui consomment beaucoup de communications mais sur une courte période → fin de contrat).
+avg_call_duration POSITIF : les clients qui font des appels longs churnent plus → potentiellement des clients qui appellent le service client / la concurrence ?
+TenureGroup_12_24 et TenureGroup_24_36 NÉGATIFS : confirme que les clients fidèles depuis 1-3 ans churnent moins (cohérent avec months négatif).
+
+🧭 Implications stratégiques pour les niveaux suivants
+
+
+💡 Si le Niveau 2 ne dépasse pas 0.66 AUC, c'est que le problème est essentiellement linéaire et la complexité n'apportera presque rien — auquel cas la Logistic Regression devient le modèle de production recommandé (interprétable, rapide, calibré).

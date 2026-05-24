@@ -1,0 +1,77 @@
+Voici l'analyse des résultats du Niveau 5 refondu :                                                                                            
+                                                                                                             
+  📊 Section Stacking — résultats détaillés                                                                                                                                                               
+                                                                                                                                                                                                          
+  1️⃣ OOF predictions des 4 base learners (~10 min)                                                                                                                                                        
+                                                                                                                                                                                                          
+  ┌──────────────────┬─────────┬───────┐                                                                                                                                                                  
+  │       Base       │ OOF AUC │ Temps │                                                                                                                                                                  
+  ├──────────────────┼─────────┼───────┤                                                                                                                                                                  
+  │ LightGBM         │ 0.6952  │ 14s   │                                                                                                                                                                  
+  ├──────────────────┼─────────┼───────┤                                                                                                                                                                  
+  │ XGBoost          │ 0.6951  │ 8s    │                                                                                                                                                                  
+  ├──────────────────┼─────────┼───────┤                                                                                                                                                                  
+  │ GradientBoosting │ 0.6948  │ 265s  │                                                                                                                                                                  
+  ├──────────────────┼─────────┼───────┤                                                                                                                                                                  
+  │ RandomForest     │ 0.6836  │ 357s  │                                                                                                                                                                  
+  └──────────────────┴─────────┴───────┘                                                                                                                                                                  
+                                                                                                                                                                                                          
+  2️⃣ Comparaison des 4 meta-learners                                                                                                                                                                      
+                                                                                                                                                                                                          
+  ┌─────────────────────────┬────────────┬───────────────────────┐                                                                                                                                        
+  │          Meta           │   CV AUC   │        Verdict        │                                                                                                                                        
+  ├─────────────────────────┼────────────┼───────────────────────┤                                                                                                                                        
+  │ LogReg (tuned, C=11.66) │ 0.69730 ⭐ │ Winner                │                                                                                                                                        
+  ├─────────────────────────┼────────────┼───────────────────────┤                                                                                                                                        
+  │ LogReg (default)        │ 0.69728    │ quasi-identique       │                                                                                                                                        
+  ├─────────────────────────┼────────────┼───────────────────────┤                                                                                                                                        
+  │ LightGBM (tuned)        │ 0.69698    │ légèrement en dessous │                                                                                                                                        
+  ├─────────────────────────┼────────────┼───────────────────────┤                                                                                                                                        
+  │ LightGBM (default)      │ 0.69647    │ base de comparaison   │
+  └─────────────────────────┴────────────┴───────────────────────┘                                                                                                                                        
+                  
+  3️⃣ Coefficients du meta LR (interprétation)                                                                                                                                                             
+                  
+  lgb       : +1.662  ← plus gros poids (confirme winner)
+  xgb       : +1.566                                                                                                                                                                                      
+  gb        : +1.143
+  rf        : +0.390  ← plus faible                                                                                                                                                                       
+  intercept : -2.382
+
+  💡 Insights nouveaux (très intéressants !)                                                                                                                                                              
+   
+  a. Le tuning du meta n'apporte rien : LogReg default vs tuned → gain de +0.00002 AUC. C'est statistiquement nul. Avec seulement 4 features (les 4 probas), C=1.0 par défaut était déjà optimal.         
+                  
+  b. LightGBM meta < LogReg meta : -0.0003 AUC. La complexité non-linéaire ne sert à rien pour combiner 4 probabilités déjà bien calibrées. La combinaison linéaire suffit. C'est le confirmation du      
+  principe "keep the meta simple" dans le stacking.
+
+
+                                                                                                                                                                                                          
+  c. Retirer LogReg L2 des bases ne change rien :                                                                                                                                                         
+   
+  ┌───────────────────┬────────┬──────────┬────────────┐                                                                                                                                                  
+  │   Architecture    │ CV AUC │ Test AUC │ Test Brier │
+  ├───────────────────┼────────┼──────────┼────────────┤                                                                                                                                                  
+  │ 5 bases (avec LR) │ 0.6972 │ 0.6959   │ 0.2204     │
+  ├───────────────────┼────────┼──────────┼────────────┤
+  │ 4 bases (sans LR) │ 0.6972 │ 0.6960   │ 0.2204     │                                                                                                                                                  
+  └───────────────────┴────────┴──────────┴────────────┘                                                                                                                                                  
+                                                                                                                                                                                                          
+  → Le LogReg apportait un signal redondant avec ce que les boosters captaient déjà. Architecture plus propre, performance identique.                                                                     
+                  
+  d. RF poids = 0.39 vs boosters ~1.5 : le RF est utilisé mais sa contribution est 4× inférieure aux boosters. Cela suggère qu'on pourrait même retirer le RF, mais les ablations ne sont pas demandées.  
+                  
+  🏆 Verdict final inchangé                                                                                                                                                                               
+                  
+  Le winner reste LightGBM_calibrated_isotonic :                                                                                                                                                          
+                  
+  ┌────────────────────────────┬──────────┬────────────┬─────────────────┐                                                                                                                              
+│Modèle                      │ Test AUC │ Test Brier │ Score composite │ ├────────────────────────────┼──────────┼────────────┼─────────────────┤                                                                                                                              
+│LightGBM_calibrated_isotonic│ 0.6968   │ 0.2199     │ 0.985 ⭐        │
+├────────────────────────────┼──────────┼────────────┼─────────────────┤                                                                                                                              
+│ LightGBM_calibrated_sigmoid│ 0.6969   │ 0.2201     │ 0.926           │                                                                                                                              
+├────────────────────────────┼──────────┼────────────┼─────────────────┤                                                                                                                              
+│ Stacking                   │ 0.6960   │ 0.2204     │ 0.587           │                                                                                                                              
+├────────────────────────────┼──────────┼────────────┼─────────────────┤                                                                                                                              
+│ LightGBM (tuned)           │ 0.6936   │ 0.2209     │ 0.000           │
+└────────────────────────────┴──────────┴────────────┴─────────────────┘   

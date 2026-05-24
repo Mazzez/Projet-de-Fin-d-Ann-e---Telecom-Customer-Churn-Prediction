@@ -1,0 +1,38 @@
+Voici la lecture des résultats :
+                                                                                                                                                                                                          
+  📊 Résultats du Niveau 5                                                                
+                                                                                                                                                                                                          
+┌─────────────────┬────────┬──────────┬─────────┬────────┬─────────────┐                                                                                                          
+│ Modèle          │ CV AUC │ Test AUC │ Test F1 │ Brier  │ Overfit gap │
+├─────────────────┼────────┼──────────┼─────────┼────────┼─────────────┤                                                                                                          
+│ LightGBM (N4, référence)│ 0.6979 │ 0.7019   │ 0.6533 │ 0.2187 │ 0.115│ ├─────────────────┼────────┼──────────┼─────────┼────────┼─────────────┤
+│ Stacking_LogReg │ 0.6995 │ 0.7024   │ 0.6542  │ 0.2186 │ -0.00001    │                                                                                                          
+├─────────────────┼────────┼──────────┼─────────┼────────┼─────────────┤                                                                                                          
+│Stacking_LightGBM│ 0.6991 │ 0.7023   │ 0.6558  │ 0.2189 │ 0.0018      │                                                                                                          
+├─────────────────┼────────┼──────────┼─────────┼────────┼─────────────┤                                                                                                          
+│Stacking_LogReg_calibrated(thr=0.36)│ 0.6995 │ 0.7024   │ 0.6960  │ 0.2186 │ -0.00001│
+
+└─────────────────┴────────┴──────────┴─────────┴────────┴─────────────┘                                                                                                          
+                  
+  🔍 Lecture critique                                                                                                                                                                                     
+                  
+  1. Gain du stacking : +0.0016 CV AUC vs LightGBM seul. Petit mais positif et statistiquement significatif (std ~0.005). Cohérent avec l'observation "on approche du plafond du dataset" déjà notée au   
+  Niveau 3.       
+                                                                                                                                                                                                          
+  2. LogReg bat LightGBM comme meta — attendu : avec seulement 4 features, le LightGBM non-linéaire risque d'overfit. La LogReg, plus contrainte, généralise mieux. Son overfit gap quasi nul (-8e-6)     
+  confirme.
+                                                                                                                                                                                                          
+  3. Calibration : pas de gain Brier (0.21856 ≈ 0.21857). La LogReg meta produit déjà des probabilités bien calibrées par construction → calibration superflue ici. La méthode "none" a donc dû être      
+  retenue automatiquement.
+                                                                                                                                                                                                          
+  4. Le vrai gain est dans le threshold tuning :                                                                                                                                                          
+  - F1 : 0.654 → 0.696 (+0.042)
+  - Recall : 0.67 → 0.88 (au prix d'une précision qui passe de 0.64 à 0.57)                                                                                                                               
+  - Seuil optimal : 0.361 (vs 0.5)                                         
+                                                                                                                                                                                                          
+  → Si le coût d'un faux positif est faible (campagne de rétention par email/SMS), ce trade-off est très rentable.                                                                                        
+                                                                                                                                                                                                          
+  🎯 Conclusion finale                                                                                                                                                                                    
+                                                                                                                                                                                                          
+  Pipeline complet maintenant terminé. Le stacking_final.pkl est le livrable. La recommandation business "LightGBM seul calibré pour 95% des cas, Stacking pour la performance maximale" reste valide vu  
+  le gain marginal.

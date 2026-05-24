@@ -1,0 +1,54 @@
+Le verdict est sans appel : 🟢 le bagging apporte un gain SIGNIFICATIF. Voici l'analyse complète.
+
+📊 Analyse des résultats du Niveau 3
+🏆 Classement global mis à jour (Niveaux 0 → 3)
+
+🎯 Verdict du diagnostic (cellule 7)
+Gain (RF - DT) = +0.0336 → 🟢 ZONE VERTE confirmée
+🟢 Les ensembles APPORTENT UN GAIN SIGNIFICATIF → le boosting (Niveau 4) va probablement EXPLOSER → priorité aux Niveaux 4 et 5
+Mon estimation initiale (0.66-0.68 pour RF) était dans le bas de la cible — tu as dépassé, RF est à 0.6864. C'est un excellent signal pour la suite.
+✅ Points forts
+1. Saut net en performance 🚀
+LogReg L1 (Niveau 1) : 0.6451
+DecisionTree (Niveau 2) : 0.6528 (+0.008)
+RandomForest (Niveau 3) : 0.6864 (+0.034) ← saut majeur
++4.1% de gain vs LogReg → les interactions sont vraiment importantes
+
+2. Brier score amélioré : 0.2233 (vs 0.2324 pour LogReg) → meilleure calibration des probabilités
+3. Cohérence test ↔ CV exceptionnelle : 0.6878 vs 0.6864 → +0.0014 seulement, le modèle généralise très bien
+4. Top features 50% communes RF/L1 : 10 features sur 20 sont identifiées par les deux familles → signal robuste sur ces variables-là
+5. F1 au seuil optimal : 0.6916 (vs 0.6848 pour DT) — gain net en utilisabilité business
+🚨 Le seul vrai souci : Overfitting massif
+C'est important à noter pour ton rapport :
+
+Lecture :
+Les arbres de RF/ET mémorisent quasi-parfaitement le train (AUC ≈ 0.96-0.98)
+Mais grâce au bagging, l'erreur de variance est moyennée et on obtient quand même 0.68 en validation
+C'est typique pour RF avec max_depth=20 : pas de problème en soi tant que la val score reste stable
+
+Mais attention : ce gap énorme suggère que les hyperparams trouvés sont très permissifs. Le tuning a optimisé la val score, mais peut-être qu'un RF plus régularisé donnerait des résultats plus stables (voire meilleurs en test).
+⚠️ À surveiller au Niveau 4 : avec XGBoost, l'overfitting peut être pire. Il faudra utiliser early stoppingabsolument, sinon on va mémoriser le bruit.
+🔍 Top features — observations
+Features uniques à RF (probables interactions) : Sans la liste exacte, je peux deviner que RF a probablement valorisé des features comme :
+Variables "numériques continues" qu'un arbre découpe en zones
+Features avec des effets non-monotones (ex: âge optimal d'équipement, durée optimale d’appels)
+
+Features uniques à L1 (effets linéaires purs) :
+Probablement des dummies (frequency-encoded variables, TenureGroup_X) — ces signaux sont mieux exprimés par un coefficient linéaire que par des splits d’arbre
+
+📈 Plafond probable du projet (mis à jour)
+Vu le saut RF +0.034 vs DT, mes estimations remontent un peu :
+
+Plafond projet probable : ~0.73 AUC.
+🎯 Threshold optimal RandomForest
+Seuil 0.50 → F1 = 0.6496, Recall ≈ 68%
+Seuil 0.40 → F1 = 0.6916, Recall = 88.7%, Precision = 56.7%
+
+Interprétation business : pour une rétention agressive, le seuil 0.40 attrape 89% des futurs churneurs avec 57% de précision. C'est exploitable — mieux que les seuils précédents.
+🚦 Recommandation pour le Niveau 4
+Avec un saut de +3.4 points entre DT et RF, le boosting va probablement scorer haut. Pour le Niveau 4, je vais inclure :
+GradientBoostingClassifier (sklearn — pour comparaison de référence)
+XGBoost ⭐ avec early stopping
+LightGBM ⭐ (plus rapide, souvent équivalent)
+SHAP values sur le meilleur modèle (pour interprétabilité moderne)
+Calibration plot (pour vérifier la qualité des probabilités, important pour le business)

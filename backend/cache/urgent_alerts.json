@@ -1,0 +1,17 @@
+[
+  {
+    "type": "high",
+    "title": "151 clients VIP à très haut risque",
+    "desc": "Score > 0,80 et ARPU > 80 €. Action recommandée sous 48 h."
+  },
+  {
+    "type": "med",
+    "title": "Anomalie cohorte « 24–36 mois »",
+    "desc": "Le taux prédit a augmenté de 4,2 points cette semaine."
+  },
+  {
+    "type": "info",
+    "title": "Modèle réentraîné le 9 mai 2026",
+    "desc": "Stacking 5 bases (+ CatBoost) · ROC-AUC 0.7029 · seuil 0.329."
+  }
+]

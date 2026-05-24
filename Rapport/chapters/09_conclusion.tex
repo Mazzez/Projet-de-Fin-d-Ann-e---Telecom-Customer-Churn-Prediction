@@ -14,7 +14,7 @@ Le projet a livré un système prédictif complet, allant des données brutes ju
 
 \textbf{Une démarche méthodologique transparente.} L'approche \emph{complexity ladder} a permis de documenter chaque palier de complexité par un gain marginal mesurable, et l'étude comparative des quatre itérations préliminaires a explicité les choix qui comptent (le seuil de nettoyage, la diversité des bases du \textit{stacking}, le réglage du seuil de décision) et ceux qui n'apportent presque rien (l'optimisation bayésienne par rapport à RandomSearch + GridSearch, la calibration sur un \textit{stacking} déjà bien calibré, l'option \texttt{passthrough=True}).
 
-\textbf{Un pont vers l'opérationnel.} Le \textit{dashboard} interactif développé en TypeScript matérialise les sorties du modèle en cinq écrans organisés autour du cas d'usage réel des équipes de rétention~: identifier les clients à risque, comprendre les facteurs de leur risque, déclencher des actions ciblées, et piloter le modèle dans le temps.
+\textbf{Un pont vers l'opérationnel.} Le dispositif est complété par une application \textit{full-stack} — une API REST en FastAPI qui sert les prédictions du modèle et un \textit{dashboard} React/TypeScript bilingue — articulée autour de neuf écrans qui couvrent le cas d'usage réel des équipes de rétention~: identifier les clients à risque, comprendre les facteurs de leur risque, déclencher des actions ciblées et — point que nous tenons à souligner — \emph{en chiffrer le retour sur investissement} via un système de campagnes intégré qui calcule pour chaque canal (SMS, email, appel, multi-canal) le coût marginal et le revenu attendu sauvé, traduisant ainsi la valeur du modèle en euros plutôt qu'en points d'AUC.
 
 \section*{Limites identifiées}
 
@@ -38,7 +38,7 @@ Quelques pistes nous semblent prometteuses pour aller au-delà du plafond observ
 
 \textbf{Industrialiser le cycle de vie du modèle.} Trois actions concrètes~: déployer en \textit{A/B testing} pour mesurer l'\textit{uplift} réel de rétention~; mettre en place un \textit{monitoring} de \textit{drift} sur la distribution des features et des prédictions~; automatiser un re-tuning trimestriel pour absorber les évolutions du comportement client.
 
-\textbf{Affiner l'interprétation pour le métier.} Intégrer SHAP directement dans l'API du \textit{dashboard} pour fournir aux conseillers commerciaux les raisons explicites d'une prédiction, en complément de la fiche client déjà présente.
+\textbf{Confronter le ROI estimé à la réalité.} Le calcul de retour sur investissement intégré au \textit{dashboard} repose sur des valeurs de \textit{lift} de rétention calibrées \textit{a priori} à partir d'ordres de grandeur publiés dans la littérature \textit{telco}. Un déploiement en \textit{A/B testing} permettrait de mesurer les \textit{lifts} réels par canal et d'affiner ces paramètres, transformant ainsi un outil de pilotage qui chiffre \emph{ce que le modèle pourrait rapporter} en un outil qui mesure \emph{ce qu'il a effectivement rapporté}.
 
 \section*{Apport personnel}
 

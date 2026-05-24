@@ -81,3 +81,13 @@ Dashboard/ESSAI Churn Dashboard Design System*/
 *.bak
 .idea/
 .vscode/
+
+# Backend
+backend/.venv/
+backend/__pycache__/
+backend/app/__pycache__/
+backend/*.log
+
+# SQLite campaigns DB (regenerated on first POST /api/campaigns)
+backend/campaigns.db
+backend/campaigns.db-journal

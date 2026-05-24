@@ -1,0 +1,50 @@
+[
+  {
+    "month": "juin 24",
+    "rate": 48.39
+  },
+  {
+    "month": "juil. 24",
+    "rate": 48.48
+  },
+  {
+    "month": "août 24",
+    "rate": 48.78
+  },
+  {
+    "month": "sept. 24",
+    "rate": 49.09
+  },
+  {
+    "month": "oct. 24",
+    "rate": 49.0
+  },
+  {
+    "month": "nov. 24",
+    "rate": 49.18
+  },
+  {
+    "month": "déc. 24",
+    "rate": 49.64
+  },
+  {
+    "month": "janv. 25",
+    "rate": 49.7
+  },
+  {
+    "month": "févr. 25",
+    "rate": 49.69
+  },
+  {
+    "month": "mars 25",
+    "rate": 50.02
+  },
+  {
+    "month": "avr. 25",
+    "rate": 50.05
+  },
+  {
+    "month": "mai 25",
+    "rate": 50.23
+  }
+]

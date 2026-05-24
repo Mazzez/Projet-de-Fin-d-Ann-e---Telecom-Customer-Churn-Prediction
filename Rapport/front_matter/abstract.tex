@@ -17,7 +17,7 @@ The pipeline involves five stages~: an exploratory analysis revealing a balanced
 
 \medskip
 
-The production model is a stacking ensemble of five base learners (LightGBM, XGBoost, Gradient Boosting, Random Forest, CatBoost) combined by a logistic regression meta-learner. With the top forty features selected by SHAP values, it reaches a test ROC--AUC of $0{,}703$, a Brier score of $0{,}219$ and a recall of $91~\%$ at the operating threshold of $0{,}329$. Multi-seed robustness analysis confirms the stability of the result ($\mathrm{AUC} = 0{,}699 \pm 0{,}004$). A TypeScript dashboard surfaces the model outputs to operational teams in five screens organised around the retention use case.
+The production model is a stacking ensemble of five base learners (LightGBM, XGBoost, Gradient Boosting, Random Forest, CatBoost) combined by a logistic regression meta-learner. With the top forty features selected by SHAP values, it reaches a test ROC--AUC of $0{,}703$, a Brier score of $0{,}219$ and a recall of $91~\%$ at the operating threshold of $0{,}329$. Multi-seed robustness analysis confirms the stability of the result ($\mathrm{AUC} = 0{,}699 \pm 0{,}004$). The system is completed by a full-stack application combining a FastAPI REST backend that serves the model predictions and a bilingual React/TypeScript dashboard organised around nine screens, including a retention campaign system that quantifies the return on investment of each commercial action.
 
 \vfill
 \noindent\textbf{Keywords:} churn prediction, telecommunications, binary classification, stacking, LightGBM, CatBoost, SHAP, feature engineering, cross-validation, dashboard.
