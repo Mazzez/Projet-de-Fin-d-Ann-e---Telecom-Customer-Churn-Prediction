@@ -91,3 +91,5 @@ backend/*.log
 # SQLite campaigns DB (regenerated on first POST /api/campaigns)
 backend/campaigns.db
 backend/campaigns.db-journal
+Rapport/main.xdv
+*.xdv
